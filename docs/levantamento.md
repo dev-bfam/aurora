@@ -55,11 +55,13 @@ original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revi
 |---|---|
 | Montar receita a partir de itens marcados, copiar e imprimir | a migrar |
 | Prescrição hospitalar (internação) | a migrar |
-| Atestado médico (nome, CPF, CID, dias) | a migrar; os dados do paciente ficam só no aparelho (D5) |
-| Modelos de anamnese e de exame físico | a migrar |
+| Atestado médico (nome, CPF, CID, dias) | a migrar, na aba Documentos; nada do paciente é guardado (D18) |
+| Exame físico: textos "Simples" e "Completa" e o gerador "Cirurgia" | no ar, na tela Plantão (D17); o texto gerado conferido por teste |
+| Modelos de anamnese criados pela usuária | a migrar; entra no editor (etapa 2) |
 | Modelos de conduta da usuária | a migrar; entra no editor (etapa 2) |
 | Perfil do médico para o cabeçalho impresso | a migrar; fica só no aparelho |
-| Histórico das últimas receitas | a migrar; vira o histórico de pacientes (D5) |
+| Histórico das últimas receitas | fica de fora: nada do atendimento é guardado (D18) |
+| Atalhos de doença no topo da lista (`diag-bar`) | no ar: as categorias viraram botões à vista (D17) |
 | Favoritos e ordem das categorias | a migrar |
 | Busca de medicamento em fontes externas (Whitebook, WeMEDS, Bulário ANVISA, Medscape, Drugs.com, Google) | a migrar |
 
@@ -135,6 +137,21 @@ Rótulos novos, escritos para o Aurora, que ela precisa aprovar: "Calculadoras" 
 "Escores" nas abas de Cálculos; "Falta marcar: …" quando algum grupo está vazio; e o
 texto de cada opção dos escores que viraram escolha (por exemplo, "Ao chamado",
 "Nenhuma", "2,8–3,5", "Taquicardia (FC ≥100 e PAS ≥100)").
+
+## Para a usuária revisar: exame físico e tela Plantão
+
+| Ponto | No original | No Aurora | O que ela decide |
+|---|---|---|---|
+| Icterícia e cianose no gerador | O botão invertia: depois de um toque, a tela dizia "Anictérico(a)" e o texto copiado dizia "ICTÉRICO(A)" | Dois botões por achado (normal e alterado), e o texto copiado é o que está marcado | Nada; é só para ela saber |
+| Fim da linha do abdome | Terminava com dois pontos ("PSOAS NEGATIVO..") | Um ponto só | Nada |
+| Grafia dos textos | "Miióticas", "COARADA", "RPESERVADA", "COORDEÇÃO PERESERVADA", "DEFICTS", "Á PALPAÇÃO" | Iguais, porque é texto dela | Se quer corrigir |
+| Texto que vai ser copiado | Só aparecia depois de colar | Aparece na tela, abaixo dos achados, antes de copiar | Nada |
+| Limpar o exame | Só recarregando a página | Botão "Limpar" volta tudo ao normal | Nada |
+| Categorias "GESTANTE" e "Gestante" nas Minhas | Duas categorias separadas: uma com os textos dela, outra com as receitas no formato de adulto | Iguais; agora, com as categorias em botões, as duas aparecem lado a lado | Se junta as duas |
+
+Rótulos novos para aprovar: "Plantão" e "Documentos" na barra; "Conduta" como título;
+"Temperatura" e "Consciência" como grupos separados (no original eram um só); "Limpar"
+no exame; e "Categoria" acima dos botões de doença.
 
 ## Fica de fora, de propósito
 

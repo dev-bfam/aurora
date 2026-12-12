@@ -7,21 +7,21 @@ e no computador, também sem internet.
 
 - **Fase:** etapa 1 de 3, o app com todo o conteúdo do MedDeck, só para leitura e
   funcionando sem internet.
-- **Último passo (2026-12-12):** os 13 escores do original estão no ar, em Cálculos →
-  Escores, e a categoria de cada receita voltou a ter a cor do original, em tom pastel (D15,
-  D16). Eles se somam às 19 calculadoras, cada uma com teste que fixa o resultado, e às
-  171 receitas (Minhas 83, Adulto 41, Pediatria 47), que já tinham:
+- **Último passo (2026-12-12):** o app abre na tela Plantão, na ordem de trabalho da
+  usuária: exame físico (textos prontos e o gerador "Cirurgia"), conduta e receitas, com
+  as categorias em botões e cada receita abrindo no lugar (D17). Nada de paciente é
+  guardado (D18). Os botões ganharam as cores do original, em pastel (D19). Antes, no
+  mesmo dia, entraram os 13 escores e a cor das categorias (D15, D16). Tudo se soma às
+  19 calculadoras e às 171 receitas (Minhas 83, Adulto 41, Pediatria 47), que já
+  tinham:
   - busca que ignora acento;
   - dose de pediatria pelo peso;
   - cópia no formato do original.
-- **Próximo passo:** o Bruno decide a proposta feita a partir do retorno da usuária
-  (2026-12-12): ela usa o app na UPA, com tempo contado, para copiar exame físico, conduta
-  e receita, nessa ordem, e não guarda dado de paciente. A proposta põe o exame físico na
-  frente e tira o histórico de pacientes. Depois, o resto da etapa 1:
+- **Próximo passo:** o resto da etapa 1:
   - conteúdo das Minhas: trocas GECA e IVAS, texto pediátrico pelo peso, CID e
     protocolos de insulina;
-  - ferramentas: perfil do médico, atestado, prescrição hospitalar, impressão, modelos
-    de anamnese e exame, favoritos e busca externa de medicamentos;
+  - ferramentas: perfil do médico, atestado, prescrição hospitalar, impressão,
+    favoritos e busca externa de medicamentos;
   - depois, o editor de receitas (etapa 2).
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
@@ -30,8 +30,9 @@ e no computador, também sem internet.
     usuária.
     - 6 receitas de pediatria em que o teto do cálculo difere da nota;
     - 7 pontos das calculadoras;
-    - 9 pontos dos escores e 5 dúvidas herdadas do original, com os rótulos novos
-      para aprovar.
+    - 9 pontos dos escores e 5 dúvidas herdadas do original;
+    - 5 pontos do exame físico;
+    - os rótulos novos de cada parte, para aprovar.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.

@@ -1,9 +1,9 @@
-export const SECTIONS = ['receitas', 'condutas', 'calculos', 'pacientes', 'mais'] as const
+export const SECTIONS = ['plantao', 'receitas', 'calculos', 'documentos', 'mais'] as const
 
 export type Section = (typeof SECTIONS)[number]
 export type Route = { section: Section; id?: string }
 
-const DEFAULT_SECTION: Section = 'receitas'
+const DEFAULT_SECTION: Section = 'plantao'
 
 export function parseRoute(hash: string): Route {
   const [section, rawId] = hash.replace(/^#\/?/, '').split('/')

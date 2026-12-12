@@ -2,10 +2,10 @@ import { routeHref, type Section } from '../lib/route'
 import { Icon } from './Icon'
 
 const ITEMS: { section: Section; label: string }[] = [
+  { section: 'plantao', label: 'Plantão' },
   { section: 'receitas', label: 'Receitas' },
-  { section: 'condutas', label: 'Condutas' },
   { section: 'calculos', label: 'Cálculos' },
-  { section: 'pacientes', label: 'Pacientes' },
+  { section: 'documentos', label: 'Documentos' },
   { section: 'mais', label: 'Mais' },
 ]
 

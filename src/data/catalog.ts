@@ -36,6 +36,9 @@ export const CATALOG: Record<CollectionId, readonly Prescription[]> = {
   pediatria: (pediatricData as RawEntry[]).map(toPrescription),
 }
 
+export const CONDUCTS = CATALOG.minhas.filter((p) => p.category === 'CONDUTAS')
+export const SHIFT_PRESCRIPTIONS = CATALOG.minhas.filter((p) => p.category !== 'CONDUTAS')
+
 const MINE_IDS = new Set(CATALOG.minhas.map((p) => p.id))
 
 export function isMine(p: Prescription): boolean {

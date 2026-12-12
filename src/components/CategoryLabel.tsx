@@ -2,12 +2,12 @@ import { isMine } from '../data/catalog'
 import type { Prescription } from '../data/types'
 
 const ROUTE_COLOR: Record<string, string> = {
-  VO: 'text-via-vo',
-  IM: 'text-via-im',
-  IV: 'text-via-iv',
-  Inalatória: 'text-via-iv',
-  Tópica: 'text-via-topica',
-  Emergência: 'text-via-emergencia',
+  VO: 'text-ciano',
+  IM: 'text-ambar',
+  IV: 'text-violeta',
+  Inalatória: 'text-violeta',
+  Tópica: 'text-verde',
+  Emergência: 'text-rosa',
 }
 
 function categoryColor(p: Prescription): string {

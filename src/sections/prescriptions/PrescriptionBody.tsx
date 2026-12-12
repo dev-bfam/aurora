@@ -1,44 +1,24 @@
 import { useId, useState } from 'react'
+import { CopyBlock } from '../../components/CopyBlock'
 import { CopyButton } from '../../components/CopyButton'
-import { CategoryLabel } from '../../components/CategoryLabel'
 import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
-import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
-import { BackLink } from '../../components/BackLink'
-import { WeightField } from './WeightField'
+import { formatDose, pediatricDose } from '../../domain/pediatricDose'
 
-type Props = { prescription: Prescription; weight: string; onWeightChange: (weight: string) => void }
+type HeadingLevel = 3 | 4
 
-export function PrescriptionDetail({ prescription: p, weight, onWeightChange }: Props) {
+type Props = { prescription: Prescription; weightKg: number | null; level: HeadingLevel }
+
+export function PrescriptionBody({ prescription: p, weightKg, level }: Props) {
+  if (p.kind === 'text') return <CopyBlock text={p.text} label="Copiar texto" />
+  if (p.kind === 'pediatric') return <PediatricBody title={p.title} doses={p.doses} weightKg={weightKg} />
   return (
-    <article>
-      <BackLink href="#/receitas" label="Receitas" />
-      <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-tinta-2">
-        <CategoryLabel prescription={p} />
-        {p.cid && <span>CID {p.cid}</span>}
-        {p.route && <span>{p.route}</span>}
-      </p>
-      <h1 className="mt-1 text-2xl leading-tight font-semibold">{p.title}</h1>
-      <div className="mt-6">
-        {p.kind === 'structured' && (
-          <>
-            {p.emergency.length > 0 && (
-              <ItemGroup title="Pronto-socorro (IV/IM)" items={p.emergency} format={emergencyText} variant="secondary" />
-            )}
-            {p.home.length > 0 && <ItemGroup title="Receita para casa" items={p.home} format={homeText} variant="primary" />}
-          </>
-        )}
-        {p.kind === 'text' && (
-          <>
-            <CopyButton text={p.text} label="Copiar texto" />
-            <pre className="mt-4 font-sans text-base leading-relaxed break-words whitespace-pre-wrap">{p.text}</pre>
-          </>
-        )}
-        {p.kind === 'pediatric' && (
-          <PediatricBody title={p.title} doses={p.doses} weight={weight} onWeightChange={onWeightChange} />
-        )}
-      </div>
-    </article>
+    <>
+      {p.emergency.length > 0 && (
+        <ItemGroup title="Pronto-socorro (IV/IM)" items={p.emergency} format={emergencyText} variant="secondary" level={level} />
+      )}
+      {p.home.length > 0 && <ItemGroup title="Receita para casa" items={p.home} format={homeText} variant="primary" level={level} />}
+    </>
   )
 }
 
@@ -47,10 +27,12 @@ function ItemGroup(props: {
   items: readonly Item[]
   format: (items: readonly Item[]) => string
   variant: 'primary' | 'secondary'
+  level: HeadingLevel
 }) {
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set())
   const headingId = useId()
   const chosen = selected.size ? props.items.filter((_, i) => selected.has(i)) : props.items
+  const Heading = props.level === 3 ? 'h3' : 'h4'
 
   function toggle(index: number) {
     setSelected((current) => {
@@ -62,11 +44,11 @@ function ItemGroup(props: {
   }
 
   return (
-    <section aria-labelledby={headingId} className="mb-8">
+    <section aria-labelledby={headingId} className="mb-6 last:mb-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={headingId} className="font-semibold">
+        <Heading id={headingId} className="font-semibold">
           {props.title}
-        </h2>
+        </Heading>
         <CopyButton
           text={props.format(chosen)}
           label={`Copiar ${chosen.length} ${chosen.length === 1 ? 'item' : 'itens'}`}
@@ -98,24 +80,16 @@ function ItemGroup(props: {
   )
 }
 
-function PediatricBody(props: {
-  title: string
-  doses: readonly PediatricDose[]
-  weight: string
-  onWeightChange: (weight: string) => void
-}) {
-  const weightKg = parseWeight(props.weight)
-
+function PediatricBody(props: { title: string; doses: readonly PediatricDose[]; weightKg: number | null }) {
   return (
     <>
-      <WeightField value={props.weight} onChange={props.onWeightChange} />
-      <ul className="mt-6">
+      <ul>
         {props.doses.map((d, i) => (
-          <DoseRow key={i} dose={d} weightKg={weightKg} />
+          <DoseRow key={i} dose={d} weightKg={props.weightKg} />
         ))}
       </ul>
       <div className="mt-6">
-        <CopyButton text={pediatricText(props.title, props.doses, weightKg)} label="Copiar dose" />
+        <CopyButton text={pediatricText(props.title, props.doses, props.weightKg)} label="Copiar dose" />
       </div>
       <p className="mt-4 text-sm text-tinta-2">
         Conta igual à do MedDeck: peso × mg/kg, limitada à dose máxima do cálculo; gotas contadas a 20 por ml.
@@ -138,7 +112,7 @@ function DoseRow({ dose: d, weightKg }: { dose: PediatricDose; weightKg: number 
         </p>
       ) : (
         <p className="mt-1 text-tinta-2">
-          {weightKg ? 'Esta forma não tem cálculo automático: siga a nota abaixo.' : 'Informe o peso para calcular a dose.'}
+          {weightKg ? 'Esta forma não tem cálculo automático: siga a nota abaixo.' : 'Informe o peso acima para calcular a dose.'}
         </p>
       )}
       {capped && (

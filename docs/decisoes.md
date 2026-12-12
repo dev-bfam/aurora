@@ -56,6 +56,8 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
 
 ## D5 — Dados de pacientes ficam só no aparelho
 
+**Substituída pela D18 em 2026-12-12:** não há mais histórico de pacientes.
+
 - **Data:** 2026-12-12. **Aprovou:** Bruno.
 - **Decisão:** o histórico de pacientes (receitas e atestados gerados, lista do plantão,
   acompanhamento entre plantões) é guardado só no aparelho. Fica cifrado por PIN e é
@@ -141,6 +143,9 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
   depois.
 
 ## D12 — Onde cada lista do original mora
+
+**Em parte substituída pela D17 em 2026-12-12:** a seção Condutas saiu. Exame físico e
+conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Adulto.
 
 - **Data:** 2026-12-12. **Aprovou:** Bruno.
 - **Decisão:**
@@ -252,3 +257,65 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
 - **Perde-se:** a cor deixa de ser reservada a cuidado, alerta e ao que se toca. Por isso
   a emergência usa rosa, e não o vermelho do alerta. O âmbar da IM fica perto do tom de
   cuidado; os dois não aparecem na mesma tela, porque nenhuma receita de pediatria é IM.
+
+## D17 — Tela Plantão, na ordem de trabalho da usuária
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno, a partir do retorno da usuária no mesmo dia.
+- **Decisão:**
+  - O app abre na tela Plantão, que segue a ordem em que ela preenche o atendimento:
+    exame físico, conduta e receitas. É a ordem da tela "Minhas" do MedDeck.
+  - Exame físico: os textos prontos "Simples" e "Completa" e o gerador "Cirurgia", em
+    que ela marca os achados com toques e copia o texto montado. O texto aparece na tela
+    antes de copiar.
+  - Conduta: os três textos prontos da categoria CONDUTAS.
+  - Receitas: as Minhas, com as categorias em botões à vista. Cada receita abre no
+    lugar, com o botão de copiar. Escolher a categoria rola até a lista, como no original.
+  - A aba Receitas mantém as três listas (Minhas, Adulto, Pediatria), com o mesmo jeito
+    de abrir no lugar. Condutas e Pacientes saíram da barra; entrou Documentos, que vai
+    receber o atestado e a prescrição hospitalar.
+- **Por quê:** ela usa o app na UPA, com tempo contado, para copiar e colar. Nas palavras
+  dela, "não dá tempo de procurar". No original, copiar uma receita levava 3 toques; no
+  Aurora, com a categoria numa lista suspensa e a receita em outra página, levava 5.
+  Agora leva 3 de novo.
+- **Alternativas:** manter a lista com página própria para cada receita. Descartada pelo
+  número de toques.
+- **Perde-se:** o endereço próprio de cada receita, que servia para abrir uma receita
+  direto por link.
+
+## D18 — Nenhum dado de paciente guardado
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno, a partir do retorno da usuária no mesmo dia.
+- **Decisão:** o Aurora não guarda nada de paciente, em lugar nenhum. O exame físico, os
+  sinais vitais e, quando vier, o atestado ficam só na memória da tela enquanto o app
+  está aberto, e somem ao fechar. Saem o histórico de pacientes (D5) e o histórico das
+  últimas receitas copiadas, que o original guardava no navegador.
+- **Por quê:** ela disse que não fica gravado: o app serve para copiar e colar, e o
+  prontuário é o do serviço. Sem dado guardado, não sobra dado de saúde no aparelho para
+  vazar, e não é preciso PIN nem cifra.
+- **Alternativas:** manter o histórico cifrado de 7 dias (D5). Descartada: ela não usa,
+  e é o pedaço com mais risco e mais código.
+- **Perde-se:** rever um atendimento depois de fechar o app.
+
+## D19 — Cor nos botões, como no original
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno, que pediu cor na tela Plantão.
+- **Decisão:** os botões de escolha voltam a ter as cores do MedDeck, nos mesmos tons pastel
+  da D16:
+  - o que está marcado fica na cor de destaque do app, com fundo tingido e um filete
+    embaixo;
+  - no exame físico, o achado alterado, as cruzes e a localização da dor ficam em âmbar;
+    sinal negativo fica verde e sinal positivo fica rosa;
+  - nas categorias, os seis atalhos que o original coloria ficam sempre coloridos: DOR
+    rosa, IVAS azul, GECA e ATBS âmbar, ITU verde e GINECO lilás. As outras categorias
+    ficam em cinza até serem escolhidas.
+  - As cores passaram a se chamar pelo tom (ciano, âmbar, violeta, verde, rosa), porque
+    agora servem a mais de uma coisa.
+- **Por quê:** a cor faz o achado alterado saltar aos olhos antes de copiar, e os
+  atalhos mais usados ficam fáceis de achar no meio de 36 botões. É o esquema que ela
+  já conhece.
+- **Conferido:** contraste do texto com o fundo em todos os estados (parado, mouse em
+  cima, tocando, marcado): no mínimo 6,8 no tema escuro e 4,8 no claro. Para isso, o
+  fundo do botão marcado é mais claro que no original.
+- **Alternativas:** colorir todas as categorias. Descartada: com 36 cores, nenhuma se
+  destaca.
+- **Perde-se:** o rosa do sinal positivo e o da DOR são o mesmo tom, sem relação entre si.
