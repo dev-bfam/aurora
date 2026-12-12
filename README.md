@@ -10,18 +10,18 @@ e no computador, também sem internet.
 - **Último passo (2026-12-12):** o app abre na tela Plantão, na ordem de trabalho da
   usuária: exame físico (textos prontos e o gerador "Cirurgia"), conduta e receitas, com
   as categorias em botões e cada receita abrindo no lugar (D17). Nada de paciente é
-  guardado (D18). Os botões ganharam as cores do original, em pastel (D19). Antes, no
-  mesmo dia, entraram os 13 escores e a cor das categorias (D15, D16). Tudo se soma às
-  19 calculadoras e às 171 receitas (Minhas 83, Adulto 41, Pediatria 47), que já
-  tinham:
+  guardado (D18). Os botões ganharam as cores do original, em pastel (D19). As receitas
+  pediátricas das Minhas refazem a dose pelo peso, e o GECA e o IVAS pediátricos têm o
+  botão de troca de remédio (D20). Antes, no mesmo dia, entraram os 13 escores e a cor
+  das categorias (D15, D16). Tudo se soma às 19 calculadoras e às 171 receitas (Minhas
+  83, Adulto 41, Pediatria 47), que já tinham:
   - busca que ignora acento;
   - dose de pediatria pelo peso;
   - cópia no formato do original.
 - **Próximo passo:** o resto da etapa 1:
-  - conteúdo das Minhas: trocas GECA e IVAS, texto pediátrico pelo peso, CID e
-    protocolos de insulina;
-  - ferramentas: perfil do médico, atestado, prescrição hospitalar, impressão,
-    favoritos e busca externa de medicamentos;
+  - Documentos: perfil do médico, atestado com busca de CID, impressão de receita e
+    prescrição hospitalar com os protocolos de insulina;
+  - favoritos, busca externa de medicamentos e atalho de busca;
   - depois, o editor de receitas (etapa 2).
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
@@ -32,6 +32,8 @@ e no computador, também sem internet.
     - 7 pontos das calculadoras;
     - 9 pontos dos escores e 5 dúvidas herdadas do original;
     - 5 pontos do exame físico;
+    - 12 pontos da dose das Minhas pelo peso, um deles para conferir com urgência (o
+      Bactrim de 400 + 80 mg/5 ml);
     - os rótulos novos de cada parte, para aprovar.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a

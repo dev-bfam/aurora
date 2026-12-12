@@ -11,8 +11,9 @@ marcado quando está no ar e foi conferido contra o original.
 | Receitas de adulto (`DATA_RX`): para o pronto-socorro (IV/IM) e para casa, por categoria e CID | 41, em 11 categorias | no ar; falta a usuária conferir |
 | Receitas de pediatria (`DATA_PED`): dose por peso (mg/kg, concentração, frequência, dose máxima) | 47, em 9 categorias | no ar; falta a usuária conferir e revisar a lista abaixo |
 | Minhas (`MINHAS`): 68 textos prontos e 15 receitas no formato de adulto | 83, em 37 categorias | no ar; falta a usuária conferir |
-| Trocas rápidas em Minhas: GECA pediátrico (ondansetrona → bromoprida) e IVAS | 2 | a migrar |
-| Minhas pediátricas: o original refaz o texto pelo peso digitado antes de copiar | a contar | a migrar |
+| Trocas rápidas em Minhas: GECA pediátrico (ondansetrona → bromoprida) e IVAS pediátrico (cetoprofeno → predisim) | 2 | no ar (D20); texto conferido por teste |
+| Minhas pediátricas: o original refaz o texto pelo peso digitado antes de copiar | 15 textos com campo de peso, 12 remédios com regra | no ar (D20); conferido contra o original em 8.092 combinações de texto e peso |
+| Editar o texto de uma receita das Minhas antes de copiar ou imprimir, sem salvar | 1 | a migrar |
 | Mapa de CID (`CID_MAP`) | 15 grupos | a migrar |
 | Protocolos de insulina (`INSULINA_PROTOCOLOS`) | a contar | a migrar |
 
@@ -152,6 +153,32 @@ texto de cada opção dos escores que viraram escolha (por exemplo, "Ao chamado"
 Rótulos novos para aprovar: "Plantão" e "Documentos" na barra; "Conduta" como título;
 "Temperatura" e "Consciência" como grupos separados (no original eram um só); "Limpar"
 no exame; e "Categoria" acima dos botões de doença.
+
+## Para a usuária revisar: dose das Minhas pelo peso
+
+As contas são as do MedDeck. Onde o texto gerado ficava errado ou ambíguo, o Aurora
+corrigiu; o resto ficou igual.
+
+| Ponto | No original | No Aurora | O que ela decide |
+|---|---|---|---|
+| "POR KG" depois da conta | Com 12 kg, "TOMAR 1 GOTAS POR KG" virava "TOMAR 12 GOTAS POR KG", que dá para ler como 144 gotas (GECA pediátrico, dipirona e bromoprida) | Vira "TOMAR 12 GOTAS" | Nada |
+| Ondansetrona no GECA pediátrico | O texto traz duas faixas ("≤15KG: 5 ML" e ">15KG: 10 ML"), e o peso reescrevia as duas com o mesmo número: com 12 kg, ">15KG: TOMAR 5 ML" | As linhas de faixa ficam como ela escreveu | Conferir as faixas: 5 ml são 4 mg e 10 ml são 8 mg (frasco de 4 mg/5 ml) |
+| Bactrim no "ITU — BACTRIM (PED)" | A conta é 0,5 ml/kg, que serve ao frasco de 200 + 40 mg/5 ml. Esta receita usa o frasco de 400 + 80 mg/5 ml, e a mesma conta dá o dobro de remédio por dose | Esta receita não é recalculada; aparece o aviso "Esta receita não tem cálculo automático pelo peso" | **Conferir a dose e o frasco** |
+| Cefalexina (PED) | O texto diz "TOMAR 5 NML"; por causa do "N", o peso não muda nada | Igual | Se corrige para "5 ML" (aí o peso passa a calcular) |
+| Remédio sem regra depois de um com regra | Herdava a conta do anterior | Não herda. Nenhum texto atual muda por isso; vale para os que ela criar no editor | Nada |
+| Número com casa decimal | "4.5 ML", com ponto | "4,5 ML", com vírgula | Nada |
+| Campo de peso em "ORTOPEDICO — ARTICULAR" | Aparecia, porque o nome tem "PED" no meio | Não aparece | Nada |
+| Onde fica o peso | Um campo em cada receita, que some ao fechar | Igual; nada é guardado (D18) | Nada |
+| Dose máxima | Só a dipirona para (40 gotas). As outras contas crescem sem limite: com 45 kg, o Bactrim (PED) dá 22,5 ml por dose; com 70 kg, a azitromicina dá 17,5 ml por dia | Iguais; acima de 40 kg aparece o aviso "Acima de 40 kg, confira cada dose" | **Se quer um teto em cada remédio** |
+| Peso mínimo | Aceitava qualquer número; com 0,4 kg saía "TOMAR 0 GOTAS" | Abaixo de 1 kg, o campo mostra erro e o texto não muda | Nada |
+| "IVAS — NIMESULIDA" e "IVAS — COM PREDISIM" | Receitas de adulto, em comprimido, que ganham o campo de peso só por causa do xarope Seki. Com peso de criança, só a linha do Seki muda | Igual | Se essas duas devem ter o campo de peso |
+| Loratadina PED com exatamente 30 kg | O cabeçalho diz "ABAIXO DE 30 KG 5 ML", e a conta dá 5 ml até 30 kg, inclusive | Igual | Qual vale em 30 kg |
+
+Rótulos novos para aprovar: "Substituir ondansetrona por bromoprida" e "Substituir
+cetoprofeno por predisim" (no original eram em maiúsculas, e o botão trocava de nome
+quando ligado; aqui o nome fica e o botão fica marcado), "Esta receita não tem
+cálculo automático pelo peso." e "Acima de 40 kg, confira cada dose: nestas contas, só a
+dipirona tem dose máxima."
 
 ## Fica de fora, de propósito
 

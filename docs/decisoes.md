@@ -319,3 +319,28 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
 - **Alternativas:** colorir todas as categorias. Descartada: com 36 cores, nenhuma se
   destaca.
 - **Perde-se:** o rosa do sinal positivo e o da DOR são o mesmo tom, sem relação entre si.
+
+## D20 — Dose das Minhas pelo peso e trocas de remédio
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("siga" para o resto da etapa 1).
+- **Decisão:**
+  - As receitas das Minhas que o original recalculava pelo peso ganham o campo "Peso
+    (kg)" dentro da receita aberta, como lá. O texto na tela e o texto copiado já saem
+    com as doses do peso.
+  - O peso vale só para aquela receita e some ao fechar. Assim, o peso de uma criança
+    não muda, sem querer, uma receita de adulto aberta ao lado.
+  - O GECA pediátrico e o IVAS pediátrico ganham o botão de troca do original:
+    ondansetrona por bromoprida e cetoprofeno por predisim.
+  - As contas são as do original (D14), com correções no texto gerado, todas na lista de
+    revisão do levantamento. O peso precisa ser de pelo menos 1 kg, e acima de 40 kg
+    aparece um aviso para conferir cada dose, porque só a dipirona tem dose máxima. A mais séria: "TOMAR 12 GOTAS POR KG", que dá para
+    ler como 12 gotas vezes o peso, vira "TOMAR 12 GOTAS". E a receita de Bactrim com
+    frasco de 400 + 80 mg/5 ml deixa de ser recalculada, porque a conta do original é a
+    do frasco de 200 + 40 e daria o dobro da dose.
+- **Por quê:** é o que ela já usa na UPA. Um texto de dose ambíguo, num papel que vai
+  para a mão da família, é o tipo de erro que o app não pode introduzir.
+- **Conferido:** teste com as saídas de cada caso, e uma comparação com a conta do
+  original em 8.092 combinações de texto e peso. Só as correções de propósito diferem.
+- **Alternativas:** um peso só para a lista inteira, como na Pediatria. Descartada pelo
+  risco de recalcular uma receita de adulto.
+- **Perde-se:** digitar o peso de novo em cada receita aberta.

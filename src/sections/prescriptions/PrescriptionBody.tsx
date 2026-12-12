@@ -1,16 +1,19 @@
 import { useId, useState } from 'react'
+import { Choices } from '../../components/Choices'
 import { CopyBlock } from '../../components/CopyBlock'
 import { CopyButton } from '../../components/CopyButton'
 import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
-import { formatDose, pediatricDose } from '../../domain/pediatricDose'
+import { applySwap, MIN_WEIGHT_KG, needsWeight, swapFor, weighText } from '../../domain/mineDose'
+import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
+import { WeightField } from './WeightField'
 
 type HeadingLevel = 3 | 4
 
 type Props = { prescription: Prescription; weightKg: number | null; level: HeadingLevel }
 
 export function PrescriptionBody({ prescription: p, weightKg, level }: Props) {
-  if (p.kind === 'text') return <CopyBlock text={p.text} label="Copiar texto" />
+  if (p.kind === 'text') return <TextBody prescription={p} />
   if (p.kind === 'pediatric') return <PediatricBody title={p.title} doses={p.doses} weightKg={weightKg} />
   return (
     <>
@@ -19,6 +22,45 @@ export function PrescriptionBody({ prescription: p, weightKg, level }: Props) {
       )}
       {p.home.length > 0 && <ItemGroup title="Receita para casa" items={p.home} format={homeText} variant="primary" level={level} />}
     </>
+  )
+}
+
+function TextBody({ prescription: p }: { prescription: Extract<Prescription, { kind: 'text' }> }) {
+  const swap = swapFor(p.id)
+  const [swapped, setSwapped] = useState(false)
+  const [weight, setWeight] = useState('')
+  const weightId = useId()
+  const kg = parseWeight(weight)
+  const base = swap && swapped ? applySwap(swap, p.text) : p.text
+  const result = kg !== null && kg >= MIN_WEIGHT_KG ? weighText(base, kg) : null
+  const text = result ? result.text : base
+
+  return (
+    <div className="grid gap-4">
+      {swap && (
+        <Choices
+          label="Troca de remédio"
+          hideLabel
+          options={[{ id: swap.id, label: swap.label, tone: swapped ? 'verde' : 'ambar', lit: true }]}
+          isPressed={() => swapped}
+          onPress={() => setSwapped(!swapped)}
+        />
+      )}
+      {needsWeight(p.title, p.category, p.text) && (
+        <div>
+          <WeightField id={weightId} value={weight} onChange={setWeight} minKg={MIN_WEIGHT_KG} />
+          {result && !result.calculated && (
+            <p className="mt-2 text-sm text-tinta-2">Esta receita não tem cálculo automático pelo peso.</p>
+          )}
+          {result?.calculated && kg !== null && kg > 40 && (
+            <p className="mt-2 text-sm font-semibold text-cuidado">
+              Acima de 40 kg, confira cada dose: nestas contas, só a dipirona tem dose máxima.
+            </p>
+          )}
+        </div>
+      )}
+      <CopyBlock text={text} label="Copiar texto" />
+    </div>
   )
 }
 
