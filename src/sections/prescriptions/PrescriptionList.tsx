@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Field, inputClass } from '../../components/Field'
+import { CategoryLabel } from '../../components/CategoryLabel'
 import { Segmented } from '../../components/Segmented'
 import { CATALOG, categoriesOf, COLLECTIONS, filterPrescriptions } from '../../data/catalog'
 import type { Prescription } from '../../data/types'
@@ -98,7 +99,7 @@ function Row({ prescription: p, weightKg }: { prescription: Prescription; weight
       >
         <span className="block leading-snug font-semibold">{p.title}</span>
         <span className="mt-0.5 flex flex-wrap gap-x-4 text-sm text-tinta-2">
-          <span>{p.category}</span>
+          <CategoryLabel prescription={p} />
           {p.route && <span>{p.route}</span>}
           {dose && firstDose && (
             <span className="font-semibold text-tinta">

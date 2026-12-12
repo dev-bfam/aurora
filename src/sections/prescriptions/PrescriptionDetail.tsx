@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { CopyButton } from '../../components/CopyButton'
+import { CategoryLabel } from '../../components/CategoryLabel'
 import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
@@ -13,7 +14,7 @@ export function PrescriptionDetail({ prescription: p, weight, onWeightChange }: 
     <article>
       <BackLink href="#/receitas" label="Receitas" />
       <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-tinta-2">
-        <span>{p.category}</span>
+        <CategoryLabel prescription={p} />
         {p.cid && <span>CID {p.cid}</span>}
         {p.route && <span>{p.route}</span>}
       </p>

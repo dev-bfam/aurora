@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
+import { SCORES } from '../../domain/scores'
 import { computeResult, findCalculator, GROUPS, initialValues } from './catalog'
 
 const all = GROUPS.flatMap((g) => g.calculators)
 
 describe('lista de cálculos', () => {
-  it('tem as 19 calculadoras do original, com endereços únicos', () => {
+  it('tem as 19 calculadoras do original, com endereços únicos e diferentes dos escores', () => {
     expect(all).toHaveLength(19)
-    expect(new Set(all.map((c) => c.id)).size).toBe(19)
+    const ids = [...all.map((c) => c.id), ...SCORES.map((s) => s.id)]
+    expect(new Set(ids).size).toBe(19 + SCORES.length)
   })
 
   it('sem nada digitado, nenhuma calcula; a divisão de plantão já vem com 19h e 7h', () => {

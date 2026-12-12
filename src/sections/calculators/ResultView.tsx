@@ -1,7 +1,5 @@
-import type { Dose, Line, Result, Tone } from '../../domain/calculators/result'
-
-const TONE: Record<Tone, string> = { cuidado: 'text-cuidado', alerta: 'text-alerta' }
-const toneClass = (tone?: Tone) => (tone ? TONE[tone] : '')
+import { toneClass } from '../../components/tone'
+import type { Dose, Line, Result } from '../../domain/calculators/result'
 
 export function ResultView({ result }: { result: Result }) {
   if (result.kind === 'message') return <p className="text-tinta-2">{result.text}</p>

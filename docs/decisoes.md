@@ -212,3 +212,43 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
     descartada, porque é conduta e cabe à usuária.
 - **Perde-se:** em dois pontos, o Aurora mostra algo diferente do que ela via no
   MedDeck, até ela revisar.
+
+## D15 — Escores: textos e faixas do original, pontuação do instrumento publicado
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno, dentro da regra da D14.
+- **Decisão:**
+  - Os 13 escores repetem os títulos, as descrições, as faixas de corte, os textos e as
+    cores do resultado do MedDeck. Um teste fixa cada faixa.
+  - Em cinco deles o original não conseguia chegar ao total do instrumento: Glasgow,
+    NEWS2, Child-Pugh, CIWA-Ar e Rockall. O Aurora pontua como o instrumento publicado,
+    com uma escolha por parâmetro no lugar de caixas soltas. CHA₂DS₂-VASc ganhou a idade
+    como escolha única, pelo mesmo motivo.
+  - Toda escolha começa vazia, e o total só sai com todas marcadas. Um total parcial
+    pareceria um Glasgow baixo, e um NEWS2 com sinais vitais já preenchidos como normais
+    mostraria "Baixo risco" antes de qualquer medida.
+  - NEWS2 ganhou o aviso do parâmetro isolado com 3 pontos. É o único acréscimo de
+    conduta, e está marcado na lista de revisão para ela manter ou tirar.
+- **Por quê:** é a mesma regra da D14. Um escore que soma errado leva a uma faixa errada:
+  no original, só a bilirrubina entre 2 e 3 já classificava a cirrose como Child B.
+- **Alternativas:** manter as caixas do original e só avisar. Descartada: o aviso não
+  corrige o total, e a tela continuaria aceitando duas respostas no mesmo grupo.
+- **Perde-se:** a ordem arrastável dos escores, até chegarem os favoritos. Nos cinco
+  escores, a tela também ficou diferente da que ela conhece.
+
+## D16 — Cor das categorias
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** a categoria de cada receita volta a ter a cor que tinha no MedDeck, em tom
+  pastel e sem brilho nem piscar. Nas Minhas, ela era sempre azul. Em Adulto e
+  Pediatria, a cor vinha da via: VO azul, IM âmbar, IV e inalatória lilás, tópica
+  verde, emergência rosa. No tema claro, os mesmos tons ficam escuros. O texto da via
+  continua ao lado, em cinza.
+- **Por quê:** a cor deixa achar a receita de relance na lista, e a usuária já está
+  acostumada a ela. O que a D7 recusou foi o neon, não a cor.
+- **Conferido:** contraste de 9,8 a 12,5 no tema escuro e de 5,9 a 6,7 no claro; o mínimo
+  é 4,5.
+- **Alternativas:** pintar só a via. Descartada: o Bruno pediu a cor na categoria, que é
+  onde ela estava no original.
+- **Perde-se:** a cor deixa de ser reservada a cuidado, alerta e ao que se toca. Por isso
+  a emergência usa rosa, e não o vermelho do alerta. O âmbar da IM fica perto do tom de
+  cuidado; os dois não aparecem na mesma tela, porque nenhuma receita de pediatria é IM.

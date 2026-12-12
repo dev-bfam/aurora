@@ -44,8 +44,10 @@ Cada uma ganha teste automático que compara o resultado com o do original.
 
 ## Escores
 
-CHA₂DS₂-VASc, Wells (TEP), Wells (TVP), qSOFA, Alvarado, NEWS2, CURB-65, Glasgow
-(resumo), HAS-BLED, Child-Pugh, Ranson, CIWA-Ar, Rockall. São 13, todos a migrar.
+Os 13 estão no ar, em Cálculos → Escores, cada um conferido por teste: CHA₂DS₂-VASc,
+Wells (TEP), Wells (TVP), qSOFA, Alvarado, NEWS2, CURB-65, Glasgow (resumo), HAS-BLED,
+Child-Pugh, Ranson, CIWA-Ar e Rockall. Textos, faixas e cores do resultado são os do
+original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revisão abaixo.
 
 ## Ferramentas
 
@@ -100,6 +102,39 @@ decide se mudam.
 | Gasometria, PaFi | Abaixo de 200, "SDRA grave"; abaixo de 300, "SDRA moderada"; abaixo de 400, "comprometida" | Igual | Se quer as faixas de Berlim (até 100 grave, até 200 moderada, até 300 leve) |
 | Fentanil contínuo, texto da diluição | "10 amp (500mcg) puro = 10ml": 500 mcg é uma ampola de 10 mL, não dez | Igual; a conta usa 5 e 50 mcg/mL e fecha | Como quer o texto |
 | Arredondamento nas bordas | A faixa usa o valor sem arredondar. Clearance de 14,6 aparece como "15 ml/min" com "G5", e PaFi de 199,6 aparece como "200 — SDRA grave". Em pesos de 1 a 2 kg, alguns volumes saem "0,0 mL" | Igual | Se quer mais casas decimais nesses casos |
+
+## Para a usuária revisar: escores
+
+Nos cinco primeiros, o original não conseguia dar o total certo do instrumento, e o
+Aurora pontua como o instrumento publicado (D15). As faixas e os textos do resultado
+continuam os dela.
+
+| Escore | No original | No Aurora | O que ela decide |
+|---|---|---|---|
+| Glasgow | Caixas de marcar sem a opção "nenhuma" (1 ponto): ausência de resposta valia 0, e dava para marcar duas respostas do mesmo grupo. Olhos espontâneos, verbal nenhuma e motor obedece davam 10 | Uma escolha por grupo, com "Nenhuma"; o total só sai com os três marcados. O mesmo caso dá 11 | Nada; é só para ela saber |
+| Child-Pugh | Cada item alterado somava 2, fosse grau 2 ou 3. Só a bilirrubina entre 2 e 3 já dava 7, Child B | Cada parâmetro vale 1, 2 ou 3. O mesmo caso dá 6, Child A | Nada; é só para ela saber |
+| CIWA-Ar | Cada item marcado somava 4 (desorientação, 2), embora o rótulo diga de 0 a 7 | Cada item tem escolha de 0 a 7 (desorientação, 0 a 4) | Nada; é só para ela saber |
+| NEWS2 | Faixas juntas ("FR 21–24 ou 9–11" valia 2) e faixas faltando: SatO₂ 94–95, PAS 101–110, FC 111–130, temperatura até 35 °C. FC 125 somava 0 | Faixas da escala 1 do NEWS2, uma escolha por parâmetro. FC 125 soma 2 | Nada; é só para ela saber |
+| NEWS2, parâmetro isolado | Total abaixo de 5 era sempre "Baixo risco" | Acrescentado: com um parâmetro valendo 3, aparece "Baixo-médio risco: um parâmetro com 3 pontos — avaliação urgente", como recomenda o instrumento | Se quer manter esse aviso |
+| Rockall | "FC ≥100 ou PAS <100" valia 1, e choque só com as duas juntas valia 2 | Sem choque 0; FC ≥100 com PAS ≥100 vale 1; PAS <100 vale 2, como no instrumento | Nada; é só para ela saber |
+| CHA₂DS₂-VASc | As duas faixas de idade podiam ser marcadas juntas | Idade é uma escolha só | Nada; é só para ela saber |
+| Abertura dos escores | Antes de mexer, mostrava "0 pontos" sem faixa | Nos escores de escolha (NEWS2, Glasgow, Child-Pugh, CIWA-Ar, Rockall, idade no CHA₂DS₂-VASc), nada vem marcado e o total só sai com tudo respondido. Nos de marcar, o total sai desde o início | Nada; é só para ela saber |
+| Ordem dos escores | Dava para arrastar e mudar a ordem | Ordem fixa por enquanto; volta junto com os favoritos | Nada |
+
+Estes vêm iguais ao original; o revisor do Aurora levantou a dúvida, e só ela decide:
+
+| Escore | Como está | A dúvida |
+|---|---|---|
+| CHA₂DS₂-VASc | A faixa não olha o sexo: mulher só com o ponto do sexo (1) vê "Considerar anticoagulação", e com mais um fator (2), "Anticoagulação indicada" | A própria descrição diz "≥3 (mulheres)". A diretriz europeia de 2024 passou a usar o CHA₂DS₂-VA, sem o sexo |
+| Rockall | Até 2 baixo, 3 e 4 moderado, a partir de 5 alto | Na literatura, o corte mais citado é até 2 baixo e a partir de 8 alto |
+| Ranson | A descrição diz "≥3 = grave", mas 3 e 4 aparecem como "Pancreatite moderada" | Qual dos dois vale |
+| CURB-65 | "Ureia >50 mg/dL (>7 mmol/L)" | 7 mmol/L de ureia são cerca de 42 mg/dL |
+| Child-Pugh | Child A com "sobrevida 95% em 1 ano" | A cifra mais citada é 100% |
+
+Rótulos novos, escritos para o Aurora, que ela precisa aprovar: "Calculadoras" e
+"Escores" nas abas de Cálculos; "Falta marcar: …" quando algum grupo está vazio; e o
+texto de cada opção dos escores que viraram escolha (por exemplo, "Ao chamado",
+"Nenhuma", "2,8–3,5", "Taquicardia (FC ≥100 e PAS ≥100)").
 
 ## Fica de fora, de propósito
 

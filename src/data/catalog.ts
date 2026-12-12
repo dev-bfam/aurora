@@ -36,6 +36,12 @@ export const CATALOG: Record<CollectionId, readonly Prescription[]> = {
   pediatria: (pediatricData as RawEntry[]).map(toPrescription),
 }
 
+const MINE_IDS = new Set(CATALOG.minhas.map((p) => p.id))
+
+export function isMine(p: Prescription): boolean {
+  return MINE_IDS.has(p.id)
+}
+
 export function findPrescription(id: string): Prescription | undefined {
   return Object.values(CATALOG).flat().find((p) => p.id === id)
 }

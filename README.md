@@ -7,22 +7,31 @@ e no computador, também sem internet.
 
 - **Fase:** etapa 1 de 3, o app com todo o conteúdo do MedDeck, só para leitura e
   funcionando sem internet.
-- **Último passo (2026-12-12):** as 19 calculadoras do original estão no ar, cada uma
-  com teste que fixa o resultado. Elas se somam às 171 receitas (Minhas 83, Adulto 41,
-  Pediatria 47), que já tinham:
+- **Último passo (2026-12-12):** os 13 escores do original estão no ar, em Cálculos →
+  Escores, e a categoria de cada receita voltou a ter a cor do original, em tom pastel (D15,
+  D16). Eles se somam às 19 calculadoras, cada uma com teste que fixa o resultado, e às
+  171 receitas (Minhas 83, Adulto 41, Pediatria 47), que já tinham:
   - busca que ignora acento;
   - dose de pediatria pelo peso;
   - cópia no formato do original.
-- **Próximo passo:** o Bruno decide a ordem:
-  - o editor de receitas (etapa 2), para a usuária já poder mudar e criar receitas;
-  - ou o que falta da etapa 1: escores, prescrição hospitalar, atestado e impressão.
+- **Próximo passo:** o Bruno decide a proposta feita a partir do retorno da usuária
+  (2026-12-12): ela usa o app na UPA, com tempo contado, para copiar exame físico, conduta
+  e receita, nessa ordem, e não guarda dado de paciente. A proposta põe o exame físico na
+  frente e tira o histórico de pacientes. Depois, o resto da etapa 1:
+  - conteúdo das Minhas: trocas GECA e IVAS, texto pediátrico pelo peso, CID e
+    protocolos de insulina;
+  - ferramentas: perfil do médico, atestado, prescrição hospitalar, impressão, modelos
+    de anamnese e exame, favoritos e busca externa de medicamentos;
+  - depois, o editor de receitas (etapa 2).
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
   - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da
     usuária.
     - 6 receitas de pediatria em que o teto do cálculo difere da nota;
-    - 7 pontos das calculadoras.
+    - 7 pontos das calculadoras;
+    - 9 pontos dos escores e 5 dúvidas herdadas do original, com os rótulos novos
+      para aprovar.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.

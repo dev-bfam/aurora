@@ -14,6 +14,11 @@
   --sobre-acento: #0b1715;
   --cuidado: #f2c14e;
   --alerta: #ff8a80;
+  --via-vo: #9fdcef;
+  --via-im: #f1d08f;
+  --via-iv: #cbb6f5;
+  --via-topica: #a3e2c6;
+  --via-emergencia: #f5a8b6;
 }
 
 :root[data-tema="claro"] {
@@ -27,6 +32,11 @@
   --sobre-acento: #ffffff;
   --cuidado: #8a5a00;
   --alerta: #b3261e;
+  --via-vo: #0b6585;
+  --via-im: #8a5a00;
+  --via-iv: #6b46c1;
+  --via-topica: #1d6b4c;
+  --via-emergencia: #b0213f;
 }
 
 @theme inline {
@@ -39,6 +49,11 @@
   --color-sobre-acento: var(--sobre-acento);
   --color-cuidado: var(--cuidado);
   --color-alerta: var(--alerta);
+  --color-via-vo: var(--via-vo);
+  --color-via-im: var(--via-im);
+  --color-via-iv: var(--via-iv);
+  --color-via-topica: var(--via-topica);
+  --color-via-emergencia: var(--via-emergencia);
   --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
 }
 
