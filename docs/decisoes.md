@@ -173,3 +173,42 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
   muda pela mão de quem prescreve.
 - **Perde-se:** até a revisão dela, o Aurora repete as inconsistências que o original já
   tem.
+
+## D14 — Calculadoras: iguais ao original, menos onde a conta está errada
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:**
+  - As 19 calculadoras repetem as contas, as casas decimais e as faixas do MedDeck,
+    inclusive a ordem de arredondamento. Um teste fixa cada resultado.
+  - Onde o próprio original tem erro de conta, e não de conduta, o Aurora não repete o
+    número errado:
+    - MgSO₄ na asma: o volume mostrado era dez vezes menor que o da diluição escrita ao
+      lado;
+    - ânion gap estimado na gasometria: a conta dava ~92 para valores normais;
+    - transfusão: por arredondamento do computador, uma diferença exata de 1 g/dL
+      pedia 2 CH.
+
+    Os três estão na lista de revisão da usuária (levantamento).
+  - A concentração da alfentanila (55,4 mcg/mL) parece dez vezes menor que a da
+    apresentação usual (0,5 mg/mL). Isso é conteúdo, então o número fica, mas o resultado
+    traz um aviso para conferir a ampola. Ela decide o valor.
+  - O campo "Via de adrenalina" da anafilaxia saiu, porque não mudava nada no resultado.
+  - Travas novas, todas de digitação:
+    - nenhuma conta sai enquanto houver um valor inválido na tela;
+    - o peso vai de 1 a 100 kg nas calculadoras pediátricas (o limite que o original
+      declarava no campo) e até 300 kg nas outras;
+    - o pH vai de 6,5 a 8,0;
+    - a FiO₂ vai de 21 a 100%;
+    - a correção de sódio recusa alvo menor que o atual e solução com menos sódio que o
+      paciente. No original, as duas davam volume negativo.
+- **Por quê:**
+  - Repetir o original deixa a usuária reconhecer cada número que já usa.
+  - Repetir um erro de conta conhecido num app de dose é pior que avisar.
+  - No original, um campo opcional inválido, como "0,5" na FiO₂, virava o valor padrão
+    calado, e a PaFi saía absurda e marcada como normal.
+- **Alternativas:**
+  - Repetir tudo, inclusive os erros: descartada pelo motivo acima.
+  - Corrigir também as faixas clínicas, como a PaFi pelos critérios de Berlim:
+    descartada, porque é conduta e cabe à usuária.
+- **Perde-se:** em dois pontos, o Aurora mostra algo diferente do que ela via no
+  MedDeck, até ela revisar.

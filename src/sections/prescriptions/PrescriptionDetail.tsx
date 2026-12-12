@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton'
 import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
-import { BackLink } from './PrescriptionsSection'
+import { BackLink } from '../../components/BackLink'
 import { WeightField } from './WeightField'
 
 type Props = { prescription: Prescription; weight: string; onWeightChange: (weight: string) => void }
@@ -11,7 +11,7 @@ type Props = { prescription: Prescription; weight: string; onWeightChange: (weig
 export function PrescriptionDetail({ prescription: p, weight, onWeightChange }: Props) {
   return (
     <article>
-      <BackLink />
+      <BackLink href="#/receitas" label="Receitas" />
       <p className="mt-2 flex flex-wrap gap-x-4 text-sm text-tinta-2">
         <span>{p.category}</span>
         {p.cid && <span>CID {p.cid}</span>}

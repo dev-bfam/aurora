@@ -1,4 +1,5 @@
 import type { Item, PediatricDose } from '../data/types'
+import { plain } from './numbers'
 import { formatDose, pediatricDose } from './pediatricDose'
 
 // Os três formatos abaixo são os mesmos do MedDeck, porque a usuária já cola esses
@@ -13,10 +14,9 @@ export function homeText(items: readonly Item[]): string {
 }
 
 export function pediatricText(title: string, doses: readonly PediatricDose[], weightKg: number | null): string {
-  const weight = String(weightKg).replace('.', ',')
   const lines = doses.map((d) => {
     const result = weightKg ? pediatricDose(d, weightKg) : null
-    return d.notes + (result ? `\n→ ${weight}kg: ${formatDose(result)} por dose (${d.frequency})` : '') + '\n'
+    return d.notes + (result && weightKg ? `\n→ ${plain(weightKg)}kg: ${formatDose(result)} por dose (${d.frequency})` : '') + '\n'
   })
   return title + '\n' + lines.join('')
 }

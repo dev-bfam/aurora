@@ -1,4 +1,5 @@
 import type { PediatricDose } from '../data/types'
+import { fixed, parsePositive } from './numbers'
 
 export type DoseResult = { amount: number; unit: 'gotas' | 'ml' | 'mg' }
 
@@ -18,18 +19,10 @@ export function pediatricDose(dose: PediatricDose, weightKg: number): DoseResult
 }
 
 export function formatDose(result: DoseResult): string {
-  const digits = result.unit === 'ml' ? 1 : 0
-  const amount = result.amount.toLocaleString('pt-BR', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-    useGrouping: false,
-  })
-  return `${amount} ${result.unit}`
+  return `${fixed(result.amount, result.unit === 'ml' ? 1 : 0)} ${result.unit}`
 }
 
 export function parseWeight(input: string): number | null {
-  const text = input.trim()
-  if (!/^\d+([.,]\d+)?$/.test(text)) return null
-  const value = Number(text.replace(',', '.'))
-  return value > 0 && value <= 200 ? value : null
+  const value = parsePositive(input)
+  return value !== null && value <= 200 ? value : null
 }

@@ -7,18 +7,22 @@ e no computador, também sem internet.
 
 - **Fase:** etapa 1 de 3, o app com todo o conteúdo do MedDeck, só para leitura e
   funcionando sem internet.
-- **Último passo (2026-12-12):** as 171 receitas do original estão no ar, divididas
-  em Minhas (83), Adulto (41) e Pediatria (47). Já funcionam:
-  - a busca, que ignora acento;
-  - o filtro por categoria;
-  - a dose de pediatria calculada pelo peso;
-  - a cópia no mesmo formato do original.
-- **Próximo passo:** as calculadoras, cada uma com teste comparando o resultado com o do
-  original. Depois vêm os escores e as ferramentas: prescrição hospitalar, atestado e
-  impressão.
+- **Último passo (2026-12-12):** as 19 calculadoras do original estão no ar, cada uma
+  com teste que fixa o resultado. Elas se somam às 171 receitas (Minhas 83, Adulto 41,
+  Pediatria 47), que já tinham:
+  - busca que ignora acento;
+  - dose de pediatria pelo peso;
+  - cópia no formato do original.
+- **Próximo passo:** o Bruno decide a ordem:
+  - o editor de receitas (etapa 2), para a usuária já poder mudar e criar receitas;
+  - ou o que falta da etapa 1: escores, prescrição hospitalar, atestado e impressão.
 - **Pendências:**
-  - Conferir as receitas e revisar as 6 receitas de pediatria em que o teto do cálculo
-    difere da nota ([docs/levantamento.md](docs/levantamento.md)): depende da usuária.
+  - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
+    dez vezes no volume, herdado do original: depende da usuária.
+  - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da
+    usuária.
+    - 6 receitas de pediatria em que o teto do cálculo difere da nota;
+    - 7 pontos das calculadoras.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.

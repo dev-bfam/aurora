@@ -1,6 +1,7 @@
 import { Nav } from './components/Nav'
 import type { Section } from './lib/route'
 import { useRoute } from './lib/useRoute'
+import { CalculatorsSection } from './sections/calculators/CalculatorsSection'
 import { PrescriptionsSection } from './sections/prescriptions/PrescriptionsSection'
 
 const TITLES: Record<Section, string> = {
@@ -23,6 +24,8 @@ export function App() {
       <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-12">
         {route.section === 'receitas' ? (
           <PrescriptionsSection id={route.id} />
+        ) : route.section === 'calculos' ? (
+          <CalculatorsSection id={route.id} />
         ) : (
           <>
             <h1 className="text-2xl leading-tight font-semibold">{TITLES[route.section]}</h1>

@@ -22,25 +22,25 @@ Cada uma ganha teste automático que compara o resultado com o do original.
 
 | Calculadora | Situação |
 |---|---|
-| Anafilaxia pediátrica | a migrar |
-| Crise de asma pediátrica | a migrar |
-| Gasometria arterial | a migrar |
-| Sequência rápida de intubação (IOT) | a migrar |
-| Gotejamento de soro | a migrar |
-| Noradrenalina | a migrar |
-| Dobutamina | a migrar |
-| Fentanil contínuo | a migrar |
-| Midazolam contínuo | a migrar |
-| Superfície corporal | a migrar |
-| Clearance de creatinina | a migrar |
-| IMC | a migrar |
-| Parkland (queimadura) | a migrar |
-| Déficit de água livre | a migrar |
-| Correção de sódio | a migrar |
-| Anion gap | a migrar |
-| Transfusão (Hb) | a migrar |
-| Correção de cálcio (albumina) | a migrar |
-| Divisão de plantão | a migrar |
+| Anafilaxia pediátrica | no ar; conferida por teste |
+| Crise de asma pediátrica | no ar; conferida por teste |
+| Gasometria arterial | no ar; conferida por teste |
+| Sequência rápida de intubação (IOT) | no ar; conferida por teste |
+| Gotejamento de soro | no ar; conferida por teste |
+| Noradrenalina | no ar; conferida por teste |
+| Dobutamina | no ar; conferida por teste |
+| Fentanil contínuo | no ar; conferida por teste |
+| Midazolam contínuo | no ar; conferida por teste |
+| Superfície corporal | no ar; conferida por teste |
+| Clearance de creatinina | no ar; conferida por teste |
+| IMC | no ar; conferida por teste |
+| Parkland (queimadura) | no ar; conferida por teste |
+| Déficit de água livre | no ar; conferida por teste |
+| Correção de sódio | no ar; conferida por teste |
+| Anion gap | no ar; conferida por teste |
+| Transfusão (Hb) | no ar; conferida por teste |
+| Correção de cálcio (albumina) | no ar; conferida por teste |
+| Divisão de plantão | no ar; conferida por teste |
 
 ## Escores
 
@@ -78,6 +78,28 @@ mostra a nota ao lado. Só a usuária decide qual dos dois está certo.
 
 Também a conferir: a conta das gotas supõe **20 gotas por ml em todos os frascos**, como no
 original.
+
+## Para a usuária revisar: calculadoras
+
+**Primeiro, o mais urgente: alfentanila na IOT.** O original calcula o volume para
+55,4 mcg/mL. A apresentação usual é 0,5 mg/mL (500 mcg/mL). Se a ampola do hospital for
+essa, o volume na tela está **dez vezes maior** (com 70 kg, 12,6–37,9 mL em vez de
+1,3–3,9 mL). O Aurora manteve o número, porque é conteúdo dela, mas avisa no próprio
+resultado para conferir a ampola. Ela precisa dizer qual concentração usa.
+
+Nos três primeiros itens da tabela, o erro é de conta do original, não de conduta. Neles,
+o Aurora não repete o número errado (D14). Os outros seguem iguais ao original, e só ela
+decide se mudam.
+
+| Calculadora | No original | No Aurora | O que ela decide |
+|---|---|---|---|
+| Transfusão | Por erro de arredondamento do computador, uma diferença exata de 1 g/dL pedia 2 CH (por exemplo, de 7,3 para 8,3) | Pede 1 CH | Nada; é só para ela saber |
+| Crise de asma, MgSO₄ | Mostrava a dose ÷ 100 em mL "diluído a 10 mg/mL"; com 20 kg, 10 mL para 1000 mg. A 10 mg/mL, seriam 100 mL | Mostra o volume da ampola a 50% (dose ÷ 500; com 20 kg, 2,0 mL) e "diluir em SF — infundir em 20 min", sem volume final | Qual diluição usa e se quer o volume diluído na tela |
+| Gasometria, ânion gap | "Ânion Gap estimado: ~(Na − HCO₃ − 24)", que dá ~92 para valores normais | Mostra o ânion gap só quando o cloro é informado, pela mesma conta da calculadora de AG | Se o campo de cloro na gasometria serve |
+| Anafilaxia, via da adrenalina | Tinha o campo "Via de adrenalina" (IM ou EV), mas a escolha não mudava nada no resultado | O campo saiu | Se quer a dose EV do choque refratário, e qual |
+| Gasometria, PaFi | Abaixo de 200, "SDRA grave"; abaixo de 300, "SDRA moderada"; abaixo de 400, "comprometida" | Igual | Se quer as faixas de Berlim (até 100 grave, até 200 moderada, até 300 leve) |
+| Fentanil contínuo, texto da diluição | "10 amp (500mcg) puro = 10ml": 500 mcg é uma ampola de 10 mL, não dez | Igual; a conta usa 5 e 50 mcg/mL e fecha | Como quer o texto |
+| Arredondamento nas bordas | A faixa usa o valor sem arredondar. Clearance de 14,6 aparece como "15 ml/min" com "G5", e PaFi de 199,6 aparece como "200 — SDRA grave". Em pesos de 1 a 2 kg, alguns volumes saem "0,0 mL" | Igual | Se quer mais casas decimais nesses casos |
 
 ## Fica de fora, de propósito
 

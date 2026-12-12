@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { Icon } from '../../components/Icon'
+import { useState } from 'react'
+import { BackLink } from '../../components/BackLink'
 import { findPrescription, type CollectionId } from '../../data/catalog'
+import { useListScroll } from '../../lib/useListScroll'
 import { PrescriptionDetail } from './PrescriptionDetail'
 import { PrescriptionList } from './PrescriptionList'
 
@@ -8,20 +9,16 @@ export type ListState = { collection: CollectionId; query: string; category: str
 
 export function PrescriptionsSection({ id }: { id?: string }) {
   const [state, setState] = useState<ListState>({ collection: 'minhas', query: '', category: '', weight: '' })
-  const listScroll = useRef(0)
+  const rememberScroll = useListScroll(id)
   const update = (patch: Partial<ListState>) => setState((current) => ({ ...current, ...patch }))
 
-  useLayoutEffect(() => {
-    window.scrollTo(0, id ? 0 : listScroll.current)
-  }, [id])
-
-  if (!id) return <PrescriptionList state={state} onChange={update} onOpen={() => (listScroll.current = window.scrollY)} />
+  if (!id) return <PrescriptionList state={state} onChange={update} onOpen={rememberScroll} />
 
   const prescription = findPrescription(id)
   if (!prescription) {
     return (
       <>
-        <BackLink />
+        <BackLink href="#/receitas" label="Receitas" />
         <h1 className="mt-2 text-2xl leading-tight font-semibold">Receita não encontrada</h1>
         <p className="mt-2 text-tinta-2">O endereço aponta para uma receita que não existe mais. Volte para a lista e busque pelo nome.</p>
       </>
@@ -34,14 +31,5 @@ export function PrescriptionsSection({ id }: { id?: string }) {
       weight={state.weight}
       onWeightChange={(weight) => update({ weight })}
     />
-  )
-}
-
-export function BackLink() {
-  return (
-    <a href="#/receitas" className="-ml-1 inline-flex min-h-11 items-center gap-1 rounded-sm pr-2 text-acento hover:underline">
-      <Icon name="voltar" />
-      Receitas
-    </a>
   )
 }
