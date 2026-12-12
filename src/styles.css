@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-600.css";
+
+/* Tokens do visual aprovado (docs/decisoes.md, D7). Toda cor da interface sai daqui. */
+:root {
+  color-scheme: dark;
+  --fundo: #121417;
+  --barra: #1a1d21;
+  --filete: #2c3238;
+  --tinta: #e9ecef;
+  --tinta2: #a9b0b8;
+  --acento: #5ec4b6;
+  --sobre-acento: #0b1715;
+  --cuidado: #f2c14e;
+  --alerta: #ff8a80;
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #ffffff;
+  --barra: #f3f4f5;
+  --filete: #d5dade;
+  --tinta: #15191d;
+  --tinta2: #4f5760;
+  --acento: #0b6e66;
+  --sobre-acento: #ffffff;
+  --cuidado: #8a5a00;
+  --alerta: #b3261e;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-barra: var(--barra);
+  --color-filete: var(--filete);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta2);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-cuidado: var(--cuidado);
+  --color-alerta: var(--alerta);
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fundo font-sans text-base text-tinta antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0s !important;
+    }
+  }
+}

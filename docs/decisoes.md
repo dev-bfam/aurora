@@ -1,0 +1,141 @@
+# Registro de decisões
+
+Cada entrada: data, decisão, por quê, o que mais foi considerado, o que se perde, quem
+aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontando a antiga.
+
+---
+
+## D1 — Refazer como app novo, não adaptar o original
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** construir o Aurora do zero, usando o MedDeck só como fonte de conteúdo e
+  de funcionalidades.
+- **Por quê:** o original é um arquivo único de 9 mil linhas, com as receitas escritas
+  dentro do código. O login dele tem as senhas no próprio código da página, e a
+  sincronização com o Google Apps Script aceita gravação de qualquer pessoa em nome de
+  qualquer usuário.
+- **Considerado:** copiar o arquivo e ajustar o visual.
+- **Perde-se:** a rapidez de começar já com tudo funcionando.
+
+## D2 — Conteúdo clínico de origem
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno, com a usuária.
+- **Decisão:** receitas, condutas, calculadoras e escores são copiados do MedDeck
+  (github.com/igorsregatieri-collab/plantao). Segundo a usuária, o autor autorizou o uso.
+  Depois ela revisa e edita.
+- **Por quê:** é o conteúdo que a usuária já usa e confere.
+- **Perde-se:** nada a mais. O repositório de origem não tem licença, então este conteúdo
+  também não é oferecido aqui sob licença de reuso.
+
+## D3 — Como a usuária edita: editor no próprio app, sincronizado pelo GitHub
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** o app tem o próprio editor. A edição grava primeiro no aparelho, e
+  funciona sem internet. Com conexão, ela vira um registro (commit) neste repositório,
+  e os outros aparelhos recebem. O histórico e o desfazer aparecem dentro do app.
+  Construção em três etapas: só leitura, depois o editor local, depois a sincronização.
+- **Considerado:**
+  - Pages CMS: menos código. Mas a edição acontece em outro site, só com internet, e um
+    serviço de terceiros ganha permissão de escrita no repositório onde estão as doses.
+  - Edição só no aparelho: mais simples, mas o celular e o computador ficariam
+    diferentes.
+- **Perde-se:** é a opção com mais código para escrever e testar.
+
+## D4 — Chave de escrita: da conta do Bruno, restrita a este repositório
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** a sincronização usa uma chave (fine-grained token) criada na conta do
+  Bruno, com acesso só a este repositório e só ao conteúdo. O Bruno instala a chave nos
+  aparelhos da usuária, e ela fica cifrada pelo PIN dela. Cada edição é registrada com a
+  autoria da usuária, pelo e-mail privado (noreply) da conta GitHub dela. A senha da
+  usuária nunca passa por ninguém.
+- **Considerado:** a usuária gerar a chave na conta dela. Ela não vai usar o GitHub, e
+  isso acrescentaria um passo sem ganho.
+- **Perde-se:** renovar a chave quando ela expirar, e cancelá-la se um aparelho for
+  perdido, fica a cargo do Bruno.
+
+## D5 — Dados de pacientes ficam só no aparelho
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** o histórico de pacientes (receitas e atestados gerados, lista do plantão,
+  acompanhamento entre plantões) é guardado só no aparelho. Fica cifrado por PIN e é
+  apagado 7 dias depois da última anotação de cada paciente. Nunca vai para o GitHub nem
+  para outro servidor.
+- **Por quê:** o repositório é público, e dado de saúde é dado sensível pela LGPD. O
+  prontuário oficial continua sendo o do hospital.
+- **Perde-se:** o celular e o computador têm históricos separados.
+
+## D6 — Tecnologia
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** React com TypeScript, montado pelo Vite, com estilos em Tailwind. É um app
+  instalável que funciona sem internet (vite-plugin-pwa). Publicação no GitHub Pages pelo
+  GitHub Actions, testes com Vitest.
+- **Por quê:**
+  - Quase tudo é interativo: cálculo de dose, montagem de receita, editor.
+  - A tipagem segura as mudanças, e o cálculo de dose precisa de teste automático.
+  - A publicação é gratuita e não exige servidor próprio.
+- **Considerado:** Astro, que é melhor para conteúdo estático, mas aqui o conteúdo é
+  quase todo interativo.
+- **Perde-se:** o app carrega mais JavaScript do que um site estático carregaria.
+
+## D7 — Visual
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno e a usuária, a partir da proposta publicada
+  no mesmo dia.
+- **Decisão:**
+  - Tema escuro como padrão, com o claro como opção. A diretriz geral prefere o claro,
+    mas o pedido da usuária ganha: ela enxerga melhor no escuro, e o plantão é de
+    madrugada.
+  - Cores: fundo grafite #121417. O acento verde-azulado #5ec4b6 (no claro, #0b6e66)
+    vem do campo cirúrgico e marca só o que se toca. Amarelo e vermelho ficam
+    reservados para cuidado e alerta.
+  - Fonte: Atkinson Hyperlegible Next, nos pesos 400 e 600, servida pelo próprio app.
+    Foi escolhida porque separa 1/l/I e 0/O, e numa receita essa troca vira erro de
+    dose.
+  - Corpo de 16 px no celular, canto de 4 px e alvo de toque de 44 px.
+- **Considerado:** manter o neon do original. Recusado: neon, brilho, vidro e emoji são
+  exatamente o que faz a tela parecer feita por IA.
+- **Perde-se:** a identidade visual que o original já tinha.
+
+## D8 — Nome
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** Aurora.
+- **Considerado:** Cabeceira, Sereno, Farol, Alvorada, Bom plantão, Prontidão, Vigília,
+  Beira-leito, Conduta.
+
+## D9 — O que sai do original
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** sai a troca de usuários protegida por senha escrita no código, e sai o
+  envio ao Google Apps Script. Só uma pessoa usa o app.
+- **Perde-se:** o uso compartilhado por várias pessoas.
+
+## D10 — Idioma e autoria
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:**
+  - O código é escrito em inglês e a interface em português.
+  - Os registros no Git saem com o autor "Bruno Ferraz" e o e-mail privado (noreply) do
+    GitHub, configurados só neste repositório.
+- **Por quê:**
+  - Código em inglês é lido em qualquer equipe.
+  - O e-mail pessoal não aparece num repositório público.
+
+## D11 — Dependências instaladas com duas semanas de atraso
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:** os pacotes entram fixados numa versão exata que já existia havia pelo
+  menos duas semanas (`npm install --before`). Exceção: correção de segurança entra
+  na hora.
+- **Por quê:** pacote adulterado costuma ser descoberto e retirado em poucos dias. Esperar
+  tira o app da janela em que o ataque funciona.
+- **Situação na instalação:** a crítica (`cross-spawn`) foi corrigida. Ficaram 4
+  vulnerabilidades moderadas em `glob` e `minimatch`, que só existem dentro do
+  `vite-plugin-pwa`. Elas só rodam na hora de montar o app, sobre os nossos próprios
+  arquivos, e não vão para o aparelho: `npm audit --omit=dev` dá zero. A correção
+  proposta pelo npm é voltar o `vite-plugin-pwa` para a versão 1, o que perde mais do que
+  ganha. Rever quando sair a próxima versão dele.
+- **Perde-se:** a correção de defeito que não seja de segurança chega duas semanas
+  depois.
