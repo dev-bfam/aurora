@@ -139,3 +139,37 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
   ganha. Rever quando sair a próxima versão dele.
 - **Perde-se:** a correção de defeito que não seja de segurança chega duas semanas
   depois.
+
+## D12 — Onde cada lista do original mora
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:**
+  - A seção Receitas reúne três listas: Minhas, Adulto e Pediatria. Minhas vem primeiro,
+    porque é a aba que o original abre.
+  - A seção Condutas fica para o que se escreve no prontuário: modelos de anamnese, de
+    exame físico e de conduta.
+  - O peso digitado na pediatria vale tanto para a lista quanto para o detalhe.
+- **Por quê:** no original, "Minhas" mistura textos prontos e receitas, e as condutas
+  são modelos de texto do editor. Juntar as três listas de receitas deixa uma busca só
+  para tudo o que se prescreve.
+- **Perde-se:** as abas do original não aparecem uma a uma.
+
+## D13 — Fidelidade ao original na etapa 1
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno.
+- **Decisão:**
+  - A conta da dose de pediatria e o formato dos textos copiados são os mesmos do
+    MedDeck, conferidos por testes automáticos.
+  - Diferenças intencionais:
+    - o decimal sai com vírgula, e o milhar sai sem separador. "1.000 mg" seria lido
+      como 1 mg por quem vem do MedDeck, onde o ponto era o decimal;
+    - gotas sem concentração cadastrada não calculam, em vez de mostrar "Infinity";
+    - um aviso aparece quando a dose foi limitada pelo teto;
+    - as 15 entradas de Minhas no formato de adulto copiam pronto-socorro e receita
+      para casa. No original, essas entradas copiavam a palavra "undefined".
+  - Onde a nota de uma receita discorda do teto do cálculo, nada é alterado. O caso vai
+    para a lista de revisão da usuária (levantamento).
+- **Por quê:** ela já cola esses textos no sistema do hospital. E conteúdo clínico só
+  muda pela mão de quem prescreve.
+- **Perde-se:** até a revisão dela, o Aurora repete as inconsistências que o original já
+  tem.

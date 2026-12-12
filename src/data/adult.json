@@ -1,0 +1,1128 @@
+[
+  {
+    "id": "rx1",
+    "category": "Cabeça/Olhos",
+    "title": "Cefaleia / Enxaqueca",
+    "cid": "R51/G43",
+    "tag": "CEFALEIA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Dipirona 1 amp + Plasil 1 amp + Decadron 4mg + SF 100ml",
+        "directions": "EV lento"
+      },
+      {
+        "drug": "Dramin B6 DL 1 amp + Tramadol 100mg + SF 250ml",
+        "directions": "EV lento (se refratária)"
+      },
+      {
+        "drug": "Clorpromazina (Amplictil) ½-1 amp + SF 100ml",
+        "directions": "EV em 1h — acompanhar PA"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp VO 6/6h se dor"
+      },
+      {
+        "drug": "Dramin 100mg ——— 1 cx",
+        "directions": "1 cp 6/6h ou 40 gotas 6/6h"
+      },
+      {
+        "drug": "Sumatriptano (Sumax) 25mg ——— 1 cx",
+        "directions": "1 cp por dose, repetir em 2h se necessário (enxaqueca)"
+      },
+      {
+        "drug": "Neosaldina ——— 1 cx",
+        "directions": "2 cp VO 6/6h até melhora (enxaqueca tensional)"
+      }
+    ]
+  },
+  {
+    "id": "rx2",
+    "category": "Cabeça/Olhos",
+    "title": "Vertigem / Labirintite",
+    "cid": "H81.1",
+    "tag": "VERTIGEM",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Dramin B6 DL 1 amp + SF 100ml",
+        "directions": "EV lento"
+      },
+      {
+        "drug": "Diazepam 5mg 1 cp VO",
+        "directions": "Ou Clonazepam 10 gotas VO"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Dramin 100mg ——— 1 cx",
+        "directions": "1 cp 6/6h por 3 dias"
+      },
+      {
+        "drug": "Vonau (Ondansetrona) 8mg ——— 1 cx",
+        "directions": "1 cp 12/12h se náuseas"
+      },
+      {
+        "drug": "Cinarizina (Stugeron) 75mg ——— 1 cx",
+        "directions": "1 cp ao deitar por 30 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx3",
+    "category": "Cabeça/Olhos",
+    "title": "Conjuntivite",
+    "cid": "H10.9",
+    "tag": "CONJUNTIVITE",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Tobramicina (Tobrex) colírio ——— 1 frasco",
+        "directions": "1 gota 4/4h por 7 dias (bacteriana)"
+      },
+      {
+        "drug": "Lacrima Plus / Fresh Tears ——— 1 frasco",
+        "directions": "1 gota 4x/dia por 5 dias (viral)"
+      },
+      {
+        "drug": "Lavagem com SF 0,9%",
+        "directions": "Compressa fria várias vezes ao dia"
+      }
+    ]
+  },
+  {
+    "id": "rx4",
+    "category": "Respiratório",
+    "title": "Resfriado Comum",
+    "cid": "J00",
+    "tag": "RESFRIADO",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp VO 6/6h se dor ou febre"
+      },
+      {
+        "drug": "Lavagem nasal com SF 0,9%",
+        "directions": "4-6x ao dia"
+      },
+      {
+        "drug": "Afrin (descongestionante) ——— 1 frasco",
+        "directions": "3 gotas em cada narina 12/12h por max 3 dias (se muita coriza)"
+      }
+    ]
+  },
+  {
+    "id": "rx5",
+    "category": "Respiratório",
+    "title": "Gripe (Influenza)",
+    "cid": "J11",
+    "tag": "GRIPE",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp VO 6/6h se febre"
+      },
+      {
+        "drug": "Diclofenaco 50mg ——— 1 cx",
+        "directions": "1 cp VO 8/8h por 3 dias"
+      },
+      {
+        "drug": "Oseltamivir (Tamiflu) 75mg ——— 10 cps",
+        "directions": "1 cp 12/12h por 5 dias (grupos de risco: >65a, gestante, cardiopata, DM)"
+      }
+    ]
+  },
+  {
+    "id": "rx6",
+    "category": "Respiratório",
+    "title": "Sinusite",
+    "cid": "J01.9",
+    "tag": "SINUSITE",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Lavagem nasal SF 0,9%",
+        "directions": "3-4x ao dia"
+      },
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor ou febre"
+      },
+      {
+        "drug": "Amoxicilina 500mg ——— 21 cps",
+        "directions": "1 cp 8/8h por 14 dias (se bacteriana: >10 dias ou piora)"
+      },
+      {
+        "drug": "Budesonida spray nasal 50mcg ——— 1 frasco",
+        "directions": "2 puffs em cada narina 2x/dia por 5 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx7",
+    "category": "Respiratório",
+    "title": "Rinite Alérgica",
+    "cid": "J30.4",
+    "tag": "RINITE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Dexametasona (Decadron) 4-8mg IM",
+        "directions": "Dose única"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Loratadina 10mg ——— 1 cx",
+        "directions": "1 cp 1x/dia por 10 dias"
+      },
+      {
+        "drug": "Budesonida aerossol nasal 50mcg ——— 1 frasco",
+        "directions": "2 jatos em cada narina 12/12h por 5 dias"
+      },
+      {
+        "drug": "Prednisolona 20mg ——— 5 cps",
+        "directions": "1 cp pela manhã por 5 dias (se necessário)"
+      }
+    ]
+  },
+  {
+    "id": "rx8",
+    "category": "Respiratório",
+    "title": "Amigdalite Bacteriana",
+    "cid": "J03.9",
+    "tag": "AMIGDALITE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Benzetacil 1.200.000 UI IM",
+        "directions": "Dose única"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Amoxicilina 500mg ——— 21 cps",
+        "directions": "1 cp 8/8h por 10 dias"
+      },
+      {
+        "drug": "Ibuprofeno 300mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 5 dias"
+      },
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor ou febre"
+      }
+    ]
+  },
+  {
+    "id": "rx9",
+    "category": "Respiratório",
+    "title": "Otite Média Aguda",
+    "cid": "H66.9",
+    "tag": "OTITE",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Amoxicilina 500mg ——— 21 cps",
+        "directions": "1 cp 8/8h por 10 dias"
+      },
+      {
+        "drug": "Amoxicilina+Clavulanato 500/125mg ——— 21 cps",
+        "directions": "1 cp 8/8h por 7-10 dias (2ª linha)"
+      },
+      {
+        "drug": "Ibuprofeno 300mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 3 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx10",
+    "category": "Respiratório",
+    "title": "Otite Externa",
+    "cid": "H60.9",
+    "tag": "OT EXT",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Otociriax (ciprofloxacino+dexa) ——— 1 frasco",
+        "directions": "3 gotas no ouvido 2x/dia por 7 dias (NÃO usar se MT perfurada)"
+      },
+      {
+        "drug": "Cefalexina 500mg ——— 28 cps",
+        "directions": "1 cp 6/6h por 7-14 dias (se celulite periauricular)"
+      }
+    ]
+  },
+  {
+    "id": "rx11",
+    "category": "Respiratório",
+    "title": "Tosse",
+    "cid": "R05",
+    "tag": "TOSSE",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Notuss xarope ——— 1 frasco",
+        "directions": "15ml 12/12h por 10 dias (tosse seca)"
+      },
+      {
+        "drug": "Fluimucil xarope 40mg/ml ——— 1 frasco",
+        "directions": "15ml 1x/dia à noite por 5 dias (tosse secretiva)"
+      },
+      {
+        "drug": "Budesonida 2 jatos 2x/dia",
+        "directions": "+ Lavagem nasal com SF (tosse secretiva)"
+      }
+    ]
+  },
+  {
+    "id": "rx12",
+    "category": "Respiratório",
+    "title": "Asma / Broncoespasmo",
+    "cid": "J45.9",
+    "tag": "ASMA",
+    "route": "Inalatória",
+    "emergency": [
+      {
+        "drug": "O₂ cateter nasal — manter SatO₂ >92%",
+        "directions": ""
+      },
+      {
+        "drug": "Inalação: SF 5ml + Atrovent 40gts + Berotec 10gts",
+        "directions": "Repetir 3x a cada 20 min"
+      },
+      {
+        "drug": "Hidrocortisona 300mg + SF 100ml EV",
+        "directions": "(ou Solumedrol 40mg + SF 100ml EV 6/6h)"
+      },
+      {
+        "drug": "Se refratário: Terbutalina ½ amp SC",
+        "directions": "Repetir 3x a cada 30 min"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Salbutamol 100mcg spray ——— 1 frasco",
+        "directions": "2-3 jatos 4/4h"
+      },
+      {
+        "drug": "Prednisona 40-60mg/dia ——— 1 cx",
+        "directions": "Por 7 dias"
+      },
+      {
+        "drug": "Inalação: SF 5ml + Atrovent 20gts + Berotec 6gts",
+        "directions": "4/4h por 5 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx13",
+    "category": "Gastrointestinal",
+    "title": "Dispepsia / Gastrite / DRGE",
+    "cid": "K30/K21.9",
+    "tag": "DRGE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Buscopan Composto 1 amp + Dramin B6 DL 1 amp + Ranitidina 1 amp + SF 100ml",
+        "directions": "EV"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Omeprazol 20mg ——— contínuo",
+        "directions": "1 cp em jejum pela manhã por 30 dias"
+      },
+      {
+        "drug": "Domperidona 10mg ——— 1 cx",
+        "directions": "1 cp 8/8h 30 min antes das refeições"
+      },
+      {
+        "drug": "Buscopan Composto ——— 1 cx",
+        "directions": "40 gotas 8/8h se cólica"
+      }
+    ]
+  },
+  {
+    "id": "rx14",
+    "category": "Gastrointestinal",
+    "title": "Vômitos / Náuseas",
+    "cid": "R11",
+    "tag": "VÔMITOS",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Dramin B6 DL 1 amp EV/IM",
+        "directions": ""
+      },
+      {
+        "drug": "Ondansetrona 4mg + AD 8ml EV lento",
+        "directions": ""
+      },
+      {
+        "drug": "SF 0,9% 250ml EV",
+        "directions": "Se desidratado"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Dramin 100mg ——— 1 cx",
+        "directions": "1 cp 6/6h por 3 dias"
+      },
+      {
+        "drug": "Vonau 8mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 5 dias (alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx15",
+    "category": "Gastrointestinal",
+    "title": "Diarreia / GECA",
+    "cid": "A09",
+    "tag": "GECA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Buscopan Composto 1 amp + Plasil 1 amp + SF 100ml EV",
+        "directions": ""
+      },
+      {
+        "drug": "SF 0,9% 500ml EV",
+        "directions": "Se desidratado"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Floratil 200mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 5 dias"
+      },
+      {
+        "drug": "Buscopan Composto ——— 1 cx",
+        "directions": "40 gotas 8/8h se cólica"
+      },
+      {
+        "drug": "SRO ——— 1 frasco",
+        "directions": "Diluir 1 envelope em 1L água. Tomar ½ copo 1/1h"
+      },
+      {
+        "drug": "Bactrim 800/160 1cp 12/12h por 5 dias",
+        "directions": "Se febre, sangue ou muco (possível infecção bacteriana)"
+      }
+    ]
+  },
+  {
+    "id": "rx16",
+    "category": "Gastrointestinal",
+    "title": "Constipação",
+    "cid": "K59.0",
+    "tag": "CONSTIPAÇÃO",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Enteroclisma glicerinado 500ml",
+        "directions": "6/6h via retal"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Lactulona 10-40ml ——— 1 frasco",
+        "directions": "Até 3x/dia"
+      },
+      {
+        "drug": "Bisacodil (Dulcolax) 2 cps ——— 1 cx",
+        "directions": "Ao deitar"
+      },
+      {
+        "drug": "PEG 4000 ——— 1 frasco",
+        "directions": "10ml 1x/dia"
+      }
+    ]
+  },
+  {
+    "id": "rx17",
+    "category": "Gastrointestinal",
+    "title": "Hemorroida",
+    "cid": "I84.9",
+    "tag": "HEMORROIDA",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Proctyl pomada ——— 1 bisnaga",
+        "directions": "3x/dia"
+      },
+      {
+        "drug": "Lactulona 15ml 12/12h",
+        "directions": "Fibras, 2L água, ducha higiênica"
+      }
+    ]
+  },
+  {
+    "id": "rx18",
+    "category": "Genitourinário",
+    "title": "ITU Baixa / Cistite",
+    "cid": "N39.0",
+    "tag": "ITU BAIXA",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Nitrofurantoína 100mg ——— 28 cps",
+        "directions": "1 cp 6/6h por 5-7 dias"
+      },
+      {
+        "drug": "Fosfomicina (Monuril) 3g ——— 1 cx",
+        "directions": "Dose única"
+      },
+      {
+        "drug": "Cystex ——— 1 cx",
+        "directions": "1 cp 8/8h por 7 dias (sintomático)"
+      },
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor"
+      }
+    ]
+  },
+  {
+    "id": "rx19",
+    "category": "Genitourinário",
+    "title": "ITU Alta / Pielonefrite",
+    "cid": "N11.0",
+    "tag": "PIELONEFRITE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Ceftriaxona 1g ——— 7 doses",
+        "directions": "1g IV 12/12h ou 2g 1x/dia"
+      },
+      {
+        "drug": "Ciprofloxacino 400mg EV",
+        "directions": "12/12h — alternativa"
+      },
+      {
+        "drug": "Urina I + Urocultura",
+        "directions": "Coletar antes do ATB"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Ciprofloxacino 500mg ——— 14 cps",
+        "directions": "1 cp 12/12h por 14 dias"
+      },
+      {
+        "drug": "Levofloxacino 500mg ——— 14 cps",
+        "directions": "1 cp 1x/dia por 14 dias (alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx20",
+    "category": "Genitourinário",
+    "title": "Cólica Renal",
+    "cid": "N23",
+    "tag": "CÓLICA RENAL",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Cetoprofeno 1 amp + Buscopan Composto 1 amp + Plasil 1 amp + SF 100ml",
+        "directions": "EV lento"
+      },
+      {
+        "drug": "Diclofenaco 75mg IM",
+        "directions": "Alternativa"
+      },
+      {
+        "drug": "Tramadol 100mg + Plasil 1 amp + SF 100ml",
+        "directions": "EV 40min se refratário"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Tramadol 50mg ——— 1 cx",
+        "directions": "1 cp 6/6h por 3 dias"
+      },
+      {
+        "drug": "Cetoprofeno 100mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 5 dias"
+      },
+      {
+        "drug": "Tansulosina 0,4mg ——— 1 cx",
+        "directions": "1 cp à noite por 30 dias (cálculo distal)"
+      }
+    ]
+  },
+  {
+    "id": "rx21",
+    "category": "Genitourinário",
+    "title": "Gonorreia / Cervicite",
+    "cid": "N34.1",
+    "tag": "GONORREIA",
+    "route": "IM",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Ceftriaxona 500mg IM ——— dose única",
+        "directions": ""
+      },
+      {
+        "drug": "Azitromicina 1g (2 cps 500mg) VO ——— dose única",
+        "directions": "(cobertura Clamídia)"
+      },
+      {
+        "drug": "Notificar parceiro",
+        "directions": ""
+      }
+    ]
+  },
+  {
+    "id": "rx22",
+    "category": "Genitourinário",
+    "title": "Sangramento Vaginal/Uterino",
+    "cid": "N93.9",
+    "tag": "SANGR VAGINAL",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Transamin 5ml EV (1ml/min)",
+        "directions": ""
+      },
+      {
+        "drug": "Vitamina K 1 amp IM",
+        "directions": ""
+      }
+    ],
+    "home": [
+      {
+        "drug": "Ácido Tranexâmico 250mg ——— 1 cx",
+        "directions": "2 cps 6/6h por 5 dias"
+      },
+      {
+        "drug": "Ácido Mefenâmico 500mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 3 dias"
+      },
+      {
+        "drug": "Primosiston ——— 1 cx",
+        "directions": "1 cp 8/8h por 7 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx23",
+    "category": "Genitourinário",
+    "title": "Candidíase Vaginal",
+    "cid": "B37.3",
+    "tag": "CANDIDÍASE",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Fluconazol 150mg ——— 1 cp",
+        "directions": "Dose única VO"
+      },
+      {
+        "drug": "Miconazol creme vaginal ——— 1 bisnaga",
+        "directions": "1 aplicador à noite por 7 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx24",
+    "category": "Osteoarticular",
+    "title": "Lombalgia / Cervicalgia / Mialgia",
+    "cid": "M54.9",
+    "tag": "LOMBALGIA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Cetoprofeno 1 amp IM",
+        "directions": "Ou Diclofenaco 75mg IM"
+      },
+      {
+        "drug": "Betametasona (Celestone Soluspan) 1 amp IM",
+        "directions": "Se hérnia de disco"
+      },
+      {
+        "drug": "Tramadol 100mg + Plasil 1 amp + SF 100ml EV lento",
+        "directions": "Se refratário"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Diclofenaco 50mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 5 dias"
+      },
+      {
+        "drug": "Ciclobenzaprina 5mg ——— 1 cx",
+        "directions": "1 cp à noite por 5 dias"
+      },
+      {
+        "drug": "Tramadol 50mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor forte (alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx25",
+    "category": "Osteoarticular",
+    "title": "Gota — Crise Aguda",
+    "cid": "M10.9",
+    "tag": "GOTA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Diclofenaco 1 amp IM + Tramadol 2ml IM",
+        "directions": ""
+      },
+      {
+        "drug": "Dipirona 40 gotas VO",
+        "directions": ""
+      }
+    ],
+    "home": [
+      {
+        "drug": "Colchicina 0,5mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 3 dias"
+      },
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor"
+      }
+    ]
+  },
+  {
+    "id": "rx26",
+    "category": "Osteoarticular",
+    "title": "Dor Aguda / Inflamação",
+    "cid": "R52.0",
+    "tag": "DOR AGUDA",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp ou 35 gotas 6/6h"
+      },
+      {
+        "drug": "Ibuprofeno 600mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 5 dias"
+      },
+      {
+        "drug": "Nimesulida 100mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 5 dias (alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx27",
+    "category": "Pele",
+    "title": "Erisipela / Celulite",
+    "cid": "A46",
+    "tag": "ERISIPELA",
+    "route": "IM",
+    "emergency": [
+      {
+        "drug": "Ceftriaxona 1g EV 1x/dia por 10-14 dias",
+        "directions": "Casos graves/toxêmicos"
+      },
+      {
+        "drug": "Penicilina G Procaína 600.000 UI IM 12/12h",
+        "directions": "Casos leves-moderados por 10-14 dias"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Cefalexina 500mg ——— 28 cps",
+        "directions": "1 cp 6/6h por 7-10 dias"
+      },
+      {
+        "drug": "Clindamicina 300mg ——— 28 cps",
+        "directions": "1 cp 6/6h por 7-10 dias (alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx28",
+    "category": "Pele",
+    "title": "Impetigo / Furunculose",
+    "cid": "L03.9",
+    "tag": "CELULITE",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Cefalexina 500mg ——— 28 cps",
+        "directions": "1 cp 6/6h por 10 dias"
+      },
+      {
+        "drug": "Amoxicilina+Clavulanato 875/125mg ——— 14 cps",
+        "directions": "1 cp 12/12h por 7-10 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx29",
+    "category": "Pele",
+    "title": "Alergia / Urticária / Picada",
+    "cid": "T78.4",
+    "tag": "ALERGIA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Hidrocortisona 500mg EV bolus",
+        "directions": ""
+      },
+      {
+        "drug": "Prometazina 1 amp IM",
+        "directions": ""
+      },
+      {
+        "drug": "Adrenalina 0,5 amp IM",
+        "directions": "Se necessário (anafilaxia)"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Loratadina 10mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 10 dias"
+      },
+      {
+        "drug": "Prednisona 20mg ——— 1 cx",
+        "directions": "1 cp/dia pela manhã por 5 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx30",
+    "category": "Pele",
+    "title": "Escabiose / Pediculose",
+    "cid": "B86",
+    "tag": "SARNA",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Ivermectina 6mg ——— 2 cps",
+        "directions": "Dose por peso: 15-24kg=½cp; 25-35=1cp; 36-50=1,5cp; >65=2,5cp. Repetir após 1 semana"
+      },
+      {
+        "drug": "Permetrina 5% ——— 1 frasco",
+        "directions": "Passar no corpo após banho à noite, remover cedo. 3-5 dias + repetir após 1 semana"
+      },
+      {
+        "drug": "Dexclorfeniramina 2mg ——— 1 cx",
+        "directions": "1 cp 8/8h por 5 dias (prurido)"
+      }
+    ]
+  },
+  {
+    "id": "rx31",
+    "category": "Cardiologia",
+    "title": "Crise Hipertensiva",
+    "cid": "I10",
+    "tag": "CRISE HTA",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Urgência (PA >160/90 sem lesão órgão-alvo):",
+        "directions": ""
+      },
+      {
+        "drug": "Captopril 25-50mg SL/VO",
+        "directions": "Início: 15 min. Repetir até 4 cps"
+      },
+      {
+        "drug": "Nifedipina 10-20mg VO",
+        "directions": "Início: 5-15 min"
+      },
+      {
+        "drug": "Emergência — Nitroprussiato de Sódio 50mg em 240ml SG 5%",
+        "directions": "BIC: iniciar 3ml/h. Aferir PA a cada 2 min e aumentar 2ml/h"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Captopril 25mg ——— contínuo",
+        "directions": "12/12h (ajuste com cardiologista)"
+      },
+      {
+        "drug": "Losartana 50mg ——— contínuo",
+        "directions": "1 cp pela manhã (BRA, alternativa)"
+      }
+    ]
+  },
+  {
+    "id": "rx32",
+    "category": "Cardiologia",
+    "title": "IAM — Protocolo MONABC",
+    "cid": "I21",
+    "tag": "IAM",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "M — Morfina 2-4mg IV 5/5 min",
+        "directions": "Se dor refratária ao nitrato"
+      },
+      {
+        "drug": "O — O₂ 2L/min (SatO₂ >94%)",
+        "directions": ""
+      },
+      {
+        "drug": "N — Nitrato (Isordil) 5mg SL 5/5 min até 3 doses",
+        "directions": "CONTRAINDICADO com Viagra/sildenafila"
+      },
+      {
+        "drug": "A — AAS 300mg mastigado",
+        "directions": ""
+      },
+      {
+        "drug": "B — Metoprolol 25mg VO",
+        "directions": "Não usar em IAM parede inferior"
+      },
+      {
+        "drug": "C — Clopidogrel 300mg VO",
+        "directions": ""
+      },
+      {
+        "drug": "H — Enoxaparina 30mg EV bolus + 1mg/kg SC 12/12h",
+        "directions": ""
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx33",
+    "category": "Neurológico",
+    "title": "Convulsão / Estado de Mal",
+    "cid": "R56.8",
+    "tag": "CONVULSÃO",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Diazepam 10mg + AD 8ml EV lento",
+        "directions": "Ou Diazepam 10mg via retal. Pode repetir até 40mg"
+      },
+      {
+        "drug": "Fenitoína 250mg 5 amp + SF 250ml EV",
+        "directions": "Correr em 30 min (após diazepam)"
+      },
+      {
+        "drug": "Fenobarbital 1 amp EV",
+        "directions": "Se refratário"
+      },
+      {
+        "drug": "Glicemia capilar imediata",
+        "directions": "Glicose 50% 3 amp EV se <70"
+      },
+      {
+        "drug": "Tiamina 100mg EV",
+        "directions": "Se etilista ou desnutrido"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx34",
+    "category": "Neurológico",
+    "title": "Enxaqueca — Receita Casa",
+    "cid": "G43",
+    "tag": "ENXAQUECA",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Sumatriptano 50mg ——— 1 cx",
+        "directions": "1 cp na crise, repetir em 2h se necessário"
+      },
+      {
+        "drug": "Dipirona 1000mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor"
+      },
+      {
+        "drug": "Bromoprida 10mg ——— 1 cx",
+        "directions": "1 cp 8/8h se náusea"
+      }
+    ]
+  },
+  {
+    "id": "rx35",
+    "category": "Psiquiatria",
+    "title": "Agitação Intensa",
+    "cid": "R45.1",
+    "tag": "AGITAÇÃO",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Haloperidol 5mg IM",
+        "directions": "Repetir a cada 5 min se necessário; máx 80mg"
+      },
+      {
+        "drug": "Prometazina 50mg IM",
+        "directions": ""
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx36",
+    "category": "Psiquiatria",
+    "title": "Crise de Ansiedade",
+    "cid": "F45.3",
+    "tag": "ANSIEDADE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Diazepam 10mg VO",
+        "directions": ""
+      }
+    ],
+    "home": [
+      {
+        "drug": "Diazepam 5mg ——— 1 cx",
+        "directions": "1 cp se crise"
+      },
+      {
+        "drug": "Sertralina 50mg ——— contínuo",
+        "directions": "1 cp/dia (TAG — iniciar com psiquiatra)"
+      }
+    ]
+  },
+  {
+    "id": "rx37",
+    "category": "Infectologia",
+    "title": "Dengue — Estratificação",
+    "cid": "A90",
+    "tag": "DENGUE",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Grupo A (clínica sem alterações)",
+        "directions": "Hidratação oral 80ml/kg/dia — alta"
+      },
+      {
+        "drug": "Grupo B (sinais de alerta leves)",
+        "directions": "Hidratação supervisionada VO ou EV"
+      },
+      {
+        "drug": "Grupo C (sinais de alarme)",
+        "directions": "Internação + SF 20ml/kg/h"
+      },
+      {
+        "drug": "Grupo D (choque)",
+        "directions": "UTI + SF 20ml/kg em 20 min. Reavaliar a cada 30 min"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se febre (NÃO usar AAS ou AINE)"
+      },
+      {
+        "drug": "Hidratação oral 80ml/kg/dia",
+        "directions": "Retornar se piora"
+      }
+    ]
+  },
+  {
+    "id": "rx38",
+    "category": "Infectologia",
+    "title": "Antiparasitários",
+    "cid": "B82.9",
+    "tag": "PARASITAS",
+    "route": "VO",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Albendazol 400mg ——— dose única",
+        "directions": "Para giardíase, ancilostomíase, ascaridíase"
+      },
+      {
+        "drug": "Metronidazol 250mg ——— 15 cps",
+        "directions": "1 cp 8/8h por 5 dias (giardíase) ou 500mg 6/6h por 7 dias (amebíase)"
+      },
+      {
+        "drug": "Nitazoxanida 500mg (Annita) ——— 1 cx",
+        "directions": "1 cp 12/12h por 3 dias"
+      }
+    ]
+  },
+  {
+    "id": "rx39",
+    "category": "Outros",
+    "title": "Sutura / Mordedura / Ferida",
+    "cid": "Z48.0",
+    "tag": "SUTURA",
+    "route": "Tópica",
+    "emergency": [],
+    "home": [
+      {
+        "drug": "Cefalexina 500mg ——— 14 cps",
+        "directions": "1 cp 6/6h por 7 dias"
+      },
+      {
+        "drug": "Dipirona 500mg ——— 1 cx",
+        "directions": "1 cp 6/6h se dor"
+      },
+      {
+        "drug": "Nimesulida 100mg ——— 1 cx",
+        "directions": "1 cp 12/12h por 5 dias"
+      },
+      {
+        "drug": "Nebacetim pomada ——— 1 bisnaga",
+        "directions": "Aplicar 2x/dia. Profilaxia antitetânica se necessário"
+      }
+    ]
+  },
+  {
+    "id": "rx40",
+    "category": "Outros",
+    "title": "Epistaxe",
+    "cid": "R04.4",
+    "tag": "EPISTAXE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Comprimir base do nariz",
+        "directions": "Estimular sangramento por narinas, não deglutir"
+      },
+      {
+        "drug": "Compressa gelada ou oximetazolina tópica",
+        "directions": ""
+      },
+      {
+        "drug": "Tamponamento nasal anterior/posterior",
+        "directions": "Se não melhorar"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx41",
+    "category": "Outros",
+    "title": "Soluço",
+    "cid": "R06.6",
+    "tag": "SOLUÇO",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Metoclopramida (Plasil) 1 amp IM",
+        "directions": "Ou Prometazina 1 amp IM"
+      }
+    ],
+    "home": []
+  }
+]

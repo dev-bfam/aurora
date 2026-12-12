@@ -1,6 +1,7 @@
 import { Nav } from './components/Nav'
 import type { Section } from './lib/route'
 import { useRoute } from './lib/useRoute'
+import { PrescriptionsSection } from './sections/prescriptions/PrescriptionsSection'
 
 const TITLES: Record<Section, string> = {
   receitas: 'Receitas',
@@ -20,8 +21,14 @@ export function App() {
       </header>
       <Nav current={route.section} />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-12">
-        <h1 className="text-2xl leading-tight font-semibold">{TITLES[route.section]}</h1>
-        <p className="mt-2 text-tinta-2">Esta parte ainda está sendo construída.</p>
+        {route.section === 'receitas' ? (
+          <PrescriptionsSection id={route.id} />
+        ) : (
+          <>
+            <h1 className="text-2xl leading-tight font-semibold">{TITLES[route.section]}</h1>
+            <p className="mt-2 text-tinta-2">Esta parte ainda está sendo construída.</p>
+          </>
+        )}
       </main>
     </div>
   )

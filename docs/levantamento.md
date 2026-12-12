@@ -8,9 +8,11 @@ marcado quando está no ar e foi conferido contra o original.
 
 | Parte | Quantidade no original | Situação |
 |---|---|---|
-| Receitas de adulto (`DATA_RX`): para o pronto-socorro (IV/IM) e para casa, por categoria e CID | 41, em 11 categorias | a migrar |
-| Receitas de pediatria (`DATA_PED`): dose por peso (mg/kg, concentração, frequência, dose máxima) | 47, em 9 categorias | a migrar |
-| Condutas da usuária (`MINHAS`): texto pronto para copiar | 83, em 37 categorias | a migrar |
+| Receitas de adulto (`DATA_RX`): para o pronto-socorro (IV/IM) e para casa, por categoria e CID | 41, em 11 categorias | no ar; falta a usuária conferir |
+| Receitas de pediatria (`DATA_PED`): dose por peso (mg/kg, concentração, frequência, dose máxima) | 47, em 9 categorias | no ar; falta a usuária conferir e revisar a lista abaixo |
+| Minhas (`MINHAS`): 68 textos prontos e 15 receitas no formato de adulto | 83, em 37 categorias | no ar; falta a usuária conferir |
+| Trocas rápidas em Minhas: GECA pediátrico (ondansetrona → bromoprida) e IVAS | 2 | a migrar |
+| Minhas pediátricas: o original refaz o texto pelo peso digitado antes de copiar | a contar | a migrar |
 | Mapa de CID (`CID_MAP`) | 15 grupos | a migrar |
 | Protocolos de insulina (`INSULINA_PROTOCOLOS`) | a contar | a migrar |
 
@@ -58,6 +60,24 @@ CHA₂DS₂-VASc, Wells (TEP), Wells (TVP), qSOFA, Alvarado, NEWS2, CURB-65, Gla
 | Histórico das últimas receitas | a migrar; vira o histórico de pacientes (D5) |
 | Favoritos e ordem das categorias | a migrar |
 | Busca de medicamento em fontes externas (Whitebook, WeMEDS, Bulário ANVISA, Medscape, Drugs.com, Google) | a migrar |
+
+## Para a usuária revisar: pediatria
+
+Nestas receitas, a dose máxima usada no cálculo difere do que a nota da própria receita
+diz. Isso já acontece no MedDeck. O Aurora reproduz a conta do original sem mudar nada e
+mostra a nota ao lado. Só a usuária decide qual dos dois está certo.
+
+| Id | Receita | Teto no cálculo | O que a nota diz | Exemplo com 40 kg |
+|---|---|---|---|---|
+| ped7 | Dipirona gotas 500 mg/ml | 1000 mg | "Máx 200mg ou 20 gotas/dose" | 40 gotas |
+| ped9 | Ibuprofeno gotas 50 mg/ml | 400 mg | "Máx 35 gotas/dose" | 112 gotas |
+| ped22 | Hidroxizina solução 2 mg/ml | sem teto | "Máx 2mg…" | 14,0 ml |
+| ped29 | Adrenalina IM, anafilaxia 1 mg/ml | 0,5 mg | "Máx 0,3mg" | 0,4 ml |
+| ped33 | Cetamina 50 mg/ml | sem teto | "Máx 13mg…" | 1,2 ml |
+| ped41 | Cefaclor suspensão 250 mg/5 ml | 500 mg por dose | "Máx 1g/dia" | 10,0 ml por dose |
+
+Também a conferir: a conta das gotas supõe **20 gotas por ml em todos os frascos**, como no
+original.
 
 ## Fica de fora, de propósito
 

@@ -1,0 +1,908 @@
+[
+  {
+    "id": "m_c1",
+    "category": "CONDUTAS",
+    "title": "1 - SEM NADA",
+    "text": "PRESCREVO MEDICAÇÃO SINTOMATICA\nORIENTO SINAIS DE ALARME\nRECEITA PARA CASA COM SINTOMATICOS"
+  },
+  {
+    "id": "m_c2",
+    "category": "CONDUTAS",
+    "title": "2 - ATB",
+    "text": "PRESCREVO MEDICAÇÃO SINTOMATICA\nORIENTO SINAIS DE ALARME\nRECEITA PARA CASA COM SINTOMATICOS\nATB PARA CASA"
+  },
+  {
+    "id": "m_c3",
+    "category": "CONDUTAS",
+    "title": "3 - DENGUE GECA",
+    "text": "ANALGESIA\nHIDRATAÇÃO NA UNIDADE\nMEDICAÇÃO PARA CASA COM SINTOMATICOS\nORIENTO SINAIS DE ALARME\nRETORNO SE NECESSARIO"
+  },
+  {
+    "id": "m_dor1",
+    "category": "DOR",
+    "title": "DOR — VIA ORAL",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 1000 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)VOLTAREN 50 MG---------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS POR 5 DIAS"
+  },
+  {
+    "id": "m_dor2",
+    "category": "DOR",
+    "title": "LOMBALGIA — DOR INTENSA",
+    "text": "1)CICLOBENZAPRINA 5MG--------------------------------1CX\nTOMAR 1 À NOITE ANTES DE DORMIR POR 5 DIAS\n\n1)TRAMADOL 100MG ---------------------------- 1CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR FORTE QUE NÃO MELHORA COM DIPIRONA\n\n1)PACO 500MG/ 30 MG ---------------------------- 1CX\nTOMAR 1 CP DE 8/8 HORAS SE DOR INTENSA"
+  },
+  {
+    "id": "m_dor3",
+    "category": "DOR",
+    "title": "LOMBALGIA — INTRAMUSCULAR",
+    "text": "VIA INTRAMUSCULAR-\n\n1)BETA 30 5MG/ML + 2 MG/ML ---------------------------------1 AMPOLA\nAPLICAR INTRAMUSCULAR DOSE ÚNICA"
+  },
+  {
+    "id": "m_ivas1",
+    "category": "IVAS",
+    "title": "IVAS — NIMESULIDA",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)NIMESULIDA 100 MG---------------------------------1 CX\nTOMAR 1 CP DE 12/12  HORAS POR 5 DIAS\n\n3)SEKI XAROPE ---------------------------------------1 FRASCO\nTOMAR 10 ML DE 8/8 HORAS SE TOSSE\n\n4)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS"
+  },
+  {
+    "id": "m_ivas2",
+    "category": "IVAS",
+    "title": "IVAS — COM PREDISIM",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)PREDISIM 20MG---------------------------------5 CPS\nTOMAR 1 CP POR DIA POR 5 DIAS\n\n3)SEKI XAROPE ---------------------------------------1 FRASCO\nTOMAR 10 ML DE 8/8 HORAS SE TOSSE\n\n4)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS"
+  },
+  {
+    "id": "m_ivas3",
+    "category": "IVAS",
+    "title": "IVAS — PEDIÁTRICO (GOTAS)",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG/ML----------------------------------1 FRASCO\nTOMAR 1 GOTAS DE 6/6 HORAS SE DOR OU FEBRE\n\n2)CETOPROFENO 20MG/ML---------------------------------1 CX\nTOMAR 1 GOTAS DE 8/8 HORAS POR 5 DIAS\n\n3)SEKI XAROPE ---------------------------------------1 FRASCO\nTOMAR 1 ML DE 8/8 HORAS SE TOSSE\n\n4)BROMOPRIDA 4 MG/ML-----------------------------------1 FRASCO\nTOMAR 1 GOTAS DE 8/8 HORAS SE NAUSEA OU VOMITOS\n\n5)PREDNISOLONA 3MG/ML---------------------------------1 FRASCO\nTOMAR 1 ML POR DIA POR 5 DIAS"
+  },
+  {
+    "id": "m_geca1",
+    "category": "GECA",
+    "title": "GECA — ADULTO",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS\n\n3)SORO DE REIDRATAÇÃO ORAL  ---------------------------------------1 FRASCO\nTOMAR 1,5 L POR DIA E TODA A QUANTIDADE DE LIQUIDOS QUE CONSEGUIR\n\n4)FLORATIL 200 MG   ---------------------------------------1 CX\nDILUIR UM SACHE EM AGUA E TOMAR DE 12/12 HORAS POR 5 DIAS"
+  },
+  {
+    "id": "m_geca2",
+    "category": "GECA",
+    "title": "GECA — PEDIÁTRICO",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG/ML----------------------------------1 FRASCO\nTOMAR 1 GOTAS POR KG DE 6/6 HORAS SE DOR OU FEBRE\n\n2) ONDANSETRONA 4 MG/5ML-----------------------------------1 FRASCO\n≤15KG: TOMAR 5 ML DE 8/8 HORAS SE NAUSEA OU VOMITO\n>15KG: TOMAR 10 ML DE 8/8 HORAS SE NAUSEA OU VOMITO\n\n3) SORO DE REIDRATACAO ORAL---------------------------------------1 FRASCO\nTOMAR 1,5 L POR DIA E TODA QUANTIDADE DE LIQUIDOS QUE CONSEGUIR\n\n4) FLORATIL 200 MG---------------------------------------1 CX\nDILUIR 1 SACHE EM AGUA E TOMAR DE 12/12 HORAS POR 5 DIAS\n\n-----------OPCIONAIS-----------\n\n5) ZINCO 20 MG---------------------------------------1 CX\nTOMAR 1 CP POR DIA POR 10 DIAS\n\n6) BROMOPRIDA 4 MG/ML-----------------------------------1 FRASCO\nTOMAR 1 GOTAS POR KG DE 8/8 HORAS SE NAUSEA OU VOMITO PERSISTENTE"
+  },
+  {
+    "id": "m_sin1",
+    "category": "SINUSITE",
+    "title": "SINUSITE",
+    "text": "VIA NASAL-\n\n1)BUDESONIDA SPRAY NASAL 100 MCG ---------------------------------------1 FRASCO\nAPLICAR 3 JATOS EM CADA NARINA DE  12/12 HORAS POR 7 DIAS\n\n2) SORO DE LAVAGEM NASAL SF 0,9%-----------------------------------1 FRASCO\nREALIZAR LAVAGEM NASAL 4 X AO DIA\n\n3) PERMANGANATO DE POTASSIO 500 MG----------------------------------1 CX\nDILUIR 1 CP EM 4 L DE AGUA E BANHAR PÉ DIREITO DE 20 A 30 MIN 1 X AO DIA POR 7 DIAS"
+  },
+  {
+    "id": "m_atb1",
+    "category": "ATBS",
+    "title": "AMOXICILINA + CLAVULANATO 875/125",
+    "text": "VIA ORAL-\n\n1) AMOXICILINA+ CLAVULANATO 875 MG/125MG----------------------------------14 CPS\nTOMAR 1 CP DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_atb2",
+    "category": "ATBS",
+    "title": "AMOXICILINA 500 MG",
+    "text": "VIA ORAL-\n\n1) AMOXICILINA 500MG----------------------------------21 CPS\nTOMAR 1 CP DE 8/8 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_atb3",
+    "category": "ATBS",
+    "title": "AMOXICILINA 875 MG",
+    "text": "VIA ORAL-\n\n1) AMOXICILINA 875 MG----------------------------------14 CPS\nTOMAR 1 CP DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_atb4",
+    "category": "ATBS",
+    "title": "AZITROMICINA 500 MG",
+    "text": "VIA ORAL-\n\n1) AZITROMICINA 500MG----------------------------------5 CPS\nTOMAR 1 CP POR DIA POR 5 DIAS"
+  },
+  {
+    "id": "m_atb5",
+    "category": "ATBS",
+    "title": "CEFTRIAXONA 2 G IV",
+    "text": "VIA VENOSA-\n\n1) CEFTRIAXONA 2 G---------------------------------- 7  DOSES\nFAZER DOSE VIA VENOSA COM 500 ML DE SF 0,9% POR 7 DIAS"
+  },
+  {
+    "id": "m_atb6",
+    "category": "ATBS",
+    "title": "AMOXICILINA 250 MG/5ML (PED)",
+    "text": "VIA ORAL-\n\n1) AMOXICILINA  250 MG/5ML----------------------------------1 FRASCO\nTOMAR  4 ML DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_atb7",
+    "category": "ATBS",
+    "title": "CEFALEXINA 250 MG/5ML (PED)",
+    "text": "VIA ORAL-\n\n1) CEFALEXINA 250 MG/5ML----------------------------------1 FRASCO\nTOMAR  5  NML DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_atb8",
+    "category": "ATBS",
+    "title": "AZITROMICINA 200 MG/5ML (PED)",
+    "text": "VIA ORAL-\n\n1) AZITROMICINA 200 MG/5ML----------------------------------1 FRASCO\nTOMAR  4 ML POR DIA POR 5 DIAS"
+  },
+  {
+    "id": "m_atb9",
+    "category": "ATBS",
+    "title": "BACTRIM 40 MG/5ML (PED)",
+    "text": "VIA ORAL-\n\n1) BACTRIM  40 MG/5ML----------------------------------1 FRASCO\nTOMAR  5 ML DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_orto1",
+    "category": "ORTOPEDICO",
+    "title": "ORTOPEDICO — ARTICULAR",
+    "text": "VIA ORAL-\n\n1)ACIDO HIALURONICO 100MG+  UC2 40 MG+ MSM500 MG+ CURCUMA 400---------------90 CPS\nTOMAR 1 DOSE POR DIA POR 90 DIAS"
+  },
+  {
+    "id": "m_conj1",
+    "category": "CONJUNTIVITE",
+    "title": "CONJUNTIVITE",
+    "text": "VIA OFTALMOLÓGICA-\n\n1) TOBRAMICINA 0,3% SOLUÇÃO OFTALMOLÓGICA----------------------------------1 FRASCO\nAPLICAR 1 GOTA 4 X AO DIA EM OLHO ESQUERDO POR 7 DIAS\n\n2) HIALURONATO DE SÓDIO 1MG/ML----------------------------------1 FRASCO\nAPLICAR 1 GOTA 4 X AO DIA EM OLHOS"
+  },
+  {
+    "id": "m_pele1",
+    "category": "PELE",
+    "title": "PELE — ALERGIA (DEXAMETASONA)",
+    "text": "VIA TÓPICA-\n\n1)ACETATO DE DEXAMETASONA 1% CREME-------------------------------------1 BISNAGA\nAPLICAR EM REGIÃO DE ALERGIA 2 X AO DIA POR 7 DIAS"
+  },
+  {
+    "id": "m_pele2",
+    "category": "PELE",
+    "title": "PELE — QUEIMADURA",
+    "text": "VIA TÓPICA-\n\n1)SULFADIAZINA DE PRATA CREME 1%-------------------------------------1 BISNAGA\nAPLICAR EM REGIÃO DE QUEIMADURA 2 X AO DIA POR 7 DIAS"
+  },
+  {
+    "id": "m_pele3",
+    "category": "PELE",
+    "title": "PELE — NEBACETIM",
+    "text": "VIA TOPICA-\n\n1)NEBACETIM POMADA---------------------------------1 BISNAGA\nAPLICAR EM LOCAL DE LESÃO CAMADA DE POMADA APÓS HIGIENE 2 X AO DIA EVITAR EXPOSIÇÃO DE LESÃO"
+  },
+  {
+    "id": "m_pele4",
+    "category": "PELE",
+    "title": "PELE — CEFALEXINA 500",
+    "text": "VIA ORAL-\n\n1) CEFALEXINA 500MG----------------------------------14 CPS\nTOMAR 1 CP DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_pele5",
+    "category": "PELE",
+    "title": "PELE — CLINDAMICINA",
+    "text": "VIA ORAL-\n\n1) CLINDAMICINA 300MG----------------------------------28 CPS\nTOMAR 1 CP DE 6/6 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_itu1",
+    "category": "ITU",
+    "title": "ITU — NITROFURANTOINA",
+    "text": "VIA ORAL-\n\n1) NITROFURANTOINA 100 MG----------------------------------28 CPS\nTOMAR 1 CP DE 6/6 HORAS POR 7 DIAS\n\n2) CYSTEX ----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_itu2",
+    "category": "ITU",
+    "title": "ITU — CIPROFLOXACINO",
+    "text": "VIA ORAL-\n\n1) CIPROFLOXACINO 500 MG----------------------------------14 CPS\nTOMAR 1 CP DE 12/12 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_itu3",
+    "category": "ITU",
+    "title": "ITU — MONURIL",
+    "text": "VIA ORAL-\n\n1)MONURIL ----------------------------------1 CX\nDILUIR 1 ENVELOPE EM AGUA E TOMAR DOSE UNICA"
+  },
+  {
+    "id": "m_itu4",
+    "category": "ITU",
+    "title": "ITU — BACTRIM (PED)",
+    "text": "VIA ORAL-\n\n1) SULFAMETOXAZOL/TRIMETOPRIMA 400 + 80 MG/5 ML----------------------------------1 FRASCO\nTomar 10 Ml de de 12/12 horas por 7 dias"
+  },
+  {
+    "id": "m_gin1",
+    "category": "GINECO",
+    "title": "GINECO — PRIMOSISTON",
+    "text": "1) PRIMOSISTON----------------------------------1 CX\nTOMAR 1 CP DE 8/8 POR 7 DIAS"
+  },
+  {
+    "id": "m_gin2",
+    "category": "GINECO",
+    "title": "GINECO — SANGRAMENTO (TRANSAMIN)",
+    "text": "VIA ORAL-\n\n1) ACIDO TRANEXAMICO 250 MG----------------------------------1 CX\nTOMAR 2 CP DE 6/6 HORAS POR 5 DIAS\n\n2)ACIDO MEFENAMICO 500 MG---------------------------------1 CX\nTOMAR 1 CP DE 8/8  HORAS POR 5 DIAS QUANDO INICIAR MENSTRUAÇÃO"
+  },
+  {
+    "id": "m_enx1",
+    "category": "ENXAQUECA",
+    "title": "ENXAQUECA",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 1000 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS\n\n3)SUMATRIPTANO 50 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 ENXAQUECA"
+  },
+  {
+    "id": "m_tag1",
+    "category": "TAG",
+    "title": "TAG — SERTRALINA",
+    "text": "VIA ORAL-\n\n1) SERTRALINA 50 MG----------------------------------30 CPS\nTOMAR 1 CP POR DIA TODOS OS DIAS"
+  },
+  {
+    "id": "m_col1",
+    "category": "COLICA NEFRETICA",
+    "title": "COLICA NEFRETICA",
+    "text": "VIA ORAL-\n\n1) BUSCOPAN COMPOSTO ----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE COLICA\n\n2)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS\n\n3)CETOPROFENO 100 MG---------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS POR 5 DIAS\n\n-----------------------------OPCIONAL------------------------------------\n\n4)TANSULOSINA 0,4MG ---------------------------------1 CX\nTOMAR 1 CP TODAS AS NOITES POR 30 DIAS"
+  },
+  {
+    "id": "m_div1",
+    "category": "DIVERSOS",
+    "title": "AMBROXOL XAROPE",
+    "text": "VIA ORAL-\n\n1) AMBROXOL XAROPE  ----------------------------------1 FRASCO\nTOMAR 5 ML DE 8/8 HORAS SE TOSSE"
+  },
+  {
+    "id": "m_div2",
+    "category": "DIVERSOS",
+    "title": "VICK 44E",
+    "text": "1)VICK 44E   ----------------------------------1 FRASCO\nTOMAR 10 ML DE 8/8 HORAS SE TOSSE"
+  },
+  {
+    "id": "m_div3",
+    "category": "DIVERSOS",
+    "title": "LORATADINA XAROPE",
+    "text": "1)LORATADINA XAROPE 1 MG/ML  ----------------------------------1 FRASCO\nTOMAR 10 ML POR DIA SE TOSSE ALERGICA"
+  },
+  {
+    "id": "m_div4",
+    "category": "DIVERSOS",
+    "title": "KOIDE-D",
+    "text": "1)KOIDE-D  XAROPE----------------------------1 FRASCO\nTomar 10 ml de 8/8 horas por 4 dias"
+  },
+  {
+    "id": "m_div5",
+    "category": "DIVERSOS",
+    "title": "ONDANSETRONA 8 MG",
+    "text": "1)ONDANSETRONA 8 MG-----------------------CX\nTomar 1 cp de 8/8 horas por 3 dias"
+  },
+  {
+    "id": "m_div6",
+    "category": "DIVERSOS",
+    "title": "LACTULONA XAROPE",
+    "text": "1)LACTULONA XAROPE-----------------------------------1 FRASCO\nTOMAR 15 ML POR DIA TODOS OS DIAS QUANDO TIVER SINTOMA DE CONSTIPAÇÃO"
+  },
+  {
+    "id": "m_div7",
+    "category": "DIVERSOS",
+    "title": "VONAU 8 MG",
+    "text": "1)VONAU 8 MG-----------------------------------1 CX\nTOMAR 1 CP DE 12/12 HORAS SE NAUSEA OU VÔMITOS"
+  },
+  {
+    "id": "m_hem1",
+    "category": "HEMORROIDA",
+    "title": "HEMORROIDA — PROCTYL",
+    "text": "VIA TOPICA-\n\n1)PROCTYL POMADA---------------------------------1 BISNAGA\nAPLICAR EM LOCAL DE LESÃO CAMADA DE POMADA APÓS HIGIENE 2 X AO DIA"
+  },
+  {
+    "id": "m_hem2",
+    "category": "HEMORROIDA",
+    "title": "HEMORROIDA — LIDOCAINA",
+    "text": "VIA TOPICA-\n\n1)LIDOCAINA POMADA 5%/ 50 MG/G---------------------------------1 BISNAGA\nAPLICAR EM LOCAL DE LESÃO CAMADA DE POMADA APÓS HIGIENE 2 X AO DIA"
+  },
+  {
+    "id": "m_al1",
+    "category": "ALERGIA",
+    "title": "ALERGIA — LORATADINA ADULTO",
+    "text": "VIA ORAL-\n\n1) LORATADINA 10MG ----------------------------------1 CX\nTOMAR 1 CP POR DIA SE SINTOMAS ALERGICOS"
+  },
+  {
+    "id": "m_al2",
+    "category": "ALERGIA",
+    "title": "ALERGIA — LORATADINA PED",
+    "text": "VIA ORAL-\n\n1) LORATADINA 1 MG/ML  ----------------------------------1 FRASCO---------------------ABAIXO DE 30 KG 5 ML\nTOMAR 10 ML POR DIA SE SINTOMAS"
+  },
+  {
+    "id": "m_asma1",
+    "category": "ASMA",
+    "title": "ASMA — SALBUTAMOL + BUDESONIDA",
+    "text": "VIA  INALATORIA-\n\n1) SALBUTAMOL 100 MCG/JATO----------------------------------1  FRASCO\nAPLICAR 4 JATOS DE 20/20 MIN SE CRISE ASMATICA\n\n2)BUDESONIDA 200 MCG/JATO---------------------------------1 FRASCO\nAPLICAR 1 JATO JUNTO AO SALBUTAMOL SE CRISE ASMATICA"
+  },
+  {
+    "id": "m_asma2",
+    "category": "ASMA",
+    "title": "ASMA — DOXICICLINA",
+    "text": "VIA ORAL-\n\n1)DOXICICLINA 100 MG------------------------------------------------------------ 10 CPS\nTOMAR 1 CP DE 12/12 HRS POR 5 DIAS"
+  },
+  {
+    "id": "m_asma3",
+    "category": "ASMA",
+    "title": "ASMA — AEROLIN",
+    "text": "VIA INALATORIA-\n\n1) AEROLIN 200 MCG/JATO ---------------------------------- 2 FRASCOS\nAPLICAR 2 JATOS DE 12/12 HORAS SE FALTA DE AR"
+  },
+  {
+    "id": "m_hor1",
+    "category": "HORDEOLO",
+    "title": "HORDEOLO",
+    "text": "VIA TOPICA-\n\n1) TOBRAMICINA 0,3% POMADA OFTALMOLÓGICA----------------------------------1 BISNAGA\nAPLICAR CAMADA EM REGIÃO PALPEBRAL 3 X AO DIA POR 7 DIAS"
+  },
+  {
+    "id": "m_drge1",
+    "category": "DRGE",
+    "title": "DRGE",
+    "text": "VIA ORAL-\n\n1) PANTOPRAZOL 40 MG----------------------------------CONTINUO\nTOMAR 1 CP PELA MANHA EM JEJUM TODOS OS DIAS\n\n2)DOMPERIDONA 10  MG---------------------------------1 CX\nTOMAR 1 CP ANTES DE CADA REFEIÇÃO"
+  },
+  {
+    "id": "m_ot1",
+    "category": "OTITE",
+    "title": "OTITE — OTOSPORIN",
+    "text": "HIDROCORTISONA+ NEOMICINA+POLIMIXINA B 10MG/ML, 5MG/ML, 100000 UN/ML  10 ML/FRASCO\n\nVIA OTOLOGICA-\n\n1)OTOSPORIN -----------------------------------1 FRASCO\nPINGAR 3 GOTAS EM OUVIDO DE 8/8 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_ot2",
+    "category": "OTITE",
+    "title": "OTITE — CERUMIN",
+    "text": "1)CERUMIN -----------------------------------1 FRASCO\nPINGAR 3 GOTAS EM OUVIDOS DE 8/8 HORAS POR 7 DIAS\n\nBETAMETASONA"
+  },
+  {
+    "id": "m_ot3",
+    "category": "OTITE",
+    "title": "OTITE PRURIGINOSA — OTOSYLAR",
+    "text": "OTOSYLAR- OTITE PRURIGINOSA"
+  },
+  {
+    "id": "m_vert1",
+    "category": "VERTIGEM",
+    "title": "VERTIGEM",
+    "text": "VIA ORAL-\n\n1) CINARIZINA 75 MG----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE TONTURA\n\n2)BROMOPRIDA 10 MG-----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VÔMITOS"
+  },
+  {
+    "id": "m_gono1",
+    "category": "GONORREIA",
+    "title": "GONORREIA",
+    "text": "VIA  INTRAMUSCULAR-\n\n1) CEFTRIAXONA  500MG---------------------------------- 1 DOSE\nFAZER DOSE VIA  MUSCULAR\n\nVIA ORAL-\n\n1) DOXICICLINA 100 MG----------------------------------14 CPS\nTOMAR 1 CP DE 12/12 HRS POR 7 DIAS"
+  },
+  {
+    "id": "m_gota1",
+    "category": "GOTA",
+    "title": "GOTA — COLCHICINA",
+    "text": "3)COLCHICINA 0,5 MG---------------------------------1 CX\nTOMAR 2 CPS  E APÓS 1 HORA MAIS 1 CP NO 1 DIA DE TRATAMENTO EM SEGUNDO DIA TOMAR 1 CP DE 12/12 HORAS ATÉ CONTROLE DE CRISE"
+  },
+  {
+    "id": "m_cat1",
+    "category": "CATAPORA",
+    "title": "CATAPORA",
+    "text": "4)ACICLOVIR 200 MG-----------------------CX\nTomar 1 cp de 6/6 HORAS POR 5 DIAS\n\n5) PERMANGANATO DE POTASSIO --------------------------------1 CX\nDISSOLVER EM AGUA E APLICAR EM CORPO 1 A 2 X AO DIA"
+  },
+  {
+    "id": "m_gest1",
+    "category": "GESTANTE",
+    "title": "GESTANTE — SINTOMÁTICOS",
+    "text": "VIA ORAL-\n\n1) BUSCOPAN SIMPLES ----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE COLICA\n\n2)PARACETAMOL 500 MG-----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE FEBRE\n\n3) DRAMIN 50 MG  ----------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS SE NAUSEA OU VOMITOS"
+  },
+  {
+    "id": "m_her1",
+    "category": "HERPES",
+    "title": "HERPES",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 1000 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)VOLTAREN 50 MG---------------------------------1 CX\nTOMAR 1 CP DE 8/8 HORAS POR 5 DIAS\n\n3)ACICLOVIR 400 MG---------------------------------1 CX\nTOMAR 2 CP DE 6/6 HORAS POR 7 DIAS\n\n5)NISTATINA-----------------------------------1 FRASCO\nBOCHECHAR 4 ML DE 6/6 HORAS POR 7 DIAS"
+  },
+  {
+    "id": "m_avc1",
+    "category": "AVC",
+    "title": "AVC",
+    "text": "VIA ORAL-\n\n1) AAS 100 MG----------------------------------CONTINUO\nTOMAR 1 CP POR DIA CONTINUO\n\n2)SINVASTATINA 40 MG  ---------------------------------CONTINUO\nTOMAR 1 CP A NOITE CONTINUO"
+  },
+  {
+    "id": "m_con1",
+    "category": "CONSTIPACAO",
+    "title": "CONSTIPAÇÃO — LACTULONA",
+    "text": "1)LACTULONA XAROPE-----------------------------------1 FRASCO\nTOMAR 15 ML POR DIA TODOS OS DIAS QUANDO TIVER SINTOMA DE CONSTIPAÇÃO"
+  },
+  {
+    "id": "m_con2",
+    "category": "CONSTIPACAO",
+    "title": "CONSTIPAÇÃO — SUPOSITÓRIO",
+    "text": "2) SUPOSITORIO DE GLICERINA---------------------------------1 CX\nAPLICAR VIA RETAL"
+  },
+  {
+    "id": "m_con3",
+    "category": "CONSTIPACAO",
+    "title": "CONSTIPAÇÃO — PEG 4000",
+    "text": "1)PEG 4000 LAXANTE -----------------------------------1 FRASCO\nTOMAR 10 ML UMA VEZ AO DIA TODOS OS DIAS\n\nOTOSYLAR- OTITE PRURIGINOSA"
+  },
+  {
+    "id": "m_sut1",
+    "category": "SUTURA",
+    "title": "SUTURA",
+    "text": "VIA ORAL-\n\n1) DIPIRONA 500 MG----------------------------------1 CX\nTOMAR 1 CP DE 6/6 HORAS SE DOR OU FEBRE\n\n2)NIMESULIDA 100 MG---------------------------------1 CX\nTOMAR 1 CP DE 12/12  HORAS POR 5 DIAS\n\nVIA TOPICA-\n\n1)NEBACETIM POMADA---------------------------------1 BISNAGA\nAPLICAR EM LOCAL DE LESÃO CAMADA DE POMADA APÓS HIGIENE 2 X AO DIA EVITAR EXPOSIÇÃO DE LESÃO"
+  },
+  {
+    "id": "m_sar1",
+    "category": "SARNA",
+    "title": "SARNA",
+    "text": "VIA ORAL-\n\n1) IVERMECTINA 6 MG----------------------------------2 CPS\nTOMAR 1 CP E APÓS 7 DIAS REPETIR DOSE"
+  },
+  {
+    "id": "rx_crise_hta",
+    "category": "Cardiologia",
+    "title": "Crise Hipertensiva",
+    "cid": "I10",
+    "tag": "CRISE HTA",
+    "route": "IV",
+    "emergency": [
+      {
+        "drug": "Captopril 25-50mg VO",
+        "directions": "Urgência (sem lesão de órgão alvo). Repetir em 30 min se necessário"
+      },
+      {
+        "drug": "Nifedipina 10mg VO",
+        "directions": "Alternativa. Início 5-15 min, duração 3-5h"
+      },
+      {
+        "drug": "Nitroprussiato de sódio 1 amp (50mg) + SG5% 240ml EV BIC",
+        "directions": "Emergência. Iniciar 3ml/h, aferir PA a cada 2min. Máx 24-48h"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_iam",
+    "category": "Cardiologia",
+    "title": "IAM (MONABC)",
+    "cid": "I21",
+    "tag": "IAM",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "M — Morfina 1-5mg EV bolus 5/5min",
+        "directions": "Se dor refratária ao nitrato"
+      },
+      {
+        "drug": "O — O₂ 2-5L/min cateter/máscara",
+        "directions": "Meta SatO₂ >94%"
+      },
+      {
+        "drug": "N — Nitrato (Isordil) 5mg SL 5/5min",
+        "directions": "Até 3 doses. NÃO usar se Viagra ou IAM VD"
+      },
+      {
+        "drug": "A — AAS 300mg macerado VO",
+        "directions": "Dose de ataque"
+      },
+      {
+        "drug": "B — Betabloqueador: Metoprolol 25mg EV bolus",
+        "directions": "Ou Atenolol 25mg. Preferir EV. Meta FC ~60"
+      },
+      {
+        "drug": "C — Clopidogrel 300mg VO",
+        "directions": "Dose de ataque"
+      },
+      {
+        "drug": "H — HBPM 1mg/kg SC (+ 30mg EV em bolus)",
+        "directions": "12/12h. >75 anos: sem bolus, 0,75mg/kg"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_convulsao",
+    "category": "Neurologia",
+    "title": "Crise Convulsiva Adulto",
+    "cid": "R56.8",
+    "tag": "CONVULSÃO",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Diazepam 10mg + AD 8ml EV lento",
+        "directions": "Ou 10mg via retal"
+      },
+      {
+        "drug": "Fenitoína 100mg 1amp EV 8/8h",
+        "directions": ""
+      },
+      {
+        "drug": "Fenitoína 15-20mg/kg + SF 250ml EV",
+        "directions": "Correr em 30 minutos"
+      },
+      {
+        "drug": "Fenobarbital 1amp EV (se refratário)",
+        "directions": ""
+      },
+      {
+        "drug": "Midazolam 0,2mg/kg EV bolus (se refratário)",
+        "directions": ""
+      },
+      {
+        "drug": "IOT + VM (refratário ao tratamento clínico)",
+        "directions": ""
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_avc_isq",
+    "category": "Neurologia",
+    "title": "AVCi Não Extenso / AIT",
+    "cid": "I64",
+    "tag": "AVCi",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Jejum + Decúbito 30°",
+        "directions": ""
+      },
+      {
+        "drug": "SF 0,9% 1000ml EV 8/8h",
+        "directions": "Se sem disfunção cardíaca"
+      },
+      {
+        "drug": "AAS 200mg 1x/dia",
+        "directions": ""
+      },
+      {
+        "drug": "Dipirona 2ml EV 6/6h",
+        "directions": "Se T >37,8°C"
+      },
+      {
+        "drug": "Fenitoína 100mg 1amp EV 8/8h",
+        "directions": ""
+      },
+      {
+        "drug": "Captopril 25mg",
+        "directions": "Se PAS>220mmHg ou PAD>120mmHg ou PAM>130mmHg"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_dengue",
+    "category": "Infectologia",
+    "title": "Dengue",
+    "cid": "A90",
+    "tag": "DENGUE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Grupo A (sem alterações): Hidratação oral 80ml/kg/dia",
+        "directions": ""
+      },
+      {
+        "drug": "Grupo B (comorbidades, laço+, gestante): Ht normal = A; ↑Ht>10% = hidratação supervisionada",
+        "directions": ""
+      },
+      {
+        "drug": "Grupo C (sinais de alarme): SF 0,9% EV 20ml/kg/h — internar",
+        "directions": ""
+      },
+      {
+        "drug": "Grupo D (choque): SF 0,9% EV 20ml/kg em 20min — UTI",
+        "directions": ""
+      }
+    ],
+    "home": [
+      {
+        "drug": "Dipirona 500mg ——— 1cx",
+        "directions": "1cp 6/6h se febre. NÃO usar AAS nem ibuprofeno"
+      },
+      {
+        "drug": "Hidratação oral abundante",
+        "directions": "80ml/kg/dia VO"
+      }
+    ]
+  },
+  {
+    "id": "rx_sepse",
+    "category": "Infectologia",
+    "title": "Sepse / Choque Séptico",
+    "cid": "A41.9",
+    "tag": "SEPSE",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "qSOFA ≥2: suspeitar sepse",
+        "directions": "FR≥22 + Glasgow<15 + PAS≤100"
+      },
+      {
+        "drug": "Acesso venoso + Lactato + Hemoculturas (2 amostras)",
+        "directions": "Antes do ATB"
+      },
+      {
+        "drug": "ATB AMPLO ESPECTRO em até 1h: Ceftriaxone 2G EV",
+        "directions": "+ Metronidazol 500mg se suspeita abdominal"
+      },
+      {
+        "drug": "Reposição volêmica: SF 0,9% 30ml/kg EV em 3h",
+        "directions": ""
+      },
+      {
+        "drug": "Se hipotensão refratária: Noradrenalina 0,05-0,2mcg/kg/min BIC",
+        "directions": "Diluição: 5amp 2mg em 234ml SF = 0,06mg/ml. Fórmula: peso x dose = ml/h"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_gestante",
+    "category": "Gestante",
+    "title": "Gestante — Sintomáticos Seguros",
+    "cid": "Z34",
+    "tag": "GESTANTE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Paracetamol 500mg EV",
+        "directions": "Se dor intensa"
+      },
+      {
+        "drug": "Decadron 1amp IM",
+        "directions": "Se necessário"
+      },
+      {
+        "drug": "Tramal 1amp EV (com cautela)",
+        "directions": "Se dor refratária"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Paracetamol 500mg ——— 1cx",
+        "directions": "1cp VO 4/4h se dor. Pode associar prednisona 5mg se dor intensa"
+      },
+      {
+        "drug": "Buscopan (escopolamina) 10mg ——— 1cx",
+        "directions": "1cp 8/8h se cólica"
+      },
+      {
+        "drug": "Ondansetrona (Vonau/Zofran) 4mg ——— 1cx",
+        "directions": "1cp 8/8h se náuseas e vômitos"
+      },
+      {
+        "drug": "Meclizina (Meclin) 25mg ——— 1cx",
+        "directions": "1cp 8/8h se náuseas"
+      },
+      {
+        "drug": "Metoclopramida (Plasil) 4mg ——— 1cx",
+        "directions": "1cp/1amp 8/8h se náuseas"
+      },
+      {
+        "drug": "Loratadina 10mg ——— 1cx",
+        "directions": "1cp 1x/dia se alergia"
+      },
+      {
+        "drug": "Miconazol creme vaginal ——— 1 bisnaga",
+        "directions": "1 aplicador à noite por 7 noites (candidíase)"
+      },
+      {
+        "drug": "Metronidazol vaginal ——— 1 bisnaga",
+        "directions": "1 aplicador à noite por 5 dias (vaginose)"
+      }
+    ]
+  },
+  {
+    "id": "rx_gest_hta",
+    "category": "Gestante",
+    "title": "Gestante — HAS / DHEG",
+    "cid": "O13",
+    "tag": "DHEG",
+    "route": "IV",
+    "emergency": [
+      {
+        "drug": "Nifedipino 20mg VO 30/30min",
+        "directions": "HAS aguda grave"
+      },
+      {
+        "drug": "Hidralazina 5mg/1amp EV 30/30min",
+        "directions": "Alternativa"
+      },
+      {
+        "drug": "MgSO4 8ml + SF 92ml EV em 20min (BIC 300ml/h)",
+        "directions": "Crise hipertensiva/eclâmpsia"
+      },
+      {
+        "drug": "MgSO4 10ml + SG5% 500ml EV 100ml/h BIC",
+        "directions": "Manutenção"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Metildopa 250mg ——— contínuo",
+        "directions": "1-2cp VO 6/6h. Primeira linha na gestação"
+      }
+    ]
+  },
+  {
+    "id": "rx_agitacao",
+    "category": "Psiquiatria",
+    "title": "Agitação Intensa / Surto",
+    "cid": "R45.1",
+    "tag": "AGITAÇÃO",
+    "route": "IM",
+    "emergency": [
+      {
+        "drug": "Haloperidol 5mg IM",
+        "directions": "Repetir 5/5min se necessário. Máx 80mg"
+      },
+      {
+        "drug": "Prometazina (Fenergan) 1amp IM",
+        "directions": "Associar ao haloperidol"
+      },
+      {
+        "drug": "Haloperidol 5mg VO 1-4x/dia (surto psicótico)",
+        "directions": "Máx 40mg/dia"
+      },
+      {
+        "drug": "Clorpromazina 100mg VO 1-4x/dia",
+        "directions": "Máx 600mg/dia. Se não der VO: 5mg IM"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_ansiedade",
+    "category": "Psiquiatria",
+    "title": "Crise de Ansiedade / Pânico",
+    "cid": "F45.3",
+    "tag": "ANSIEDADE",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Diazepam 10mg VO",
+        "directions": ""
+      }
+    ],
+    "home": [
+      {
+        "drug": "Sertralina 50mg ——— contínuo",
+        "directions": "1cp pela manhã todos os dias (ansiedade/depressão)"
+      }
+    ]
+  },
+  {
+    "id": "rx_alcool",
+    "category": "Psiquiatria",
+    "title": "Síndrome Abstinência Álcool",
+    "cid": "F10.3",
+    "tag": "ABSTINÊNCIA",
+    "route": "IV",
+    "emergency": [
+      {
+        "drug": "SF 0,9% 500ml + SG10% 500ml + KCl 19,1% 10ml EV 6/6h",
+        "directions": ""
+      },
+      {
+        "drug": "Tiamina 100mg + SF 250ml EV agora",
+        "directions": "SEMPRE antes da glicose"
+      },
+      {
+        "drug": "Diazepam 10mg EV em 4min ACM",
+        "directions": ""
+      },
+      {
+        "drug": "Diazepam 10mg 1cp VO 1/1h",
+        "directions": ""
+      },
+      {
+        "drug": "Omeprazol 40mg EV 1x/dia",
+        "directions": ""
+      },
+      {
+        "drug": "Metoclopramida 10mg EV 8/8h SN",
+        "directions": ""
+      },
+      {
+        "drug": "Dipirona 1G EV 6/6h SN",
+        "directions": ""
+      },
+      {
+        "drug": "Dextro 4/4h + Insulina Regular conforme esquema",
+        "directions": ""
+      },
+      {
+        "drug": "Monitorização cardíaca + PANI + oximetria",
+        "directions": ""
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_dor_cronica",
+    "category": "Psiquiatria",
+    "title": "Dor Crônica Neuropática",
+    "cid": "R52",
+    "tag": "DOR CRÔNICA",
+    "route": "VO",
+    "emergency": [
+      {
+        "drug": "Dipirona 2g + Tramadol 100mg EV",
+        "directions": "Crise aguda"
+      }
+    ],
+    "home": [
+      {
+        "drug": "Amitriptilina 25mg ——— contínuo",
+        "directions": "2h antes de dormir"
+      },
+      {
+        "drug": "Gabapentina 400mg ——— contínuo",
+        "directions": "3x ao dia (aumentar até 3600mg SN)"
+      },
+      {
+        "drug": "Ciclobenzaprina 5-20mg ——— contínuo",
+        "directions": "À noite"
+      },
+      {
+        "drug": "Tramadol 50mg ——— 1cx",
+        "directions": "1cp 6/6h SN"
+      },
+      {
+        "drug": "Paracetamol 750mg ——— 1cx",
+        "directions": "1cp 6/6h SN (resgate)"
+      }
+    ]
+  },
+  {
+    "id": "rx_ioa",
+    "category": "IOT/Sedação",
+    "title": "Intubação Rápida Sequência",
+    "cid": "Z99.1",
+    "tag": "IOT",
+    "route": "Emergência",
+    "emergency": [
+      {
+        "drug": "Fentanil 3mcg/kg EV",
+        "directions": "1amp=10ml=50mcg/ml. Ex 70kg: 4,2ml"
+      },
+      {
+        "drug": "Midazolam 0,2-0,3mg/kg EV",
+        "directions": "1amp=15mg. Ex 70kg: 3ml de 5mg/ml"
+      },
+      {
+        "drug": "Succinilcolina (Quelicin) 1,5mg/kg EV bolus + 10ml AD",
+        "directions": "1amp=100mg. Ex 70kg: 105mg ≈ 1amp"
+      },
+      {
+        "drug": "Propofol 1,5-2mg/kg EV",
+        "directions": "Alternativa ao midazolam. Ex 70kg: 140mg"
+      },
+      {
+        "drug": "Rocurônio 1mg/kg EV",
+        "directions": "Alternativa à succinilcolina"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_sedacao",
+    "category": "IOT/Sedação",
+    "title": "Sedação Contínua (BIC)",
+    "cid": "Z99.1",
+    "tag": "SEDAÇÃO",
+    "route": "IV",
+    "emergency": [
+      {
+        "drug": "Midazolam: 100mg (20ml) em 80ml SF = 1mg/ml. BIC 0,01-0,6mg/kg/h",
+        "directions": "Fórmula: dose x peso = ml/h"
+      },
+      {
+        "drug": "Propofol: 400mg (1amp 20ml/20mg) em 100ml SG5% = 4mg/ml. BIC 0,3-3mg/kg/h",
+        "directions": "Fórmula: dose x peso / 4 = ml/h. Prática: 5,25-52,5ml/h p/ 70kg"
+      },
+      {
+        "drug": "Fentanil: 500mcg em 75ml SF. BIC 50-500mcg/h",
+        "directions": "Prática 50mcg/h=4ml/h, 500mcg/h=40ml/h"
+      }
+    ],
+    "home": []
+  },
+  {
+    "id": "rx_vasoativos",
+    "category": "IOT/Sedação",
+    "title": "Drogas Vasoativas",
+    "cid": "R57.9",
+    "tag": "VASOATIVO",
+    "route": "IV",
+    "emergency": [
+      {
+        "drug": "Noradrenalina: 5amp 2mg em 234ml SF = 0,06mg/ml. Dose 0,05-2mcg/kg/min",
+        "directions": "Fórmula: peso x dose = ml/h"
+      },
+      {
+        "drug": "Dopamina: 5amp 50mg em 200ml SF = 1mg/ml. Dose 2,5-20mcg/kg/min",
+        "directions": "Fórmula: peso x dose x 0,06 = ml/h"
+      },
+      {
+        "drug": "Dobutamina: 1amp 250mg em 230ml SF = 1mg/ml. Dose 3-15mcg/kg/min",
+        "directions": "Fórmula: peso x dose x 0,06 = ml/h"
+      },
+      {
+        "drug": "Terbutalina: 10amp em SF 240ml. Dose 0,1-0,2mcg/kg/min",
+        "directions": "Fórmula: 3 x alvo x peso = ml/h"
+      }
+    ],
+    "home": []
+  }
+]

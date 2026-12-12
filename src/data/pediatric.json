@@ -1,0 +1,848 @@
+[
+  {
+    "id": "ped1",
+    "category": "ATB Pediátrico",
+    "title": "Amoxicilina suspensão 250mg/5ml",
+    "tag": "AMOXICILINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Amoxicilina",
+        "mgPerKg": 16.7,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "8/8h",
+        "maxMg": 500,
+        "notes": "50mg/kg/dia ÷ 3 doses (Nelson 21ª/UpToDate). Mín 7 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped2",
+    "category": "ATB Pediátrico",
+    "title": "Amoxicilina+Clavulanato 250+62,5/5ml",
+    "tag": "AMOXICLAV",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Amoxicilina-clavulanato",
+        "mgPerKg": 22.5,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "12/12h",
+        "maxMg": 500,
+        "notes": "45mg/kg/dia ÷ 2 doses (Nelson 21ª). 7-10 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped3",
+    "category": "ATB Pediátrico",
+    "title": "Cefalexina suspensão 250mg/5ml",
+    "tag": "CEFALEXINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Cefalexina",
+        "mgPerKg": 12.5,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "6/6h",
+        "maxMg": 500,
+        "notes": "50 mg/kg/dia ÷ 4 doses. 7-10 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped4",
+    "category": "ATB Pediátrico",
+    "title": "Azitromicina suspensão 200mg/5ml",
+    "tag": "AZITROMICINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Azitromicina",
+        "mgPerKg": 10,
+        "mgPerMl": 40,
+        "unit": "ml",
+        "frequency": "1x/dia",
+        "maxMg": 500,
+        "notes": "10 mg/kg/dia dose única por 5 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped5",
+    "category": "ATB Pediátrico",
+    "title": "SMX-TMP suspensão 200+40mg/5ml (Bactrim)",
+    "tag": "BACTRIM",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "TMP",
+        "mgPerKg": 4,
+        "mgPerMl": 8,
+        "unit": "ml",
+        "frequency": "12/12h",
+        "maxMg": 160,
+        "notes": "TMP 8mg/kg/dia ÷ 2 doses = 4mg/kg/dose (Nelson 21ª/UpToDate). 7-10 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped6",
+    "category": "ATB Pediátrico",
+    "title": "Ceftriaxona 50-100mg/kg/dia IV",
+    "tag": "CEFTRIAXONA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Ceftriaxona",
+        "mgPerKg": 50,
+        "mgPerMl": 1000,
+        "unit": "mg",
+        "frequency": "1x/dia",
+        "maxMg": 4000,
+        "notes": "50-100 mg/kg/dia IV. Meningite: 100mg/kg"
+      }
+    ]
+  },
+  {
+    "id": "ped7",
+    "category": "Analgésico Pediátrico",
+    "title": "Dipirona gotas 500mg/ml",
+    "tag": "DIPIRONA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Dipirona",
+        "mgPerKg": 25,
+        "mgPerMl": 500,
+        "unit": "gt",
+        "frequency": "6/6h",
+        "maxMg": 1000,
+        "notes": "1 gota/kg por dose (10-12mg/kg). Máx 200mg ou 20 gotas/dose. 20 gotas = 1ml"
+      }
+    ]
+  },
+  {
+    "id": "ped8",
+    "category": "Analgésico Pediátrico",
+    "title": "Paracetamol gotas 200mg/ml",
+    "tag": "PARACETAMOL",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Paracetamol",
+        "mgPerKg": 10,
+        "mgPerMl": 200,
+        "unit": "gt",
+        "frequency": "6/6h",
+        "maxMg": 750,
+        "notes": "10-15 mg/kg por dose. 1 gota = 5mg. Máx 750mg/dose"
+      }
+    ]
+  },
+  {
+    "id": "ped9",
+    "category": "Analgésico Pediátrico",
+    "title": "Ibuprofeno gotas 50mg/ml",
+    "tag": "IBUPROFENO",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Ibuprofeno",
+        "mgPerKg": 7,
+        "mgPerMl": 50,
+        "unit": "gt",
+        "frequency": "8/8h",
+        "maxMg": 400,
+        "notes": "5-10 mg/kg por dose. Não usar <6m. Máx 35 gotas/dose"
+      }
+    ]
+  },
+  {
+    "id": "ped10",
+    "category": "Resp. Pediátrico",
+    "title": "Prednisolona suspensão 3mg/ml",
+    "tag": "PREDNISOLONA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Prednisolona",
+        "mgPerKg": 1,
+        "mgPerMl": 3,
+        "unit": "ml",
+        "frequency": "1x/dia",
+        "maxMg": 40,
+        "notes": "1-2 mg/kg/dia por 3-5 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped11",
+    "category": "Resp. Pediátrico",
+    "title": "Salbutamol inalatório + espaçador",
+    "tag": "SALBUTAMOL",
+    "route": "Inalatória",
+    "doses": [
+      {
+        "drug": "Salbutamol",
+        "mgPerKg": 0,
+        "mgPerMl": 0,
+        "unit": "jatos",
+        "frequency": "20/20min",
+        "maxMg": 0,
+        "notes": "<5 anos: 4 jatos. ≥5 anos: 8 jatos. Repetir até 3x. Usar com espaçador"
+      }
+    ]
+  },
+  {
+    "id": "ped12",
+    "category": "GI Pediátrico",
+    "title": "Ondansetrona 4mg/5ml",
+    "tag": "ONDANSETRONA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Ondansetrona",
+        "mgPerKg": 0.15,
+        "mgPerMl": 0.8,
+        "unit": "ml",
+        "frequency": "dose única",
+        "maxMg": 8,
+        "notes": "0,15 mg/kg dose única se vômitos. Máx 8mg"
+      }
+    ]
+  },
+  {
+    "id": "ped13",
+    "category": "GI Pediátrico",
+    "title": "Floratil 200mg + Soro reidratação",
+    "tag": "FLORATIL",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Floratil",
+        "mgPerKg": 0,
+        "mgPerMl": 0,
+        "unit": "sachê",
+        "frequency": "12/12h",
+        "maxMg": 0,
+        "notes": "1 sachê 12/12h por 5 dias. SRO 50-100ml/kg em 4h (desidratação leve)"
+      }
+    ]
+  },
+  {
+    "id": "ped14",
+    "category": "GI Pediátrico",
+    "title": "Zinco 20mg/dia",
+    "tag": "ZINCO",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Zinco",
+        "mgPerKg": 0,
+        "mgPerMl": 0,
+        "unit": "cp",
+        "frequency": "1x/dia",
+        "maxMg": 0,
+        "notes": "Crianças >6m: 20mg/dia por 10-14 dias. <6m: 10mg/dia. Reduz duração da diarreia"
+      }
+    ]
+  },
+  {
+    "id": "ped15",
+    "category": "Emergência Pediátrica",
+    "title": "Diazepam — Convulsão febril",
+    "tag": "DIAZEPAM",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Diazepam",
+        "mgPerKg": 0.3,
+        "mgPerMl": 5,
+        "unit": "ml",
+        "frequency": "dose única",
+        "maxMg": 10,
+        "notes": "0,3-0,5 mg/kg IV ou retal. Máx 10mg. Repetir após 5 min se persistir"
+      }
+    ]
+  },
+  {
+    "id": "ped16",
+    "category": "Emergência Pediátrica",
+    "title": "Adrenalina PCR pediátrica",
+    "tag": "ADRENALINA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Adrenalina",
+        "mgPerKg": 0.01,
+        "mgPerMl": 1,
+        "unit": "ml",
+        "frequency": "3-5min",
+        "maxMg": 1,
+        "notes": "0,01 mg/kg IV/IO (1:10.000). Diluir 1ml em 9ml AD = 0,1mg/ml. Dose prática: Peso×0,1ml"
+      }
+    ]
+  },
+  {
+    "id": "ped17",
+    "category": "Emergência Pediátrica",
+    "title": "Midazolam — Sedação/convulsão",
+    "tag": "MIDAZOLAM",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Midazolam",
+        "mgPerKg": 0.2,
+        "mgPerMl": 5,
+        "unit": "ml",
+        "frequency": "dose única",
+        "maxMg": 10,
+        "notes": "0,2 mg/kg IM/IV (amp 15mg/3ml = 5mg/ml). Máx 10mg. Alternativa: 0,3mg/kg intranasal"
+      }
+    ]
+  },
+  {
+    "id": "ped18",
+    "category": "Antiemético Pediátrico",
+    "title": "Ondansetrona injetável 2mg/ml",
+    "tag": "ONDANSETRONA IV",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Ondansetrona",
+        "mgPerKg": 0.15,
+        "mgPerMl": 2,
+        "unit": "ml",
+        "frequency": "8/8h",
+        "maxMg": 4,
+        "notes": "0,1-0,3 mg/kg/dose IV lento. Máx 4mg/dose (amp 2mg/ml)"
+      }
+    ]
+  },
+  {
+    "id": "ped19",
+    "category": "Antiemético Pediátrico",
+    "title": "Bromoprida gotas 4mg/ml",
+    "tag": "BROMOPRIDA gts",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Bromoprida",
+        "mgPerKg": 0.2,
+        "mgPerMl": 4,
+        "unit": "gt",
+        "frequency": "8/8h",
+        "maxMg": 20,
+        "notes": "~1 gota/kg/dose (0,17mg/kg). >1 ano. Máx 20mg/dose"
+      }
+    ]
+  },
+  {
+    "id": "ped20",
+    "category": "Antiemético Pediátrico",
+    "title": "Bromoprida injetável 5mg/ml",
+    "tag": "BROMOPRIDA IV",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Bromoprida",
+        "mgPerKg": 0.2,
+        "mgPerMl": 5,
+        "unit": "ml",
+        "frequency": "8/8h",
+        "maxMg": 20,
+        "notes": "0,2 mg/kg/dose IV/IM. Máx 20mg/dose (amp 5mg/ml)"
+      }
+    ]
+  },
+  {
+    "id": "ped21",
+    "category": "Antiemético Pediátrico",
+    "title": "Dramin B6 oral 25mg/ml (gotas)",
+    "tag": "DRAMIN B6",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Dimenidrinato",
+        "mgPerKg": 1.25,
+        "mgPerMl": 25,
+        "unit": "gt",
+        "frequency": "6/6h",
+        "maxMg": 25,
+        "notes": "1,25 mg/kg/dose. >2 anos. Máx 25mg/dose. (B6 DL 30mg/10ml EV; 50mg/1ml IM)"
+      }
+    ]
+  },
+  {
+    "id": "ped22",
+    "category": "Antialérgico Pediátrico",
+    "title": "Hidroxizina solução 2mg/ml",
+    "tag": "HIDROXIZINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Hidroxizina",
+        "mgPerKg": 0.7,
+        "mgPerMl": 2,
+        "unit": "ml",
+        "frequency": "8/8h",
+        "maxMg": 0,
+        "notes": "0,7 mg/kg/dose, qualquer idade. Máx 2mg/kg/dia (até 40kg)"
+      }
+    ]
+  },
+  {
+    "id": "ped23",
+    "category": "Antialérgico Pediátrico",
+    "title": "Prometazina injetável 25mg/ml",
+    "tag": "PROMETAZINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Prometazina",
+        "mgPerKg": 0.3,
+        "mgPerMl": 25,
+        "unit": "ml",
+        "frequency": "6/6h",
+        "maxMg": 25,
+        "notes": "0,3 mg/kg/dose IM. >2 anos. Máx 25mg/dose"
+      }
+    ]
+  },
+  {
+    "id": "ped24",
+    "category": "Antialérgico Pediátrico",
+    "title": "Difenidramina injetável 50mg/ml",
+    "tag": "DIFENIDRAMINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Difenidramina",
+        "mgPerKg": 1.25,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "6/6h",
+        "maxMg": 50,
+        "notes": "1-1,6 mg/kg/dose IM. Máx 50mg/dose, 300mg/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped25",
+    "category": "Antialérgico Pediátrico",
+    "title": "Desloratadina solução 0,5mg/ml",
+    "tag": "DESLORATADINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Desloratadina",
+        "mgPerKg": 0,
+        "mgPerMl": 0,
+        "unit": "ml",
+        "frequency": "1x/dia",
+        "maxMg": 0,
+        "notes": "Dose por idade: 6m-1a = 2ml; 1-5a = 2,5ml; 6-11a = 5ml; ≥12a = 10ml, 1x/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped26",
+    "category": "Corticoide Pediátrico",
+    "title": "Hidrocortisona 100mg (pó)",
+    "tag": "HIDROCORTISONA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Hidrocortisona",
+        "mgPerKg": 4,
+        "mgPerMl": 0,
+        "unit": "mg",
+        "frequency": "6/6h",
+        "maxMg": 100,
+        "notes": "4 mg/kg/dose EV ou IM. Reconstituir. Anafilaxia/asma grave"
+      }
+    ]
+  },
+  {
+    "id": "ped27",
+    "category": "Corticoide Pediátrico",
+    "title": "Metilprednisolona 125mg (pó)",
+    "tag": "METILPREDNISOLONA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Metilprednisolona",
+        "mgPerKg": 1,
+        "mgPerMl": 0,
+        "unit": "mg",
+        "frequency": "6/6h",
+        "maxMg": 125,
+        "notes": "1 mg/kg/dose EV/IM. Máx 125mg/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped28",
+    "category": "Corticoide Pediátrico",
+    "title": "Dexametasona injetável 4mg/ml",
+    "tag": "DEXAMETASONA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Dexametasona",
+        "mgPerKg": 0.6,
+        "mgPerMl": 4,
+        "unit": "ml",
+        "frequency": "1x/dia",
+        "maxMg": 16,
+        "notes": "0,6 mg/kg/DIA EV/IM (1x/dia). Máx 12-16mg/dia. Crupe/laringite"
+      }
+    ]
+  },
+  {
+    "id": "ped29",
+    "category": "Emergência Pediátrica",
+    "title": "Adrenalina IM — Anafilaxia 1mg/ml",
+    "tag": "ADRENALINA IM",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Adrenalina",
+        "mgPerKg": 0.01,
+        "mgPerMl": 1,
+        "unit": "ml",
+        "frequency": "5-15min",
+        "maxMg": 0.5,
+        "notes": "0,01 mg/kg IM (1:1000) face lateral da coxa. Máx 0,3mg (<30kg) a 0,5mg. Repetir 5-15min"
+      }
+    ]
+  },
+  {
+    "id": "ped30",
+    "category": "Emergência Pediátrica",
+    "title": "Amiodarona PCR 50mg/ml",
+    "tag": "AMIODARONA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Amiodarona",
+        "mgPerKg": 5,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "PCR",
+        "maxMg": 300,
+        "notes": "5 mg/kg IV/IO em bolus na PCR (FV/TV sem pulso). Máx 300mg. Repetir até 3x"
+      }
+    ]
+  },
+  {
+    "id": "ped31",
+    "category": "Emergência Pediátrica",
+    "title": "Atropina 0,25mg/ml — Bradicardia",
+    "tag": "ATROPINA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Atropina",
+        "mgPerKg": 0.02,
+        "mgPerMl": 0.25,
+        "unit": "ml",
+        "frequency": "dose única",
+        "maxMg": 0.5,
+        "notes": "0,02 mg/kg IV. Mín 0,1mg. Máx 0,5mg/dose. Repetir 1x"
+      }
+    ]
+  },
+  {
+    "id": "ped32",
+    "category": "Resp. Pediátrico",
+    "title": "Sulfato de Magnésio 50% (500mg/ml)",
+    "tag": "SULFATO MG",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Sulfato de Magnésio",
+        "mgPerKg": 50,
+        "mgPerMl": 500,
+        "unit": "ml",
+        "frequency": "dose única",
+        "maxMg": 2000,
+        "notes": "25-75 mg/kg/dose IV em 20min. Máx 2g. Asma grave refratária"
+      }
+    ]
+  },
+  {
+    "id": "ped33",
+    "category": "Sedação/IOT Pediátrica",
+    "title": "Cetamina 50mg/ml",
+    "tag": "CETAMINA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Cetamina",
+        "mgPerKg": 1.5,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "indução",
+        "maxMg": 0,
+        "notes": "1-2 mg/kg IV (4-5mg/kg IM). Máx 13mg/kg. Broncoespasmo/instabilidade"
+      }
+    ]
+  },
+  {
+    "id": "ped34",
+    "category": "Sedação/IOT Pediátrica",
+    "title": "Etomidato 2mg/ml",
+    "tag": "ETOMIDATO",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Etomidato",
+        "mgPerKg": 0.3,
+        "mgPerMl": 2,
+        "unit": "ml",
+        "frequency": "indução",
+        "maxMg": 20,
+        "notes": "0,2-0,3 mg/kg IV. Máx 20mg/dose. Estável hemodinamicamente"
+      }
+    ]
+  },
+  {
+    "id": "ped35",
+    "category": "Sedação/IOT Pediátrica",
+    "title": "Fentanil 50mcg/ml",
+    "tag": "FENTANIL",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Fentanil",
+        "mgPerKg": 0.003,
+        "mgPerMl": 0.05,
+        "unit": "ml",
+        "frequency": "indução",
+        "maxMg": 0.05,
+        "notes": "2-4 mcg/kg IV lento. Máx 50mcg/dose. Analgesia/IOT"
+      }
+    ]
+  },
+  {
+    "id": "ped36",
+    "category": "Sedação/IOT Pediátrica",
+    "title": "Rocurônio 10mg/ml",
+    "tag": "ROCURÔNIO",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Rocurônio",
+        "mgPerKg": 1,
+        "mgPerMl": 10,
+        "unit": "ml",
+        "frequency": "BNM",
+        "maxMg": 0,
+        "notes": "1-1,2 mg/kg IV. Bloqueador neuromuscular para IOT"
+      }
+    ]
+  },
+  {
+    "id": "ped37",
+    "category": "Sedação/IOT Pediátrica",
+    "title": "Succinilcolina 10mg/ml",
+    "tag": "SUCCINILCOLINA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Succinilcolina",
+        "mgPerKg": 1.5,
+        "mgPerMl": 10,
+        "unit": "ml",
+        "frequency": "BNM",
+        "maxMg": 150,
+        "notes": "1-2 mg/kg IV. Máx 150mg/dose. BNM despolarizante para IOT"
+      }
+    ]
+  },
+  {
+    "id": "ped38",
+    "category": "Emergência Pediátrica",
+    "title": "Fenitoína 50mg/ml — EME",
+    "tag": "FENITOÍNA",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Fenitoína",
+        "mgPerKg": 20,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "ataque",
+        "maxMg": 1000,
+        "notes": "20 mg/kg IV em 20min (máx 50mg/min). 2ª linha no estado de mal"
+      }
+    ]
+  },
+  {
+    "id": "ped39",
+    "category": "Emergência Pediátrica",
+    "title": "Fenobarbital 100mg/ml — EME",
+    "tag": "FENOBARBITAL",
+    "route": "Emergência",
+    "doses": [
+      {
+        "drug": "Fenobarbital",
+        "mgPerKg": 20,
+        "mgPerMl": 100,
+        "unit": "ml",
+        "frequency": "ataque",
+        "maxMg": 0,
+        "notes": "20 mg/kg IV em 20min. Pode repetir até 40mg/kg. Cuidado: depressão SNC"
+      }
+    ]
+  },
+  {
+    "id": "ped40",
+    "category": "ATB Pediátrico",
+    "title": "Claritromicina suspensão 250mg/5ml",
+    "tag": "CLARITROMICINA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Claritromicina",
+        "mgPerKg": 7.5,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "12/12h",
+        "maxMg": 500,
+        "notes": "15 mg/kg/dia ÷ 2 doses. Máx 500mg/dose. 7-10 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped41",
+    "category": "ATB Pediátrico",
+    "title": "Cefaclor suspensão 250mg/5ml",
+    "tag": "CEFACLOR",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Cefaclor",
+        "mgPerKg": 15,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "12/12h",
+        "maxMg": 500,
+        "notes": "20-40 mg/kg/dia ÷ 2-3 doses. Máx 1g/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped42",
+    "category": "ATB Pediátrico",
+    "title": "Axetilcefuroxima suspensão 250mg/5ml",
+    "tag": "CEFUROXIMA",
+    "route": "VO",
+    "doses": [
+      {
+        "drug": "Cefuroxima",
+        "mgPerKg": 15,
+        "mgPerMl": 50,
+        "unit": "ml",
+        "frequency": "12/12h",
+        "maxMg": 500,
+        "notes": "20-30 mg/kg/dia ÷ 2 doses. 10 dias"
+      }
+    ]
+  },
+  {
+    "id": "ped43",
+    "category": "ATB Pediátrico",
+    "title": "Ampicilina sódica 1g (pó)",
+    "tag": "AMPICILINA IV",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Ampicilina",
+        "mgPerKg": 50,
+        "mgPerMl": 0,
+        "unit": "mg",
+        "frequency": "6/6h",
+        "maxMg": 3000,
+        "notes": "200 mg/kg/dia ÷ 4 doses = 50mg/kg/dose. Máx 12g/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped44",
+    "category": "ATB Pediátrico",
+    "title": "Oxacilina 500mg (pó)",
+    "tag": "OXACILINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Oxacilina",
+        "mgPerKg": 25,
+        "mgPerMl": 0,
+        "unit": "mg",
+        "frequency": "6/6h",
+        "maxMg": 2000,
+        "notes": "100-200 mg/kg/dia ÷ 4 doses. Máx 12g/dia. Infecção de pele/osso"
+      }
+    ]
+  },
+  {
+    "id": "ped45",
+    "category": "ATB Pediátrico",
+    "title": "Clindamicina 150mg/ml",
+    "tag": "CLINDAMICINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Clindamicina",
+        "mgPerKg": 10,
+        "mgPerMl": 150,
+        "unit": "ml",
+        "frequency": "8/8h",
+        "maxMg": 600,
+        "notes": "30-40 mg/kg/dia ÷ 3-4 doses. Máx 2,7g/dia"
+      }
+    ]
+  },
+  {
+    "id": "ped46",
+    "category": "ATB Pediátrico",
+    "title": "Gentamicina 40mg/ml",
+    "tag": "GENTAMICINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Gentamicina",
+        "mgPerKg": 7,
+        "mgPerMl": 40,
+        "unit": "ml",
+        "frequency": "1x/dia",
+        "maxMg": 0,
+        "notes": "5-7,5 mg/kg/dia 1x/dia IV. Monitorar função renal"
+      }
+    ]
+  },
+  {
+    "id": "ped47",
+    "category": "ATB Pediátrico",
+    "title": "Vancomicina 500mg (frasco)",
+    "tag": "VANCOMICINA",
+    "route": "IV",
+    "doses": [
+      {
+        "drug": "Vancomicina",
+        "mgPerKg": 15,
+        "mgPerMl": 0,
+        "unit": "mg",
+        "frequency": "6/6h",
+        "maxMg": 1000,
+        "notes": "60 mg/kg/dia ÷ 4 doses. Infundir em ≥60min. Dosar nível sérico"
+      }
+    ]
+  }
+]

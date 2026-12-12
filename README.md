@@ -7,14 +7,21 @@ e no computador, também sem internet.
 
 - **Fase:** etapa 1 de 3, o app com todo o conteúdo do MedDeck, só para leitura e
   funcionando sem internet.
-- **Último passo (2026-12-12):** foi publicado o esqueleto. Ele já tem o visual
-  aprovado, a navegação entre as cinco seções, o funcionamento sem internet, a
-  publicação automática e os testes.
-- **Próximo passo:** migrar as receitas (adulto e pediatria) e as condutas do original
-  para arquivos de dados, com a tela de busca e a tela de cada item.
+- **Último passo (2026-12-12):** as 171 receitas do original estão no ar, divididas
+  em Minhas (83), Adulto (41) e Pediatria (47). Já funcionam:
+  - a busca, que ignora acento;
+  - o filtro por categoria;
+  - a dose de pediatria calculada pelo peso;
+  - a cópia no mesmo formato do original.
+- **Próximo passo:** as calculadoras, cada uma com teste comparando o resultado com o do
+  original. Depois vêm os escores e as ferramentas: prescrição hospitalar, atestado e
+  impressão.
 - **Pendências:**
-  - Revisar o conteúdo migrado: depende da usuária, à medida que cada parte for ao ar.
+  - Conferir as receitas e revisar as 6 receitas de pediatria em que o teto do cálculo
+    difere da nota ([docs/levantamento.md](docs/levantamento.md)): depende da usuária.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
+  - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
+    migração do original terminar. Eles só servem para trazer os dados.
 
 As três etapas e o porquê de cada escolha estão em [docs/decisoes.md](docs/decisoes.md).
 O que falta migrar do original está em [docs/levantamento.md](docs/levantamento.md).
