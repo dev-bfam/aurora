@@ -81,6 +81,13 @@ function recordChange(collection: ContentCollection, id: string, change: Change)
   return commit((edits) => record(edits, collection, id, change))
 }
 
+export { subscribe as subscribeEdits }
+
+export function readEdits(): Edits | null {
+  const stored = readStored()
+  return stored.unreadable ? null : stored.edits
+}
+
 export function useEditsState(): Snapshot {
   return useSyncExternalStore(subscribe, snapshot)
 }

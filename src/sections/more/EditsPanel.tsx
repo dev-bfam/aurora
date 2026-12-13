@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { secondaryButton } from '../../components/buttonStyles'
-import { LIST_NAME, originalOf } from '../../data/content'
+import { LIST_NAME, originalOf, titleOfLog } from '../../data/content'
 import { type ItemLog, type ItemStatus, summarize } from '../../domain/edits'
 import { BACKUP_MAX_BYTES, backupFile, readBackup } from '../../lib/backup'
 import { needsHomeScreenInstall } from '../../lib/device'
@@ -21,11 +21,6 @@ const FAILED = 'Não deu para guardar neste aparelho. Nada foi mudado.'
 
 function plural(n: number, one: string, many: string): string {
   return n === 0 ? `nenhum ${one}` : `${n} ${n === 1 ? one : many}`
-}
-
-function titleOf(log: ItemLog): string {
-  const last = [...log.changes].reverse().find((c) => c.action === 'set')
-  return last?.action === 'set' ? last.value.title : (originalOf(log.collection, log.id)?.title ?? log.id)
 }
 
 function download(name: string, text: string) {
@@ -56,7 +51,7 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
   }
 
   function restore(log: ItemLog, index: number) {
-    const title = titleOf(log)
+    const title = titleOfLog(log)
     const ok = undoLast(log.collection, log.id)
     flushSync(() => setMessage(ok ? { text: `“${title}” está de volta.`, failed: false } : { text: FAILED, failed: true }))
     const buttons = deletedRef.current?.querySelectorAll('button') ?? []
@@ -108,9 +103,9 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
             {deleted.map(({ log }, i) => (
               <li key={`${log.collection}:${log.id}`} className="flex flex-wrap items-center justify-between gap-3 border-t border-filete py-2 last:border-b">
                 <span>
-                  {titleOf(log)} <span className="text-tinta-2">({LIST_NAME[log.collection]})</span>
+                  {titleOfLog(log)} <span className="text-tinta-2">({LIST_NAME[log.collection]})</span>
                 </span>
-                <button type="button" aria-label={`Restaurar ${titleOf(log)}`} onClick={() => restore(log, i)} className={secondaryButton}>
+                <button type="button" aria-label={`Restaurar ${titleOfLog(log)}`} onClick={() => restore(log, i)} className={secondaryButton}>
                   Restaurar
                 </button>
               </li>
@@ -119,8 +114,8 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
         </>
       )}
       <p className="mt-4 text-tinta-2">
-        As edições ficam só neste aparelho. Exporte uma cópia para guardar ou para levar a outro aparelho. Ao importar, a cópia se
-        junta às edições daqui, e vale a alteração mais recente de cada receita.
+        Exporte uma cópia para guardar ou para levar a um aparelho sem sincronização. Ao importar, a cópia se junta às edições daqui, e
+        vale a alteração mais recente de cada receita.
       </p>
       {needsHomeScreenInstall() && (
         <p className="mt-3 font-semibold text-cuidado">

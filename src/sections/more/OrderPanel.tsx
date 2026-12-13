@@ -66,7 +66,7 @@ export function OrderPanel() {
       <h2 id="ordem-titulo" className="text-xl font-semibold">
         Ordem
       </h2>
-      <p className="mt-3 text-tinta-2">Escolha a lista e mude a ordem dos botões. Vale para este aparelho.</p>
+      <p className="mt-3 text-tinta-2">Escolha a lista e mude a ordem dos botões.</p>
       <div className="mt-4 max-w-md">
         <Field id={selectId} label="Lista">
           <select

@@ -1,7 +1,7 @@
-// Dados da médica para o cabeçalho e a assinatura do que for impresso. Ficam só neste
-// aparelho. Nunca guardar aqui dado de paciente (D18).
+// Dados da médica para o cabeçalho e a assinatura do que for impresso. Vão também para a
+// sincronização (D28): nunca guardar aqui dado de paciente (D18).
 
-import { type Reader, readItem, type Writer, writeItem } from './storage'
+import { storedValue } from './storedValue'
 
 export type Profile = { name: string; crm: string; city: string; header: string }
 
@@ -20,17 +20,12 @@ export function cleanProfile(value: unknown): Profile {
   return { name: text(data.name), crm: text(data.crm), city: text(data.city), header: text(data.header) }
 }
 
-export function loadProfile(storage?: Reader): Profile {
-  const raw = readItem(KEY, storage)
-  if (!raw) return EMPTY_PROFILE
-  try {
-    return cleanProfile(JSON.parse(raw))
-  } catch (error) {
-    console.error('Perfil do médico ilegível; usando o perfil vazio.', error)
-    return EMPTY_PROFILE
-  }
+export const profileStore = storedValue(KEY, cleanProfile)
+
+export function loadProfile(): Profile {
+  return profileStore.read()
 }
 
-export function saveProfile(profile: Profile, storage?: Writer): void {
-  writeItem(KEY, JSON.stringify(profile), storage)
+export function saveProfile(profile: Profile): boolean {
+  return profileStore.update(() => profile)
 }

@@ -1,4 +1,4 @@
-import type { Content, ContentCollection } from '../domain/edits'
+import type { Content, ContentCollection, ItemLog } from '../domain/edits'
 import { CATALOG, COLLECTIONS } from './catalog'
 import { EXAM_TEMPLATES } from './examTemplates'
 import type { Prescription } from './types'
@@ -16,4 +16,9 @@ const ORIGINALS = new Map(Object.entries(BASE_CONTENT).flatMap(([c, list]) => li
 
 export function originalOf(collection: ContentCollection, id: string): Prescription | null {
   return ORIGINALS.get(`${collection}:${id}`) ?? null
+}
+
+export function titleOfLog(log: ItemLog): string {
+  const last = [...log.changes].reverse().find((c) => c.action === 'set')
+  return last?.action === 'set' ? last.value.title : (originalOf(log.collection, log.id)?.title ?? log.id)
 }

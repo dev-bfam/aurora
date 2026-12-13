@@ -279,10 +279,35 @@ Da segunda parte (D27), também para aprovar:
   para salvar outro.", "“(item)” saiu dos salvos." e "“(item)” voltou aos salvos." No
   original: o botão com disquete "Salvar para futuras prescrições", "MEUS SALVOS", "Este
   item já está salvo." e "Escreva o item antes de salvar." (os dois últimos ficaram iguais).
-- Em Mais, "Ordem": "Escolha a lista e mude a ordem dos botões. Vale para este aparelho.",
+- Em Mais, "Ordem": "Escolha a lista e mude a ordem dos botões.",
   "Lista", os nomes das listas ("Categorias de Minhas", "Modelos de exame físico",
   "Calculadoras: (grupo)", "Escores"…), "Subir", "Descer", "Voltar à ordem original",
   "“(nome)” agora é o (N)º de (total)." e "Voltou à ordem original."
+
+## Rótulos novos da sincronização, para aprovar
+
+O original sincronizava pelo Google Apps Script, sem tela própria (D9). São novos, em Mais,
+"Sincronização":
+
+- Desligada: "Ligada, o que muda neste aparelho chega aos outros pelo GitHub: receitas,
+  modelos, favoritas, itens salvos, ordem e perfil. A chave fica guardada neste aparelho.", "Chave de sincronização", "Nome deste aparelho" (com
+  "celular" de exemplo), "Ligar sincronização" e "Ligando…".
+- Ligada: "Ligada neste aparelho (“(nome)”).", "Última sincronização em (data) às (hora).",
+  "Ainda não sincronizou.", "Sincronizando…", "Chegou de outro aparelho:" com a lista (o
+  nome entre aspas; "(apagada)"; ou, em destaque, "(remédio), mg/kg: era (antes), ficou
+  (depois). Confira."), "Entendi", "Sincronizar agora", "Desligar neste aparelho", "Desligar neste aparelho? O
+  que já está aqui fica; para ligar de novo, precisa de uma chave.", "Desligar" e
+  "Cancelar".
+- Os avisos: chave clássica, chave em formato errado, nome do aparelho, chave recusada,
+  chave que não alcança o aurora-dados, repositório público, sem internet, GitHub que não
+  respondeu, arquivo do GitHub que não se lê, dados acima do limite, gravações ao mesmo
+  tempo e dados deste aparelho que não deram para ler ou guardar. O texto de cada um está em `src/sections/more/SyncPanel.tsx`.
+
+Mudaram, porque deixaram de ser verdade com a sincronização ligada: o texto do perfil
+("Aparece no que for impresso. Fica neste aparelho e, com a sincronização ligada, vai para
+os outros."), o texto da cópia em "Suas edições" ("Exporte uma cópia para guardar ou para
+levar a um aparelho sem sincronização. …") e o da Ordem, que perdeu "Vale para este
+aparelho."
 
 ## Fica de fora, de propósito
 

@@ -101,3 +101,30 @@ describe('revisão independente: desfazer e histórico', () => {
     expect(changeLabel(fresh.items[0]!, 0, false)).toBe('Criada')
   })
 })
+
+describe('revisão da sincronização: relógios diferentes', () => {
+  it('mudança nova vale mesmo depois de outra com data no futuro, dos dois lados da junção', () => {
+    const future = record(emptyEdits(), 'minhas', 'a', { at: '2099-01-01T00:00:00.000Z', action: 'set', value: text('a', 'adulterada') })
+    const fixed = record(future, 'minhas', 'a', { at: at(1), action: 'set', value: text('a', 'corrigida') })
+    expect(applyEdits(base, mergeEdits(fixed, future)).minhas[0]).toMatchObject({ text: 'corrigida' })
+    expect(applyEdits(base, mergeEdits(future, fixed)).minhas[0]).toMatchObject({ text: 'corrigida' })
+  })
+
+  it('duas mudanças no mesmo instante, em aparelhos diferentes: os dois aparelhos ficam iguais', () => {
+    const phone = record(emptyEdits(), 'minhas', 'a', { at: at(1), action: 'set', value: text('a', 'celular') })
+    const computer = record(emptyEdits(), 'minhas', 'a', { at: at(1), action: 'set', value: text('a', 'computador') })
+    expect(mergeEdits(phone, computer)).toEqual(mergeEdits(computer, phone))
+  })
+
+  it('registro antigo fora de ordem: a mudança nova fica depois da mais recente, não da última da lista', () => {
+    const out = { ...emptyEdits(), items: [{ collection: 'minhas' as const, id: 'a', changes: [{ at: at(9), action: 'delete' as const }, { at: at(2), action: 'original' as const }] }] }
+    const fixed = record(out, 'minhas', 'a', { at: at(5), action: 'set', value: text('a', 'nova') })
+    expect(applyEdits(base, mergeEdits(emptyEdits(), fixed)).minhas[0]).toMatchObject({ text: 'nova' })
+  })
+
+  it('desfazer depois de uma mudança com data no futuro continua valendo ao juntar', () => {
+    const future = record(emptyEdits(), 'minhas', 'a', { at: '2099-01-01T00:00:00.000Z', action: 'set', value: text('a', 'adulterada') })
+    const undone = record(future, 'minhas', 'a', revertLast(future.items[0], text('a', 'um'), at(1))!)
+    expect(applyEdits(base, mergeEdits(undone, future)).minhas[0]).toMatchObject({ text: 'um' })
+  })
+})

@@ -5,10 +5,21 @@ e no computador, também sem internet.
 
 ## Onde estamos
 
-- **Fase:** etapa 2 de 3 concluída: o editor no aparelho. A etapa 1 (todo o conteúdo do
-  MedDeck, só para leitura e funcionando sem internet) também. Falta a etapa 3, a
+- **Fase:** as 3 etapas concluídas. A etapa 1 trouxe todo o conteúdo do MedDeck, só para
+  leitura e funcionando sem internet; a etapa 2, o editor no aparelho; a etapa 3, a
   sincronização entre aparelhos.
-- **Último passo (2026-12-12):** a segunda parte do editor (D27). Os modelos de exame físico
+- **Último passo (2026-12-12):** a sincronização (D28). Com uma chave em cada aparelho, o que
+  muda num chega aos outros por um repositório privado no GitHub (aurora-dados): receitas e
+  modelos, favoritas, itens salvos, ordem e perfil. Vai sozinha ao abrir o app, alguns
+  segundos depois de cada mudança e quando a internet volta; em Mais, "Sincronização"
+  mostra a última vez e o que chegou de outro aparelho, com os números quando uma dose da
+  pediatria mudou muito. Como criar e renovar a chave: [docs/operacao.md](docs/operacao.md).
+  Uma revisão independente achou 11 pontos, dois graves (uma mudança feita durante o envio se
+  perdia, e uma data no futuro desfazia para sempre a correção de uma receita); uma segunda,
+  só das correções, achou mais 9 (o principal: o aviso de dose se perdia quando o envio
+  falhava logo depois de receber). Todos foram corrigidos, cada um com o teste que mostrava
+  a falha.
+  Antes, a segunda parte do editor (D27). Os modelos de exame físico
   e de conduta mudam, nascem e são apagados na tela Plantão; a receita editada para copiar
   pode virar receita nova em Minhas; a prescrição hospitalar guarda antibióticos e itens
   adicionais para as próximas ("Meus salvos"); e em Mais, "Ordem", ela arruma categorias,
@@ -16,7 +27,7 @@ e no computador, também sem internet.
   Uma revisão independente achou 9 pontos, dois graves (o formulário de um modelo passava
   para o seguinte, e a receita salva como nova podia levar a dose calculada para uma
   criança); todos foram corrigidos e conferidos.
-  Antes, a primeira parte do editor (D26): em cada receita aberta, "Alterar", "Histórico",
+  Antes ainda, a primeira parte do editor (D26): em cada receita aberta, "Alterar", "Histórico",
   "Voltar ao original" e "Apagar", com "Desfazer"; em cada lista,
   "+ Nova receita"; a dose da pediatria mostra a conta para 10 kg e pede confirmação quando
   muda cinco vezes ou mais, fica em branco ou troca de unidade. Em Mais, "Suas edições",
@@ -26,8 +37,8 @@ e no computador, também sem internet.
   A etapa 1 (D13 a D25) trouxe as 171 receitas (Minhas 83, Adulto 41, Pediatria 47), as
   19 calculadoras, os 13 escores, a tela Plantão, os documentos, os favoritos, a busca de
   medicação e os atalhos.
-- **Próximo passo:** a etapa 3, sincronizar as edições entre celular e computador pelo
-  GitHub. Começa quando o Bruno criar a chave de escrita.
+- **Próximo passo:** o Bruno criar a chave de cada aparelho e ligar a sincronização
+  ([docs/operacao.md](docs/operacao.md)); depois, as revisões da usuária abaixo.
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
@@ -45,12 +56,14 @@ e no computador, também sem internet.
   - Antes de publicar outro site na conta dev-bfam do GitHub Pages, mudar o Aurora para um
     domínio próprio: o endereço é o mesmo para todos, e um outro site poderia mexer nas
     edições guardadas (D26). Depende do Bruno.
-  - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
+  - Criar a chave de cada aparelho e ligar a sincronização: depende do Bruno. Renovar todo
+    ano (a chave vale 366 dias).
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.
 
 As três etapas e o porquê de cada escolha estão em [docs/decisoes.md](docs/decisoes.md).
-Como usar, instalar no celular e levar as alterações para outro aparelho: [docs/uso.md](docs/uso.md).
+Como usar, instalar no celular e sincronizar: [docs/uso.md](docs/uso.md). Para quem cuida do app
+(chave da sincronização): [docs/operacao.md](docs/operacao.md).
 
 O que falta migrar do original está em [docs/levantamento.md](docs/levantamento.md).
 

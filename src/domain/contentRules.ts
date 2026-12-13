@@ -33,6 +33,8 @@ const KINDS: Readonly<Record<ContentCollection, readonly Prescription['kind'][]>
 
 const ID = /^[a-z0-9_-]{1,40}$/
 const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/
+const isMoment = (at: unknown): at is string =>
+  typeof at === 'string' && MOMENT.test(at) && at < '9999' && !Number.isNaN(Date.parse(at)) && new Date(at).toISOString() === at
 const MAX_LOGS = 3000
 
 type Obj = Record<string, unknown>
@@ -120,7 +122,7 @@ export function sameContent(a: Prescription, b: Prescription, collection: Conten
 }
 
 function change(value: unknown, collection: ContentCollection, id: string): Change | null {
-  if (!isObj(value) || typeof value.at !== 'string' || !MOMENT.test(value.at)) return null
+  if (!isObj(value) || !isMoment(value.at)) return null
   if (value.action === 'delete' || value.action === 'original') return { at: value.at, action: value.action }
   if (value.action !== 'set') return null
   const prescription = cleanPrescription(value.value, collection)

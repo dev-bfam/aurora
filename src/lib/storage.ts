@@ -33,3 +33,14 @@ export function writeItem(key: string, value: string, storage: Writer | null = d
     return false
   }
 }
+
+export function removeItem(key: string, storage: Pick<Storage, 'removeItem'> | null = deviceStorage()): boolean {
+  if (!storage) return false
+  try {
+    storage.removeItem(key)
+    return true
+  } catch (error) {
+    console.error(`Não foi possível apagar "${key}" do aparelho.`, error)
+    return false
+  }
+}

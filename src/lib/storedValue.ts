@@ -1,9 +1,14 @@
 import { useSyncExternalStore } from 'react'
 import { readItem, writeItem } from './storage'
 
-type StoredValue<T> = { use: () => T; read: () => T; update: (change: (value: T) => T) => boolean }
+type StoredValue<T> = {
+  use: () => T
+  read: () => T
+  update: (change: (value: T) => T) => boolean
+  subscribe: (listener: () => void) => () => void
+}
 
-// Valor pequeno do aparelho (favoritos, salvos, ordem). Toda gravação parte do que está
+// Valor pequeno do aparelho (favoritos, salvos, ordem, perfil, estado da sincronização). Toda gravação parte do que está
 // guardado agora, e não do que esta janela leu antes: outra janela aberta pode ter salvo no
 // meio. O que entra e o que sai passam pela mesma limpeza.
 export function storedValue<T>(key: string, clean: (value: unknown) => T): StoredValue<T> {
@@ -50,5 +55,5 @@ export function storedValue<T>(key: string, clean: (value: unknown) => T): Store
     })
   }
 
-  return { use: () => useSyncExternalStore(subscribe, read), read, update }
+  return { use: () => useSyncExternalStore(subscribe, read), read, update, subscribe }
 }

@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Choices } from '../../components/Choices'
 import { Field, inputClass } from '../../components/Field'
-import { loadProfile, type Profile, saveProfile } from '../../lib/profile'
+import { type Profile, profileStore, saveProfile } from '../../lib/profile'
 import { loadTheme, saveTheme, type Theme } from '../../lib/theme'
 import { EditsPanel } from './EditsPanel'
 import { OrderPanel } from './OrderPanel'
+import { SyncPanel } from './SyncPanel'
 
 const PROFILE_FIELDS: readonly { key: keyof Profile; label: string }[] = [
   { key: 'name', label: 'Nome' },
@@ -14,13 +15,14 @@ const PROFILE_FIELDS: readonly { key: keyof Profile; label: string }[] = [
 ]
 
 export function MoreSection() {
-  const [profile, setProfile] = useState(loadProfile)
+  const stored = profileStore.use()
+  const [unsaved, setUnsaved] = useState<Profile | null>(null)
+  const profile = unsaved ?? stored
   const [theme, setTheme] = useState(loadTheme)
 
   function change(patch: Partial<Profile>) {
     const next = { ...profile, ...patch }
-    setProfile(next)
-    saveProfile(next)
+    setUnsaved(saveProfile(next) ? null : next)
   }
 
   return (
@@ -30,7 +32,7 @@ export function MoreSection() {
         <h2 id="perfil-titulo" className="text-xl font-semibold">
           Perfil do médico
         </h2>
-        <p className="mt-1 mb-4 text-tinta-2">Aparece no que for impresso. Fica salvo só neste aparelho.</p>
+        <p className="mt-1 mb-4 text-tinta-2">Aparece no que for impresso. Fica neste aparelho e, com a sincronização ligada, vai para os outros.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {PROFILE_FIELDS.map(({ key, label }) => (
             <Field key={key} id={`perfil-${key}`} label={label}>
@@ -65,6 +67,7 @@ export function MoreSection() {
           }}
         />
       </section>
+      <SyncPanel />
       <OrderPanel />
       <EditsPanel profile={profile} onProfileImported={change} />
     </>

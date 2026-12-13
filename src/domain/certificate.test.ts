@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_PROFILE, loadProfile, saveProfile } from '../lib/profile'
+import { cleanProfile, EMPTY_PROFILE, loadProfile, saveProfile } from '../lib/profile'
 import { loadTheme } from '../lib/theme'
 import { certificateText, cidCode, CIDS, dateInputValue, parseDateInput, parseDays, suggestedCid } from './certificate'
 
@@ -57,14 +57,13 @@ describe('atestado', () => {
 })
 
 describe('perfil do médico', () => {
-  it('perfil ausente ou estragado vira o perfil vazio, sem quebrar', () => {
-    expect(loadProfile({ getItem: () => null })).toEqual(EMPTY_PROFILE)
-    expect(loadProfile({ getItem: () => '{nao e json' })).toEqual(EMPTY_PROFILE)
+  it('perfil ausente ou estranho vira o perfil vazio, sem quebrar', () => {
+    expect(cleanProfile(null)).toEqual(EMPTY_PROFILE)
+    expect(cleanProfile('texto solto')).toEqual(EMPTY_PROFILE)
   })
 
   it('só aceita texto, e corta o que for longo demais', () => {
-    const raw = JSON.stringify({ name: 'x'.repeat(500), crm: 42, city: null, header: 'UPA' })
-    const p = loadProfile({ getItem: () => raw })
+    const p = cleanProfile({ name: 'x'.repeat(500), crm: 42, city: null, header: 'UPA' })
     expect(p.name).toHaveLength(160)
     expect(p).toMatchObject({ crm: '', city: '', header: 'UPA' })
   })
@@ -96,14 +95,13 @@ describe('aparelho que recusa guardar dados', () => {
     },
   }
 
-  it('perfil e tema voltam ao padrão, e salvar não derruba o app', () => {
-    expect(loadProfile(refuses)).toEqual(EMPTY_PROFILE)
+  it('tema volta ao padrão quando o aparelho recusa', () => {
     expect(loadTheme(refuses)).toBe('escuro')
-    expect(() => saveProfile(EMPTY_PROFILE, refuses)).not.toThrow()
   })
 
-  it('sem armazenamento nenhum no aparelho, também segue', () => {
+  it('sem armazenamento nenhum no aparelho, também segue, e salvar o perfil avisa que não guardou', () => {
     expect(loadProfile()).toEqual(EMPTY_PROFILE)
     expect(loadTheme()).toBe('escuro')
+    expect(saveProfile({ ...EMPTY_PROFILE, name: 'Dra. Teste' })).toBe(false)
   })
 })

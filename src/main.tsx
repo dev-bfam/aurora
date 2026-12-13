@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { startSync } from './lib/sync'
 import { applyTheme, loadTheme } from './lib/theme'
 import './styles.css'
 
@@ -14,3 +15,5 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 )
+
+startSync()

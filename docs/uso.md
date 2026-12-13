@@ -9,7 +9,7 @@ Para quem usa o app no plantão. Endereço: https://dev-bfam.github.io/aurora/
   - no Safari, as alterações somem se o app ficar 7 dias sem ser aberto;
   - o app da tela de início guarda as alterações separado do Safari. Se você já alterou
     receitas no Safari, exporte a cópia ali e importe no app instalado (veja "Levar as
-    alterações para outro aparelho").
+    alterações para um aparelho sem sincronização").
 - **Android:** abra no Chrome, toque no menu (os três pontos) e em "Instalar app" ou
   "Adicionar à tela inicial".
 
@@ -19,7 +19,8 @@ Instalado, o app abre sem internet.
 
 - Fica no aparelho: o perfil do médico, o tema, as favoritas, as receitas e os modelos que
   você alterar, criar ou apagar, os itens que você salvar na prescrição hospitalar e a ordem
-  que você escolher.
+  que você escolher. Com a sincronização ligada, tudo isso, menos o tema, vai também para os
+  seus outros aparelhos, por um repositório privado no GitHub.
 - Não fica em lugar nenhum: nada do paciente. Exame, atestado e prescrição hospitalar somem
   ao fechar o app. O único texto da prescrição que fica é o que você salvar com "Salvar":
   por isso, não salve nada do paciente.
@@ -63,9 +64,25 @@ aparelho. Ele aparece em "Meus salvos", logo abaixo: um toque põe o item na pre
 Em Mais, "Ordem", escolha a lista (categorias, modelos, calculadoras ou escores) e use
 "Subir" e "Descer". "Voltar à ordem original" desfaz tudo naquela lista.
 
-## Levar as alterações para outro aparelho
+## Sincronizar entre aparelhos
 
-Até a sincronização automática chegar, celular e computador só ficam iguais pela cópia:
+Com a sincronização ligada, o que você muda num aparelho chega aos outros: receitas e
+modelos, favoritas, itens salvos, ordem e perfil. Quem liga é o Bruno, uma vez em cada
+aparelho, com uma chave que só serve para os dados do Aurora.
+
+- Funciona sozinha: ao abrir o app, alguns segundos depois de cada mudança, quando a
+  internet volta e quando você volta ao app depois de um tempo.
+- Sem internet, nada se perde: as mudanças ficam no aparelho e vão quando a conexão voltar.
+- Em Mais, "Sincronização" mostra a última vez que deu certo e o que chegou de outro
+  aparelho, até você tocar em "Entendi". Se a dose de uma receita da pediatria mudou muito
+  no outro aparelho, aparecem os números e "Confira": confira a receita.
+- "Sincronizar agora" não espera.
+- Se a mesma receita mudou nos dois aparelhos, vale a alteração mais recente.
+- Se aparecer um aviso de chave recusada, chame o Bruno: a chave vence uma vez por ano.
+
+## Levar as alterações para um aparelho sem sincronização
+
+Num aparelho sem a sincronização ligada, celular e computador só ficam iguais pela cópia:
 
 1. No aparelho onde você alterou: Mais, "Suas edições", "Exportar cópia". Sai um arquivo
    `aurora-copia-(data).json`.

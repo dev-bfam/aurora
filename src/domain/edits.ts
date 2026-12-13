@@ -31,10 +31,15 @@ function withLog(edits: Edits, log: ItemLog): Edits {
 
 // O registro de cada item só cresce: desfazer e voltar a uma versão são mudanças novas, para
 // o histórico contar tudo o que aconteceu. A sincronização da etapa 3 parte deste formato.
+// A mudança nova fica sempre depois da última do item, mesmo com o relógio deste aparelho
+// atrasado ou uma mudança com data no futuro vinda de outro: senão, ao juntar por horário, a
+// correção dela perderia para a mudança antiga, e a dose errada voltaria a cada sincronização.
 export function record(edits: Edits, collection: ContentCollection, id: string, change: Change): Edits {
   if (change.action === 'set' && change.value.id !== id) throw new Error('A versão não é deste item')
-  const changes = [...(findLog(edits, collection, id)?.changes ?? []), change].slice(-MAX_CHANGES)
-  return withLog(edits, { collection, id, changes })
+  const before = findLog(edits, collection, id)?.changes ?? []
+  const latest = Math.max(...before.map((c) => Date.parse(c.at)))
+  const at = latest >= Date.parse(change.at) ? new Date(latest + 1).toISOString() : change.at
+  return withLog(edits, { collection, id, changes: [...before, { ...change, at }].slice(-MAX_CHANGES) })
 }
 
 function stateOf(log: ItemLog | undefined, original: Prescription | null): Prescription | null {
@@ -64,8 +69,9 @@ export function applyEdits(base: Content, edits: Edits): Content {
 }
 
 function byTime(a: Change, b: Change): number {
-  if (a.at === b.at) return 0
-  return a.at < b.at ? -1 : 1
+  const [x, y] = a.at === b.at ? [JSON.stringify(a), JSON.stringify(b)] : [a.at, b.at]
+  if (x === y) return 0
+  return x < y ? -1 : 1
 }
 
 // Junta a cópia vinda de outro aparelho sem perder nada: os dois registros de cada item viram

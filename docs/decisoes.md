@@ -29,6 +29,9 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
 
 ## D3 — Como a usuária edita: editor no próprio app, sincronizado pelo GitHub
 
+**Alterada pela D28 em 2026-12-12:** o registro vai para o repositório privado
+aurora-dados, e não para este.
+
 - **Data:** 2026-12-12. **Aprovou:** Bruno.
 - **Decisão:** o app tem o próprio editor. A edição grava primeiro no aparelho, e
   funciona sem internet. Com conexão, ela vira um registro (commit) neste repositório,
@@ -42,6 +45,10 @@ aprovou. Nenhuma entrada é apagada; decisão revista ganha entrada nova apontan
 - **Perde-se:** é a opção com mais código para escrever e testar.
 
 ## D4 — Chave de escrita: da conta do Bruno, restrita a este repositório
+
+**Alterada pela D28 em 2026-12-12:** a chave alcança só o repositório privado
+aurora-dados, fica no aparelho sem PIN, e as gravações saem em nome do Bruno, com o nome
+do aparelho.
 
 - **Data:** 2026-12-12. **Aprovou:** Bruno.
 - **Decisão:** a sincronização usa uma chave (fine-grained token) criada na conta do
@@ -700,3 +707,135 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
   usa leitor de tela; mensagens repetidas que o leitor não relia; dois botões com o mesmo
   nome; o CID perdido ao salvar como nova; e repetições e sobras no código. Contraste dos
   avisos novos medido nos dois temas: o menor é 5,93:1.
+
+## D28 — Sincronização entre aparelhos (etapa 3)
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("Começar etapa 3", e nas perguntas de escopo:
+  repositório privado, sem PIN, tudo o que a cópia leva, autoria dele com o nome do
+  aparelho).
+- **Altera:** a D3 (o registro vai para outro repositório, e não para este) e a D4
+  (repositório, PIN e autoria).
+- **Decisão:**
+  - Onde: um repositório privado, `dev-bfam/aurora-dados`, arquivo `aurora.json`, no
+    formato da cópia em arquivo (D26, D27). O app só lê e grava esse arquivo, pela API do
+    GitHub.
+  - Chave: fine-grained, da conta dev-bfam, uma por aparelho, só com "Contents" de leitura
+    e escrita no aurora-dados, validade de 366 dias. É colada uma vez em Mais,
+    "Sincronização", e fica guardada no aparelho, sem PIN. O app recusa a chave clássica
+    (`ghp_` e parecidas), que alcança todos os repositórios da conta; não liga se o
+    aurora-dados não for privado; e não mostra a chave de volta depois de ligar. Como criar, renovar e cancelar: [operacao.md](operacao.md).
+  - Autoria: cada gravação sai em nome do dono da chave (o Bruno), com o nome do aparelho
+    na mensagem ("Sincronizado pelo aparelho "celular"").
+  - O que vai: tudo o que a cópia leva, ou seja, as edições de receitas e modelos, as
+    favoritas, os itens salvos, a ordem e o perfil. O tema fica em cada aparelho.
+  - Quando: ao abrir o app; 3 segundos depois de cada mudança; quando a internet volta;
+    quando o app volta à tela depois de mais de um minuto; e no botão "Sincronizar agora".
+  - Como junta:
+    - As edições somam o registro de cada receita (D26), e vale a alteração mais recente.
+      Apagar também viaja.
+    - Favoritas, salvos, ordem e perfil não têm registro. Para eles, o app guarda o estado
+      da última sincronização (a base) e compara os dois lados com ela, como o Git. O que
+      foi tirado aqui depois da base sai também do GitHub. O que entrou aqui entra lá. O
+      que só mudou no outro aparelho chega. Se os dois aparelhos mudaram a mesma lista de
+      ordem, ou o perfil, vale a deste aparelho.
+    - Na primeira vez, sem base, soma os dois lados, e nada se perde.
+    - Se outro aparelho gravou no meio, o GitHub recusa a gravação, e o app lê de novo,
+      junta e tenta mais uma vez, até 3 vezes.
+    - Só grava quando algo mudou. Compara o conteúdo, e não o texto: a ordem das receitas
+      no registro e a das listas arrumadas mudam de um aparelho para o outro, e os dois
+      regravariam sem fim.
+    - Cada mudança nova fica depois da última do mesmo item, mesmo com o relógio do aparelho
+      atrasado ou com uma data no futuro vinda de outro: a correção dela sempre vale. Duas
+      mudanças no mesmo instante, em aparelhos diferentes, ficam na mesma ordem nos dois.
+    - Desligar e ligar de novo, para trocar a chave vencida, guarda a base: o que foi tirado
+      no outro aparelho nesse meio-tempo não volta.
+    - Assim que junta o que chegou, o que está no GitHub vira a base, antes de enviar. Se o
+      envio falhar, o que ela mudar depois continua contando como mudança deste aparelho.
+  - O que chega do GitHub passa pela mesma validação da cópia em arquivo (D26): até 2 MB,
+    o formato, e o tipo e o tamanho de cada campo. Acima de 2 MB, o app também não envia, e
+    avisa: um arquivo maior os outros aparelhos não leriam. Um arquivo que não se lê nunca é
+    gravado por cima: o app mostra o aviso e para. Se as edições do aparelho não se leem
+    (D26), a sincronização também para, sem enviar nem receber.
+  - Em Mais, a tela mostra a última sincronização e a lista do que chegou de outro
+    aparelho, até ela tocar em "Entendi": uma linha por receita, com o nome, "(apagada)"
+    quando foi apagada, e os números quando a dose da pediatria mudou cinco vezes ou mais,
+    com "Confira", em destaque e no topo da lista, como o editor pediria confirmação (D26). O
+    aviso é guardado logo que a mudança chega, mesmo que o envio falhe depois. Só entra o que
+    mudou a receita neste aparelho: histórico antigo que chega sem mudar nada não aparece.
+    Uma dose mudada em outro lugar não passa sem aparecer.
+  - Datas impossíveis, ou no ano 9999, tornam o arquivo ilegível: travariam a ordem das
+    mudanças ou o registro do aparelho.
+- **Por quê:**
+  - Repositório privado, e não este: uma chave com escrita no repositório do app poderia
+    mudar o código, e a publicação automática poria no ar um app de doses adulterado. Com
+    o aurora-dados, o pior que uma chave vazada faz é mudar os dados, e o histórico mostra
+    o quê e de qual aparelho.
+  - Sem PIN: o PIN pediria digitação a cada abertura, no plantão. Além disso, uma chave
+    cifrada no navegador por 4 a 6 dígitos se quebra depressa por quem tem o aparelho na
+    mão. A proteção que vale é a chave só alcançar os dados e poder ser cancelada.
+  - Autoria do Bruno: a usuária não tem conta no GitHub, e o histórico já diz de qual
+    aparelho veio cada gravação.
+  - Base de três lados: somar só os dois lados faria a favorita desmarcada aqui voltar
+    marcada, vinda do outro aparelho.
+  - Sem guardar a resposta no navegador: o GitHub manda guardar a leitura por 60 segundos,
+    e o app leria o arquivo velho e gravaria em conflito.
+- **Segurança:**
+  - A chave vai só no cabeçalho, e só para `api.github.com`. Nunca vai no endereço, em
+    mensagem de erro, no registro do console, na cópia em arquivo nem no arquivo
+    sincronizado.
+  - A chave fica no armazenamento do endereço `dev-bfam.github.io`, que é o mesmo para
+    todos os sites da conta no GitHub Pages, inclusive um site pessoal nesse endereço. O aviso da D26 vale mais agora: antes de
+    publicar outro site ali, mudar o Aurora para um domínio próprio.
+  - O aurora-dados guarda o perfil e os textos livres que ela salvar (itens salvos,
+    receitas novas). Os avisos para não salvar nada do paciente continuam (D27), e nenhum
+    dado de paciente é guardado (D18). O que vai para o aurora-dados fica no histórico dele
+    mesmo depois de apagado no app: por isso ele só pode ser privado, e o app confere.
+- **Alternativas:**
+  - Gravar neste repositório, como dizia a D4. Descartada por causa da publicação
+    automática (acima).
+  - PIN cifrando a chave. Descartada (acima).
+  - Autoria da usuária, pelo e-mail privado da conta dela. Ela teria de criar conta no
+    GitHub só para isso.
+  - Um serviço de banco de dados à parte. Seria mais uma conta, mais um custo e mais um
+    lugar com os dados, sem histórico de cada mudança.
+- **Perde-se:**
+  - Renovar a chave todo ano, em cada aparelho, fica com o Bruno.
+  - Quem pegar o aparelho destravado consegue a chave, e com ela muda os dados até a chave
+    ser cancelada.
+  - Num aparelho novo, a primeira sincronização soma os dois lados, e o perfil preenchido
+    nele vale sobre o do GitHub.
+  - Um aparelho com o relógio adiantado deixa datas no futuro no histórico das receitas que
+    mudar. A correção seguinte vale mesmo assim, mas o histórico mostra a data errada.
+  - Voltar o arquivo a uma versão antiga no GitHub não desfaz nada, porque os aparelhos
+    devolvem as alterações. Desfazer é pelo app.
+  - Se os dois aparelhos mudaram a mesma lista de ordem entre duas sincronizações, fica a
+    de um deles.
+  - O app confere que o aurora-dados é privado só ao ligar. Se alguém o tornar público
+    depois, o app não percebe; por isso está em "O que nunca fazer" (operacao.md).
+- **Conferido:** testes da junção (favoritas, salvos, ordem e perfil, com e sem base), da
+  conversa com o GitHub (chave só no cabeçalho, sem guardar a resposta, arquivo grande
+  pelo blob, limite, texto que não se lê, cada falha com o seu motivo, sem a chave na
+  mensagem) e da sincronização com um GitHub de mentira (primeiro e segundo aparelho,
+  gravação de outro aparelho no meio, arquivo estragado ou de versão mais nova nunca gravado
+  por cima, edições ilegíveis, desligar). Na tela, com o GitHub simulado na página e uma
+  chave de mentira: ligar, mudança que vai sozinha, receita que chega, chave recusada,
+  repositório público, "Entendi" e desligar, com o foco em cada passo. A bateria de larguras
+  ganhou 3 telas (29 no total), uma delas com a lista do que chegou e um nome longo.
+- **Revisão independente (2026-12-12):** achou 11 pontos, todos corrigidos, cada um com o
+  teste que mostrava a falha antes. Os dois graves: uma mudança feita enquanto o envio estava
+  no caminho se perdia na sincronização seguinte; e uma mudança com data no futuro (relógio
+  adiantado, ou alguém com a chave) desfazia para sempre a correção dela. Os outros: mudança
+  de dose vinda de outro aparelho sem aviso que ficasse; dois aparelhos com listas arrumadas
+  diferentes regravando a cada sincronização; desligar no meio que deixava a tela "ligada";
+  arquivo que passaria do limite e travaria todos os aparelhos; repositório público aceito;
+  base perdida ao trocar a chave; chave guardada antes do estado; avisos que prometiam
+  "tenta de novo sozinho" sem tentar; e sobras no código.
+  Uma segunda revisão, só das correções, confirmou dez e achou que o aviso de dose ainda se
+  perdia quando o envio falhava logo depois de receber, e mais 8 pontos menores: favorita
+  marcada de novo que sumia depois de um envio que falhou; lista cortada em 30 linhas; receita
+  apagada e restaurada que continuava "(apagada)"; data impossível ou no ano 9999 que
+  travava o registro; registro antigo fora de ordem; histórico sem mudança listado como
+  novidade; dois limites do GitHub com o aviso errado; e um aviso que dizia "nada foi
+  enviado" sem envio. Todos corrigidos, cada um com o teste que mostrava a falha. Contraste
+  medido nos dois temas: a lista, 15,56:1; a linha de dose e os avisos de erro, 6,54:1 no
+  claro e 8,08:1 no escuro.

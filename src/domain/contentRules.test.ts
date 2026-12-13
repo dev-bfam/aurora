@@ -54,6 +54,14 @@ describe('regras do conteúdo que ela edita', () => {
     expect(parseEdits({ ...edits, items: [{ ...item, changes: [{ at: 'ontem', action: 'delete' }] }] })).toBeNull()
     expect(parseEdits({ ...edits, items: [{ ...item, collection: 'senhas' }] })).toBeNull()
   })
+
+  it('recusa data impossível e data no ano 9999, que travariam o registro', () => {
+    const edits = record(emptyEdits(), 'minhas', 'u1', { at: '2026-12-12T10:00:00.000Z', action: 'delete' })
+    const at = (when: string) => ({ ...edits, items: [{ ...edits.items[0]!, changes: [{ at: when, action: 'delete' }] }] })
+    expect(parseEdits(at('2026-19-01T10:00:00.000Z'))).toBeNull()
+    expect(parseEdits(at('9999-12-31T23:59:59.999Z'))).toBeNull()
+    expect(parseEdits(at('2026-12-12T10:00:00.000Z'))).not.toBeNull()
+  })
 })
 
 describe('revisão independente: regras', () => {
