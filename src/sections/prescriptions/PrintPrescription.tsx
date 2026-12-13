@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { primaryButton, secondaryButton } from '../../components/buttonStyles'
 import { Field, inputClass } from '../../components/Field'
 import { Icon } from '../../components/Icon'
 import { Modal } from '../../components/Modal'
@@ -26,7 +27,7 @@ export function PrintPrescription(source: Source) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+        className={`${secondaryButton} inline-flex items-center gap-2`}
       >
         <Icon name="imprimir" />
         Imprimir
@@ -160,11 +161,11 @@ function PrintDialog({ source, onClose }: { source: Source; onClose: () => void 
           <button
             type="button"
             onClick={onClose}
-            className="min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+            className={secondaryButton}
           >
             Cancelar
           </button>
-          <button type="button" onClick={submit} className="min-h-11 rounded-sm bg-acento px-4 font-semibold text-sobre-acento hover:brightness-110">
+          <button type="button" onClick={submit} className={primaryButton}>
             Imprimir
           </button>
         </div>

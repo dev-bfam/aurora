@@ -4,7 +4,8 @@ import { CopyButton } from '../../components/CopyButton'
 import { Field, inputClass } from '../../components/Field'
 import { Icon } from '../../components/Icon'
 import { Modal } from '../../components/Modal'
-import { hitText, type MedicineHit, MIN_QUERY, searchMedicines, WEB_SOURCES } from '../../domain/medicineSearch'
+import { hitText, type MedicineHit, medicineIndex, MIN_QUERY, searchMedicines, WEB_SOURCES } from '../../domain/medicineSearch'
+import { useContent } from '../../lib/editsStore'
 
 const PREVIEW_LENGTH = 240
 const button = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm border border-tinta-2 px-3 font-semibold hover:bg-filete'
@@ -42,7 +43,9 @@ function SearchDialog({ onInsert, onClose }: { onInsert?: (text: string) => void
   const id = useId()
   const [query, setQuery] = useState('')
   const [missingQuery, setMissingQuery] = useState(false)
-  const hits = useMemo(() => searchMedicines(query), [query])
+  const content = useContent()
+  const index = useMemo(() => medicineIndex(content), [content])
+  const hits = useMemo(() => searchMedicines(query, index), [query, index])
   const term = query.trim()
 
   function requireTerm(event?: MouseEvent) {

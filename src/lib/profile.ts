@@ -14,12 +14,17 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value.slice(0, MAX_LENGTH) : ''
 }
 
+export function cleanProfile(value: unknown): Profile {
+  if (typeof value !== 'object' || value === null) return EMPTY_PROFILE
+  const data = value as Record<string, unknown>
+  return { name: text(data.name), crm: text(data.crm), city: text(data.city), header: text(data.header) }
+}
+
 export function loadProfile(storage?: Reader): Profile {
   const raw = readItem(KEY, storage)
   if (!raw) return EMPTY_PROFILE
   try {
-    const data: Record<string, unknown> = JSON.parse(raw)
-    return { name: text(data.name), crm: text(data.crm), city: text(data.city), header: text(data.header) }
+    return cleanProfile(JSON.parse(raw))
   } catch (error) {
     console.error('Perfil do médico ilegível; usando o perfil vazio.', error)
     return EMPTY_PROFILE

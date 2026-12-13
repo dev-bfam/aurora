@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { secondaryButton } from '../../components/buttonStyles'
 import { Choices } from '../../components/Choices'
 import { CopyButton } from '../../components/CopyButton'
 import { Field, inputClass } from '../../components/Field'
@@ -70,7 +71,7 @@ function TextBody({ prescription: p }: { prescription: Extract<Prescription, { k
         <button
           type="button"
           onClick={() => setEdited(edited === null ? text : null)}
-          className="min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+          className={secondaryButton}
         >
           {edited === null ? 'Editar' : 'Descartar edição'}
         </button>

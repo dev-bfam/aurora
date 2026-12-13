@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Segmented } from '../../components/Segmented'
-import { CATALOG, type CollectionId, COLLECTIONS } from '../../data/catalog'
+import { type CollectionId, COLLECTIONS } from '../../data/catalog'
+import { useContent } from '../../lib/editsStore'
 import { type BrowserState, EMPTY_BROWSER, PrescriptionBrowser } from './PrescriptionBrowser'
 
 export function PrescriptionsSection() {
   const [collection, setCollection] = useState<CollectionId>('adulto')
   const [state, setState] = useState<BrowserState>(EMPTY_BROWSER)
+  const content = useContent()
 
   return (
     <>
@@ -22,7 +24,9 @@ export function PrescriptionsSection() {
         />
       </div>
       <PrescriptionBrowser
-        list={CATALOG[collection]}
+        key={collection}
+        collection={collection}
+        list={content[collection]}
         state={state}
         onChange={(patch) => setState((current) => ({ ...current, ...patch }))}
         level={2}

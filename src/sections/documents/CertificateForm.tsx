@@ -1,3 +1,5 @@
+import { primaryButton, secondaryButton } from '../../components/buttonStyles'
+import { FieldError } from '../../components/FieldError'
 import { useEffect, useRef, useState } from 'react'
 import { Field, inputClass } from '../../components/Field'
 import { certificateText, CIDS, dateInputValue, MIN_YEAR, parseDateInput, parseDays } from '../../domain/certificate'
@@ -137,7 +139,7 @@ export function CertificateForm({ draft, onChange }: Props) {
       </Field>
       {text('note', 'Observação (opcional)')}
       <div className="flex flex-wrap gap-3 sm:col-span-2">
-        <button type="button" onClick={submit} className="min-h-11 rounded-sm bg-acento px-4 font-semibold text-sobre-acento hover:brightness-110">
+        <button type="button" onClick={submit} className={primaryButton}>
           Imprimir atestado
         </button>
         <button
@@ -146,7 +148,7 @@ export function CertificateForm({ draft, onChange }: Props) {
             onChange(emptyCertificate())
             setErrors({})
           }}
-          className="min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+          className={secondaryButton}
         >
           Limpar
         </button>
@@ -160,13 +162,5 @@ export function CertificateForm({ draft, onChange }: Props) {
         </p>
       )}
     </div>
-  )
-}
-
-function FieldError({ id, children }: { id: string; children: string }) {
-  return (
-    <p id={id} className="mt-1 text-sm text-alerta">
-      {children}
-    </p>
   )
 }

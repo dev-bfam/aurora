@@ -5,27 +5,21 @@ e no computador, também sem internet.
 
 ## Onde estamos
 
-- **Fase:** etapa 1 de 3 concluída: o app com todo o conteúdo do MedDeck, só para leitura
-  e funcionando sem internet. A etapa 2 é o editor.
-- **Último passo (2026-12-12):** o app abre na tela Plantão, na ordem de trabalho da
-  usuária: exame físico (textos prontos e o gerador "Cirurgia"), conduta e receitas, com
-  as categorias em botões e cada receita abrindo no lugar (D17). Nada de paciente é
-  guardado (D18). Os botões ganharam as cores do original, em pastel (D19). As receitas
-  pediátricas das Minhas refazem a dose pelo peso, e o GECA e o IVAS pediátricos têm o
-  botão de troca de remédio (D20). A aba Documentos tem o atestado, e a aba Mais, o
-  perfil do médico e o tema (D21). As receitas se imprimem com atestado junto e se
-  editam antes de copiar (D22), e a prescrição hospitalar está em Documentos (D23). Por
-  fim, entraram os favoritos, a busca de medicação no app e nos sites de consulta, e os
-  atalhos de teclado (D24). A "prescrição combinada" ficou de fora, porque no original
-  ela nunca chega à tela (D25). Antes, no mesmo dia, entraram os 13 escores e a cor das
-  categorias (D15, D16). Tudo se soma às 19 calculadoras e às 171 receitas (Minhas 83,
-  Adulto 41, Pediatria 47), que já tinham:
-  - busca que ignora acento;
-  - dose de pediatria pelo peso;
-  - cópia no formato do original.
-- **Próximo passo:** o editor (etapa 2): editar e criar receitas, os modelos de
-  anamnese e de conduta, os itens salvos da prescrição hospitalar e a ordem das
-  categorias e dos escores.
+- **Fase:** etapa 2 de 3 em andamento: o editor no aparelho. A etapa 1 (todo o conteúdo do
+  MedDeck, só para leitura e funcionando sem internet) está concluída.
+- **Último passo (2026-12-12):** a primeira parte do editor (D26). Em cada receita aberta,
+  "Alterar", "Histórico", "Voltar ao original" e "Apagar", com "Desfazer"; em cada lista,
+  "+ Nova receita"; a dose da pediatria mostra a conta para 10 kg e pede confirmação quando
+  muda cinco vezes ou mais, fica em branco ou troca de unidade. Em Mais, "Suas edições",
+  com as apagadas para restaurar e a cópia em arquivo para guardar ou levar a outro
+  aparelho. Uma revisão independente achou 14 pontos, três deles de dose; todos foram
+  corrigidos, cada um com o teste que mostrava a falha.
+  A etapa 1 (D13 a D25) trouxe as 171 receitas (Minhas 83, Adulto 41, Pediatria 47), as
+  19 calculadoras, os 13 escores, a tela Plantão, os documentos, os favoritos, a busca de
+  medicação e os atalhos.
+- **Próximo passo:** o resto da etapa 2: os modelos de exame físico e de conduta, salvar
+  em Minhas a receita editada para copiar, os itens salvos da prescrição hospitalar e a
+  ordem das categorias, dos escores e das calculadoras.
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
@@ -38,11 +32,18 @@ e no computador, também sem internet.
     - 12 pontos da dose das Minhas pelo peso, um deles para conferir com urgência (o
       Bactrim de 400 + 80 mg/5 ml);
     - os rótulos novos de cada parte, para aprovar.
+  - Decidir as duas ideias sobre o editor (ela criar cálculos; texto mais bonito), com a
+    recomendação em D26: depende do Bruno.
+  - Antes de publicar outro site na conta dev-bfam do GitHub Pages, mudar o Aurora para um
+    domínio próprio: o endereço é o mesmo para todos, e um outro site poderia mexer nas
+    edições guardadas (D26). Depende do Bruno.
   - Criar a chave de escrita da etapa 3: depende do Bruno, quando a etapa 3 começar.
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.
 
 As três etapas e o porquê de cada escolha estão em [docs/decisoes.md](docs/decisoes.md).
+Como usar, instalar no celular e levar as alterações para outro aparelho: [docs/uso.md](docs/uso.md).
+
 O que falta migrar do original está em [docs/levantamento.md](docs/levantamento.md).
 
 ## Aviso

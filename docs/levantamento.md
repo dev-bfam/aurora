@@ -68,6 +68,14 @@ original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revi
 | Atalhos de doença no topo da lista (`diag-bar`) | no ar: as categorias viraram botões à vista (D17) |
 | Favoritos | no ar, em todas as listas de receitas (D24); ficam guardados no aparelho |
 | Ordem das categorias e dos escores (arrastar) | entra com o editor (etapa 2) |
+| Ordem das calculadoras (arrastar) | entra com o editor (etapa 2) |
+| Ordem das abas (arrastar) | fica de fora: a ordem segue o trabalho dela (D17) e os atalhos Alt+1 a Alt+5 |
+| Editor: criar conduta livre (título, categoria, texto) | no ar: "+ Nova receita" em cada lista, já na lista certa (D26) |
+| Alterar e apagar as receitas prontas | no ar (D26); no original não dava |
+| Salvar em Minhas a receita editada para copiar | entra com o editor (etapa 2) |
+| Exportar e importar JSON | no ar, em Mais (D26); importar junta em vez de substituir |
+| "Apagar todas" e "Enviar TODAS para Minhas" do editor | fica de fora (D26) |
+| Exames físicos criados pela usuária | entra com o editor (etapa 2) |
 | Busca de medicação no banco do app (`buscarMed`) | no ar, na lupa do topo e no "Buscar med" da prescrição hospitalar (D24) |
 | Busca de medicação em fontes externas (Whitebook, WeMeds, Bulário Anvisa, Medscape, Google) | no ar, na mesma janela (D24). O endereço do Drugs.com existia no código do original, mas sem botão; ficou de fora |
 | Atalhos de teclado: "/" vai para a busca, Esc limpa a busca, Alt+1 a Alt+5 trocam de seção | no ar (D24) |
@@ -215,6 +223,41 @@ São novos: o nome do campo, "Medicação"; a contagem "N resultados"; "Fechar" 
 categoria se chama "Favoritos", como no original, sem a estrela; é novo o aviso da lista
 vazia, "Nenhuma favorita nesta lista ainda. Toque na estrela ao lado de uma receita para
 marcá-la."
+
+## Rótulos novos do editor, para aprovar
+
+O editor do original só tinha "Título", "Categoria", "Prescrição (livre)", "Salvar no
+editor", "Cancelar", "Exportar JSON" e "Importar JSON". No Aurora, todos os rótulos do
+editor são novos:
+
+- Na receita aberta: "Alterar", "Histórico", "Voltar ao original", "Apagar", "Desfazer",
+  "Alteração salva.", "Voltou ao original.", "Desfeito.", "Versão escolhida em uso.", e
+  na linha da receita, "Alterada" e "Nova".
+- No topo da lista: "“(nome)” apagada." e "“(nome)” ficou fora da lista mostrada.", com
+  "Desfazer".
+- No histórico: "Criada", "Alterada", "Apagada", "Voltou ao original", "em (data) às
+  (hora)", "(em uso)", "Ver esta versão" e "Usar esta versão". Na versão da pediatria,
+  cada número com o nome do campo, e "em branco" no que está vazio.
+- No formulário: "Alterar: (nome)", "Nova receita", "+ Nova receita", "Nome", "Categoria",
+  "CID (opcional)", "Texto", "Pronto-socorro (IV/IM)" e "Receita para casa" (os títulos da
+  receita aberta), "Remédio (ex: Dipirona 1g)", "Como usar (ex: 1 cp de 6/6h)",
+  "+ Adicionar remédio", "Remover", "Salvar", "Salvar mesmo assim" e "Cancelar".
+- Na pediatria: "Remédio", "mg/kg por dose", "Concentração (mg/ml)", "Unidade" (com
+  "gotas" no lugar de "gt"), "Frequência", "Dose máxima (mg)", "Observação", "Com 10 kg:
+  (dose) por dose.", "Sem cálculo pelo peso: falta mg/kg.", "Sem cálculo pelo peso: falta
+  a concentração.", "Sem cálculo pelo peso nesta unidade: só em ml, gotas ou mg.", "Deixe
+  em branco o que não se aplica: sem mg/kg não há cálculo pelo peso, e sem dose máxima não
+  há limite.", "Confira a dose antes de salvar:" e, embaixo, "(remédio), (campo): era
+  (antes), ficou (depois)."
+- Os avisos de erro: "Escreva o nome.", "Escolha ou escreva a categoria.", "Escreva o
+  texto.", "Escreva o remédio.", "Ponha ao menos um remédio.", "Use só número, com vírgula
+  no decimal (12,5) e sem ponto no milhar (1000), até 100000.", "Use até (N) caracteres.",
+  "Não deu para guardar neste aparelho." e "Não deu para desfazer neste aparelho."
+- Em Mais: "Suas edições", "Neste aparelho: (N) alteradas, (N) novas e (N) apagadas.",
+  "Nenhuma receita alterada neste aparelho ainda.", "Apagadas", "Restaurar", "“(nome)”
+  restaurada.", "Exportar cópia", "Importar cópia", o texto que explica a cópia, o aviso
+  do iPhone, o aviso de edições que não deram para ler e as mensagens de cópia exportada,
+  importada ou recusada.
 
 ## Fica de fora, de propósito
 

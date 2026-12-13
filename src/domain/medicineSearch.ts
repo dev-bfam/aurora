@@ -1,5 +1,6 @@
-import { CATALOG, normalize } from '../data/catalog'
+import { normalize } from '../data/catalog'
 import type { Prescription } from '../data/types'
+import type { Content } from './edits'
 
 export type MedicineHit = { name: string; directions: string; context: string; source: string }
 
@@ -20,13 +21,11 @@ function entries(p: Prescription): MedicineHit[] {
   ]
 }
 
-export const MEDICINE_INDEX: readonly MedicineHit[] = [
-  ...CATALOG.adulto,
-  ...CATALOG.pediatria,
-  ...CATALOG.minhas.filter((p) => p.kind === 'text'),
-].flatMap(entries)
+export function medicineIndex(content: Content): MedicineHit[] {
+  return [...content.adulto, ...content.pediatria, ...content.minhas.filter((p) => p.kind === 'text')].flatMap(entries)
+}
 
-export function searchMedicines(query: string, index: readonly MedicineHit[] = MEDICINE_INDEX): MedicineHit[] {
+export function searchMedicines(query: string, index: readonly MedicineHit[]): MedicineHit[] {
   const words = normalize(query).trim().split(/\s+/).filter(Boolean)
   const first = words[0]
   if (!first || normalize(query).trim().length < MIN_QUERY) return []

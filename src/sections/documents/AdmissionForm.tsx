@@ -1,5 +1,6 @@
 import { type ReactNode, type Ref, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { primaryButton } from '../../components/buttonStyles'
 import { Choices } from '../../components/Choices'
 import { Field, inputClass, textareaClass } from '../../components/Field'
 import {
@@ -27,7 +28,7 @@ import { loadProfile } from '../../lib/profile'
 import { AdmissionSheet } from './AdmissionSheet'
 import { MedicineSearch } from '../medicines/MedicineSearch'
 import { EditableList } from './EditableList'
-import { useListFocus } from './useListFocus'
+import { useListFocus } from '../../lib/useListFocus'
 
 type Props = { value: Admission; onChange: (value: Admission) => void }
 type Patch = (patch: Partial<Admission>) => void
@@ -119,7 +120,7 @@ export function AdmissionForm({ value: a, onChange }: Props) {
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={submit} className="min-h-11 rounded-sm bg-acento px-4 font-semibold text-sobre-acento hover:brightness-110">
+        <button type="button" onClick={submit} className={primaryButton}>
           Imprimir prescrição
         </button>
         <button

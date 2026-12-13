@@ -1,5 +1,6 @@
 // O navegador pode recusar o armazenamento (dados do site bloqueados, modo restrito).
-// Nesse caso o app segue funcionando, só não lembra o perfil nem o tema.
+// Nesse caso o app segue funcionando, só não lembra o perfil, o tema, os favoritos nem as
+// edições; quem salva uma edição recebe o aviso de que ela não ficou guardada.
 
 export type Reader = Pick<Storage, 'getItem'>
 export type Writer = Pick<Storage, 'setItem'>
@@ -22,10 +23,13 @@ export function readItem(key: string, storage: Reader | null = deviceStorage()):
   }
 }
 
-export function writeItem(key: string, value: string, storage: Writer | null = deviceStorage()): void {
+export function writeItem(key: string, value: string, storage: Writer | null = deviceStorage()): boolean {
+  if (!storage) return false
   try {
-    storage?.setItem(key, value)
+    storage.setItem(key, value)
+    return true
   } catch (error) {
     console.error(`Não foi possível salvar "${key}" no aparelho.`, error)
+    return false
   }
 }

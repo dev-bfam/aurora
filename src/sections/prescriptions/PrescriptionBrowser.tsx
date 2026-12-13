@@ -1,15 +1,22 @@
-import { useId, useMemo, useRef } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CategoryLabel } from '../../components/CategoryLabel'
 import { Choices, type Tone } from '../../components/Choices'
 import { Field, inputClass } from '../../components/Field'
+import { secondaryButton } from '../../components/buttonStyles'
 import { Icon } from '../../components/Icon'
 import { categoriesOf, filterPrescriptions } from '../../data/catalog'
+import type { CollectionId } from '../../data/catalog'
+import { originalOf } from '../../data/content'
 import type { Prescription } from '../../data/types'
+import { findLog, type ItemStatus, statusOf } from '../../domain/edits'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
+import { undoLast, useEditsState } from '../../lib/editsStore'
 import { favoritesFirst } from '../../lib/favorites'
 import { useFavorites } from '../../lib/useFavorites'
 import { SEARCH_INPUT_ID } from '../../lib/useShortcuts'
+import { ItemEditor } from '../editor/ItemEditor'
+import { NewItem } from '../editor/NewItem'
 import { PrescriptionBody } from './PrescriptionBody'
 import { WeightField } from './WeightField'
 
@@ -18,6 +25,7 @@ export type BrowserState = { query: string; category: string; weight: string; op
 export const EMPTY_BROWSER: BrowserState = { query: '', category: '', weight: '', open: [] }
 
 const FAVORITES = '__favoritas__'
+const NEW_KIND = { minhas: 'text', adulto: 'structured', pediatria: 'pediatric' } as const
 
 const CATEGORY_TONE: Readonly<Record<string, Tone>> = {
   DOR: 'rosa',
@@ -29,22 +37,27 @@ const CATEGORY_TONE: Readonly<Record<string, Tone>> = {
 }
 
 type Props = {
+  collection: CollectionId
   list: readonly Prescription[]
   state: BrowserState
   onChange: (patch: Partial<BrowserState>) => void
   level: 2 | 3
 }
 
-export function PrescriptionBrowser({ list, state, onChange, level }: Props) {
+export function PrescriptionBrowser({ collection, list, state, onChange, level }: Props) {
+  const names = useMemo(() => categoriesOf(list), [list])
   const categories = useMemo(
     () => [
       { id: '', label: 'Todas' },
       { id: FAVORITES, label: 'Favoritos' },
-      ...categoriesOf(list).map((c) => ({ id: c, label: c, tone: CATEGORY_TONE[c], lit: c in CATEGORY_TONE })),
+      ...names.map((c) => ({ id: c, label: c, tone: CATEGORY_TONE[c], lit: c in CATEGORY_TONE })),
     ],
-    [list],
+    [names],
   )
   const [favorites, toggleFavorite] = useFavorites()
+  const { edits } = useEditsState()
+  const [gone, setGone] = useState<{ item: Prescription; text: string } | null>(null)
+  const goneRef = useRef<HTMLParagraphElement>(null)
   const onlyFavorites = state.category === FAVORITES
   const found = useMemo(() => {
     const base = onlyFavorites ? list.filter((p) => favorites.has(p.id)) : list
@@ -71,6 +84,35 @@ export function PrescriptionBrowser({ list, state, onChange, level }: Props) {
     if (!leavesList) return
     const stars = listRef.current?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]') ?? []
     ;(stars[Math.min(index, stars.length - 1)] ?? clearRef.current)?.focus()
+  }
+
+  function focusItem(id: string): boolean {
+    const button = listRef.current?.querySelector<HTMLButtonElement>(`[data-item="${CSS.escape(id)}"]`)
+    button?.focus()
+    return Boolean(button)
+  }
+
+  function announce(item: Prescription, text: string) {
+    flushSync(() => setGone({ item, text }))
+    goneRef.current?.focus()
+  }
+
+  function showItem(item: Prescription, filter: Partial<BrowserState>) {
+    flushSync(() => onChange({ ...filter, open: [...state.open.filter((o) => o !== item.id), item.id] }))
+    if (!focusItem(item.id)) announce(item, `“${item.title}” ficou fora da lista mostrada.`)
+  }
+
+  function undoGone(item: Prescription) {
+    if (!undoLast(collection, item.id)) return announce(item, 'Não deu para desfazer neste aparelho.')
+    flushSync(() => {
+      setGone(null)
+      onChange({ open: [...state.open.filter((o) => o !== item.id), item.id] })
+    })
+    if (!focusItem(item.id)) searchRef.current?.focus()
+  }
+
+  function statusFor(id: string): ItemStatus | null {
+    return statusOf(findLog(edits, collection, id), originalOf(collection, id) !== null)
   }
 
   return (
@@ -102,15 +144,40 @@ export function PrescriptionBrowser({ list, state, onChange, level }: Props) {
         {hasPediatric && <WeightField value={state.weight} onChange={(weight) => onChange({ weight })} />}
       </div>
 
-      <p ref={countRef} aria-live="polite" className="mt-6 scroll-mt-16 text-sm text-tinta-2">
-        {found.length} {found.length === 1 ? 'receita' : 'receitas'}
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <p ref={countRef} aria-live="polite" className="scroll-mt-16 text-sm text-tinta-2">
+          {found.length} {found.length === 1 ? 'receita' : 'receitas'}
+        </p>
+        <NewItem
+          collection={collection}
+          label="+ Nova receita"
+          heading="Nova receita"
+          kind={NEW_KIND[collection]}
+          defaultCategory={names.includes(state.category) ? state.category : ''}
+          categories={names}
+          onCreated={(item) => showItem(item, { query: '', category: state.category === '' ? '' : item.category })}
+        />
+      </div>
+      <div role="status" className="empty:hidden">
+        {gone && (
+          <p ref={goneRef} tabIndex={-1} className="mt-3 flex flex-wrap items-center gap-3">
+            <span>{gone.text}</span>
+            <button type="button" onClick={() => undoGone(gone.item)} className={secondaryButton}>
+              Desfazer
+            </button>
+          </p>
+        )}
+      </div>
       {found.length > 0 ? (
         <ul ref={listRef} className="mt-2">
           {found.map((p, i) => (
             <Row
               key={p.id}
               prescription={p}
+              collection={collection}
+              status={statusFor(p.id)}
+              categories={names}
+              onGone={announce}
               weightKg={weightKg}
               open={state.open.includes(p.id)}
               onToggle={() => toggle(p.id)}
@@ -134,7 +201,7 @@ export function PrescriptionBrowser({ list, state, onChange, level }: Props) {
               onChange({ query: '', category: '' })
               searchRef.current?.focus()
             }}
-            className="mt-3 min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+            className={`${secondaryButton} mt-3`}
           >
             Limpar busca e categoria
           </button>
@@ -146,6 +213,10 @@ export function PrescriptionBrowser({ list, state, onChange, level }: Props) {
 
 type RowProps = {
   prescription: Prescription
+  collection: CollectionId
+  status: ItemStatus | null
+  categories: readonly string[]
+  onGone: (item: Prescription, text: string) => void
   weightKg: number | null
   open: boolean
   onToggle: () => void
@@ -154,7 +225,7 @@ type RowProps = {
   level: 2 | 3
 }
 
-function Row({ prescription: p, weightKg, open, onToggle, favorite, onFavorite, level }: RowProps) {
+function Row({ prescription: p, collection, status, categories, onGone, weightKg, open, onToggle, favorite, onFavorite, level }: RowProps) {
   const panelId = useId()
   const firstDose = p.kind === 'pediatric' ? p.doses[0] : undefined
   const dose = firstDose && weightKg ? pediatricDose(firstDose, weightKg) : null
@@ -168,13 +239,15 @@ function Row({ prescription: p, weightKg, open, onToggle, favorite, onFavorite, 
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
+            data-item={p.id}
             onClick={onToggle}
             className="flex w-full items-start gap-3 py-3 text-left transition-colors duration-100 hover:bg-barra"
           >
             <span className="flex-1">
               <span className="block leading-snug font-semibold">{p.title}</span>
               <span className="mt-0.5 flex flex-wrap gap-x-4 text-sm font-normal text-tinta-2">
-                <CategoryLabel prescription={p} />
+                <CategoryLabel prescription={p} mine={collection === 'minhas'} />
+                {status && <span className="font-semibold text-tinta">{status === 'nova' ? 'Nova' : 'Alterada'}</span>}
                 {p.cid && <span>CID {p.cid}</span>}
                 {p.route && <span>{p.route}</span>}
                 {dose && firstDose && (
@@ -200,7 +273,11 @@ function Row({ prescription: p, weightKg, open, onToggle, favorite, onFavorite, 
         </button>
       </div>
       <div id={panelId} hidden={!open} className="pt-1 pb-6">
-        {open && <PrescriptionBody prescription={p} weightKg={weightKg} level={level === 2 ? 3 : 4} />}
+        {open && (
+          <ItemEditor collection={collection} item={p} categories={categories} onGone={onGone}>
+            <PrescriptionBody prescription={p} weightKg={weightKg} level={level === 2 ? 3 : 4} />
+          </ItemEditor>
+        )}
       </div>
     </li>
   )

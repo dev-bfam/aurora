@@ -12,3 +12,7 @@ export function fixed(value: number, digits: number): string {
 export function plain(value: number): string {
   return String(value).replace('.', ',')
 }
+
+export function twoDigits(value: number): string {
+  return String(value).padStart(2, '0')
+}

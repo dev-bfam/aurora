@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { FAVORITES_KEY, loadFavorites, toggleFavorite } from './favorites'
+import { FAVORITES_KEY, loadFavorites, MAX_FAVORITES, toggleFavorite } from './favorites'
+import { writeItem } from './storage'
 
 let favorites: ReadonlySet<string> | null = null
 const listeners = new Set<() => void>()
@@ -23,9 +24,19 @@ function subscribe(listener: () => void) {
   }
 }
 
+function notify() {
+  for (const listener of listeners) listener()
+}
+
 function toggle(id: string) {
   favorites = toggleFavorite(snapshot(), id)
-  for (const listener of listeners) listener()
+  notify()
+}
+
+export function addFavorites(ids: readonly string[]) {
+  favorites = new Set([...new Set([...snapshot(), ...ids])].slice(0, MAX_FAVORITES))
+  writeItem(FAVORITES_KEY, JSON.stringify([...favorites]))
+  notify()
 }
 
 export function useFavorites(): [ReadonlySet<string>, (id: string) => void] {

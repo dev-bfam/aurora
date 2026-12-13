@@ -1,15 +1,18 @@
 import { type Reader, readItem, type Writer, writeItem } from './storage'
 
 export const FAVORITES_KEY = 'aurora.favoritos'
-const MAX_FAVORITES = 500
+export const MAX_FAVORITES = 500
+
+export function cleanFavorites(value: unknown): string[] {
+  const ids = Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string' && id.length <= 80) : []
+  return ids.slice(0, MAX_FAVORITES)
+}
 
 export function loadFavorites(storage?: Reader): ReadonlySet<string> {
   const raw = readItem(FAVORITES_KEY, storage)
   if (!raw) return new Set()
   try {
-    const data: unknown = JSON.parse(raw)
-    const ids = Array.isArray(data) ? data.filter((id): id is string => typeof id === 'string' && id.length <= 80) : []
-    return new Set(ids.slice(0, MAX_FAVORITES))
+    return new Set(cleanFavorites(JSON.parse(raw)))
   } catch (error) {
     console.error('Favoritos ilegíveis; começando sem favoritos.', error)
     return new Set()

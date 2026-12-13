@@ -1,8 +1,9 @@
+import { useMemo } from 'react'
 import { Choices } from '../../components/Choices'
 import { CopyBlock } from '../../components/CopyBlock'
-import { CONDUCTS, SHIFT_PRESCRIPTIONS } from '../../data/catalog'
-import { EXAM_TEMPLATES } from '../../data/examTemplates'
+import { CONDUCT_CATEGORY } from '../../data/catalog'
 import { type Exam, normalExam } from '../../domain/physicalExam'
+import { useContent } from '../../lib/editsStore'
 import { type BrowserState, EMPTY_BROWSER, PrescriptionBrowser } from '../prescriptions/PrescriptionBrowser'
 import { ExamBuilder } from './ExamBuilder'
 
@@ -12,15 +13,22 @@ export function initialShift(): ShiftState {
   return { exam: normalExam(), examOpen: '', conduct: '', browser: EMPTY_BROWSER }
 }
 
-const EXAM_OPTIONS = [...EXAM_TEMPLATES.map(({ id, label }) => ({ id, label })), { id: 'cirurgia', label: 'Cirurgia' }]
-const CONDUCT_OPTIONS = CONDUCTS.map((p) => ({ id: p.id, label: p.title }))
+const SURGERY = 'cirurgia'
 
 type Props = { state: ShiftState; onChange: (patch: Partial<ShiftState>) => void }
 
 export function ShiftSection({ state, onChange }: Props) {
-  const template = EXAM_TEMPLATES.find((t) => t.id === state.examOpen)
-  const conduct = CONDUCTS.find((p) => p.id === state.conduct)
-
+  const content = useContent()
+  const { conducts, prescriptions } = useMemo(
+    () => ({
+      conducts: content.minhas.filter((p) => p.category === CONDUCT_CATEGORY),
+      prescriptions: content.minhas.filter((p) => p.category !== CONDUCT_CATEGORY),
+    }),
+    [content.minhas],
+  )
+  const examOptions = [...content.exames.map((t) => ({ id: t.id, label: t.title })), { id: SURGERY, label: 'Cirurgia' }]
+  const template = content.exames.find((t) => t.id === state.examOpen)
+  const conduct = conducts.find((p) => p.id === state.conduct)
   return (
     <>
       <h1 className="text-2xl leading-tight font-semibold">Plantão</h1>
@@ -33,17 +41,17 @@ export function ShiftSection({ state, onChange }: Props) {
           <Choices
             label="Modelo de exame físico"
             hideLabel
-            options={EXAM_OPTIONS}
+            options={examOptions}
             isPressed={(id) => id === state.examOpen}
             onPress={(id) => onChange({ examOpen: id === state.examOpen ? '' : id })}
           />
         </div>
-        {template && (
+        {template?.kind === 'text' && (
           <div className="mt-4">
             <CopyBlock text={template.text} label="Copiar exame físico" />
           </div>
         )}
-        {state.examOpen === 'cirurgia' && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
+        {state.examOpen === SURGERY && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
       </section>
 
       <section aria-labelledby="conduta-titulo" className="mt-10">
@@ -54,7 +62,7 @@ export function ShiftSection({ state, onChange }: Props) {
           <Choices
             label="Conduta"
             hideLabel
-            options={CONDUCT_OPTIONS}
+            options={conducts.map((p) => ({ id: p.id, label: p.title }))}
             isPressed={(id) => id === state.conduct}
             onPress={(id) => onChange({ conduct: id === state.conduct ? '' : id })}
           />
@@ -71,7 +79,8 @@ export function ShiftSection({ state, onChange }: Props) {
           Receitas
         </h2>
         <PrescriptionBrowser
-          list={SHIFT_PRESCRIPTIONS}
+          collection="minhas"
+          list={prescriptions}
           state={state.browser}
           onChange={(patch) => onChange({ browser: { ...state.browser, ...patch } })}
           level={3}

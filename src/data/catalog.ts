@@ -36,14 +36,7 @@ export const CATALOG: Record<CollectionId, readonly Prescription[]> = {
   pediatria: (pediatricData as RawEntry[]).map(toPrescription),
 }
 
-export const CONDUCTS = CATALOG.minhas.filter((p) => p.category === 'CONDUTAS')
-export const SHIFT_PRESCRIPTIONS = CATALOG.minhas.filter((p) => p.category !== 'CONDUTAS')
-
-const MINE_IDS = new Set(CATALOG.minhas.map((p) => p.id))
-
-export function isMine(p: Prescription): boolean {
-  return MINE_IDS.has(p.id)
-}
+export const CONDUCT_CATEGORY = 'CONDUTAS'
 
 export function findPrescription(id: string): Prescription | undefined {
   return Object.values(CATALOG).flat().find((p) => p.id === id)

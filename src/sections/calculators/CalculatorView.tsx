@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { secondaryButton } from '../../components/buttonStyles'
 import { BackLink } from '../../components/BackLink'
 import { Field, inputClass } from '../../components/Field'
 import { NumberField } from '../../components/NumberField'
@@ -27,7 +28,7 @@ export function CalculatorView({ calculator, values, onChange }: Props) {
           <button
             type="button"
             onClick={() => onChange(initialValues(calculator))}
-            className="min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+            className={secondaryButton}
           >
             Limpar
           </button>

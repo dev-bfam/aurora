@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { secondaryButton } from '../../components/buttonStyles'
 import { Choices } from '../../components/Choices'
 import { CopyBlock } from '../../components/CopyBlock'
 import { Field, inputClass } from '../../components/Field'
@@ -126,7 +127,7 @@ export function ExamBuilder({ exam, onChange }: Props) {
         <button
           type="button"
           onClick={() => onChange(normalExam())}
-          className="mt-4 min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+          className={`${secondaryButton} mt-4`}
         >
           Limpar
         </button>

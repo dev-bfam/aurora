@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { hitText, MEDICINE_INDEX, type MedicineHit, searchMedicines, WEB_SOURCES } from './medicineSearch'
+import { BASE_CONTENT } from '../data/content'
+import { hitText, type MedicineHit, medicineIndex, searchMedicines, WEB_SOURCES } from './medicineSearch'
+
+const INDEX = medicineIndex(BASE_CONTENT)
 
 const hit = (name: string, directions = '', context = ''): MedicineHit => ({ name, directions, context, source: 'PS/EV' })
 
 describe('busca de remédio (buscarMed do original)', () => {
   it('pede ao menos 2 letras', () => {
-    expect(searchMedicines('d')).toEqual([])
+    expect(searchMedicines('d', INDEX)).toEqual([])
   })
 
   it('acha nas receitas do app, ignorando acento e caixa', () => {
-    const hits = searchMedicines('CEFTRIAXONA')
+    const hits = searchMedicines('CEFTRIAXONA', INDEX)
     expect(hits[0]?.name.toLowerCase()).toContain('ceftriaxona')
     expect(hits.every((h) => hitText(h).concat(h.context).toLowerCase().includes('ceftriaxona'))).toBe(true)
-    expect(searchMedicines('ácido').length).toBe(searchMedicines('acido').length)
+    expect(searchMedicines('ácido', INDEX).length).toBe(searchMedicines('acido', INDEX).length)
   })
 
   it('todas as palavras precisam aparecer, e quem tem a primeira no nome vem antes', () => {
@@ -33,7 +36,7 @@ describe('busca de remédio (buscarMed do original)', () => {
 
 describe('o que a busca cobre (indexarMeds do original)', () => {
   it('adulto, pediatria e só as Minhas escritas em texto: 279 itens', () => {
-    expect(MEDICINE_INDEX).toHaveLength(279)
-    expect(searchMedicines('crise hipertensiva').filter((h) => h.source === 'Minhas')).toEqual([])
+    expect(INDEX).toHaveLength(279)
+    expect(searchMedicines('crise hipertensiva', INDEX).filter((h) => h.source === 'Minhas')).toEqual([])
   })
 })

@@ -1,4 +1,5 @@
 import { useId, useMemo } from 'react'
+import { secondaryButton } from '../../components/buttonStyles'
 import { BackLink } from '../../components/BackLink'
 import { inputClass } from '../../components/Field'
 import { toneClass } from '../../components/tone'
@@ -24,7 +25,7 @@ export function ScoreView({ score, answers, onChange }: Props) {
       <button
         type="button"
         onClick={() => onChange(initialAnswers(score))}
-        className="mt-4 min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+        className={`${secondaryButton} mt-4`}
       >
         Limpar
       </button>

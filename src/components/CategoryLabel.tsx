@@ -1,4 +1,3 @@
-import { isMine } from '../data/catalog'
 import type { Prescription } from '../data/types'
 
 const ROUTE_COLOR: Record<string, string> = {
@@ -10,11 +9,11 @@ const ROUTE_COLOR: Record<string, string> = {
   Emergência: 'text-rosa',
 }
 
-function categoryColor(p: Prescription): string {
-  if (isMine(p)) return ROUTE_COLOR.VO ?? ''
+function categoryColor(p: Prescription, mine: boolean): string {
+  if (mine) return ROUTE_COLOR.VO ?? ''
   return (p.route && ROUTE_COLOR[p.route]) || ''
 }
 
-export function CategoryLabel({ prescription: p }: { prescription: Prescription }) {
-  return <span className={categoryColor(p)}>{p.category}</span>
+export function CategoryLabel({ prescription: p, mine }: { prescription: Prescription; mine: boolean }) {
+  return <span className={categoryColor(p, mine)}>{p.category}</span>
 }

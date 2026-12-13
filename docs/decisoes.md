@@ -539,3 +539,92 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
   agora: não há pedido dela, e hoje cada receita já se copia e se imprime com um toque.
 - **Perde-se:** juntar várias receitas de uma vez. Se ela sentir falta, o desenho entra
   com o editor (etapa 2), a partir do que ela pedir.
+
+## D26 — Editor no aparelho (etapa 2, primeira parte)
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("Então pode fazer a etapa 2", e as respostas de
+  escopo: ela muda tudo; cópia por arquivo; vale para iPhone e Android; o botão fica na
+  própria receita).
+- **Decisão:**
+  - Ela altera, cria e apaga receitas das três listas, inclusive as doses da pediatria. No
+    original só dava para criar itens novos; os que vinham prontos não mudavam.
+  - Em cada receita aberta: "Alterar", "Histórico", "Voltar ao original" e "Apagar". Em
+    cada lista: "+ Nova receita". Na linha da receita aparece "Alterada" ou "Nova".
+  - Cada item guarda um registro das mudanças (até 30 por item), com data e hora. Desfazer,
+    voltar ao original e usar uma versão antiga viram mudanças novas: o histórico conta
+    tudo o que aconteceu. A sincronização da etapa 3 parte desse registro.
+  - Dose da pediatria: um remédio por receita, como em todas as 47 do app; o texto
+    copiado só traz o nome da receita e a observação, e com dois remédios não diria qual
+    linha é de qual. Número com vírgula ou ponto no decimal ("0.25" vale 0,25); campo vazio
+    vale zero (sem cálculo, ou sem dose máxima). Ponto seguido de três casas ("1.250") é
+    recusado com explicação, porque pode ser mil duzentos e cinquenta ou um vírgula vinte e
+    cinco. Na prescrição hospitalar "1.000" vale mil (D23); aqui não, porque a dose fica
+    guardada e vale para toda criança atendida depois.
+  - O formulário mostra a conta para 10 kg enquanto ela digita, e diz o que falta quando
+    não há conta. Antes de salvar, pedem "Salvar mesmo assim": mudança de cinco vezes ou
+    mais em mg/kg, mg/ml ou dose máxima; um desses números apagado ou preenchido onde
+    estava em branco; e troca de unidade. O aviso diz o que era e o que ficou.
+  - Salvar uma receita igual ao original conta como "Voltou ao original", e a receita
+    deixa de aparecer como "Alterada".
+  - O histórico mostra cada versão inteira, com todos os números da dose. "Usar esta
+    versão" não pede confirmação: ela escolhe uma versão que está lendo, e a trava existe
+    para erro de digitação.
+  - Desfazer volta ao último estado diferente do atual. Receita que sai da lista mostrada
+    depois de uma mudança (outra categoria, por exemplo) deixa um aviso com "Desfazer" no
+    topo da lista.
+  - Em Mais, "Suas edições": quantas alteradas, novas e apagadas; as apagadas com
+    "Restaurar"; "Exportar cópia" e "Importar cópia". Importar junta a cópia às edições do
+    aparelho, sem apagar nada, e vale a alteração mais recente de cada receita.
+  - No iPhone fora da tela de início, um aviso pede para instalar o app antes de alterar.
+    O app instalado guarda os dados separado do Safari e não sofre a limpeza de 7 dias
+    (WebKit, "Tracking Prevention in WebKit", conferido em 2026-12-12); por isso o aviso
+    também diz para exportar no Safari e importar no app instalado quem já alterou.
+  - Calculadoras e escores continuam no código: conta nova ou mudada passa por teste.
+- **Por quê:** ela é quem corrige o conteúdo clínico (as listas de revisão), e no plantão
+  não dá para esperar outra pessoa mudar o app. O registro de mudanças dá o histórico e o
+  desfazer que a D3 pede, sem perder nada.
+- **Segurança:**
+  - O que vem do aparelho ou do arquivo importado passa por regras campo a campo (tipo,
+    tamanho, número válido, unidade conhecida, tipo de receita da lista) e vira objeto
+    novo; arquivo com qualquer parte estragada é recusado inteiro. Nada é montado como
+    HTML.
+  - O endereço dev-bfam.github.io é o mesmo para todos os sites do Bruno no GitHub Pages,
+    e o armazenamento do navegador é por endereço. Um outro site publicado ali poderia ler
+    ou mudar as edições. Hoje não há outro; antes de publicar outro site nessa conta,
+    mudar o Aurora para um domínio próprio.
+  - Toda gravação lê de novo o que está guardado, porque outra janela aberta pode ter
+    salvo no meio; assim uma janela não apaga o que a outra salvou.
+  - Registro guardado que não se lê (estragado, ou gravado por uma versão mais nova do app)
+    nunca é sobrescrito: as edições ficam bloqueadas e Mais avisa.
+  - Quando o navegador recusa guardar, o formulário avisa e mantém o que ela escreveu.
+  - O app pede ao navegador para guardar os dados de forma permanente.
+- **Conferido:** testes das regras (todo o conteúdo do app passa por elas sem mudar; abrir
+  e salvar sem mexer devolve cada receita igual; campo inválido, número estranho e
+  arquivo adulterado são recusados), do registro (alterar, apagar, criar, voltar ao
+  original, desfazer, limite de 30, juntar cópias) e do arquivo de cópia; na tela, todo o
+  caminho de alterar, criar, apagar, desfazer, histórico, exportar, importar e restaurar;
+  e a bateria de larguras, com as telas do editor.
+- **Revisão independente (2026-12-12):** achou 14 pontos, todos corrigidos com teste antes;
+  os três graves eram de dose. "0.250" virava 250. A trava comparava o remédio errado
+  quando um era removido e não via a dose máxima apagada. Com dois remédios na mesma
+  receita, o texto copiado não dizia de qual era cada dose. Os outros: desfazer preso
+  depois de juntar duas cópias, uma janela apagando o que outra salvou, registro de versão
+  nova sobrescrito, aviso do iPhone incompleto, histórico sem os números da dose, troca
+  de lista com formulário aberto, foco perdido, rótulos e horários. Contraste dos avisos
+  novos medido nos dois temas: o menor é 5,38:1.
+- **Alternativas:**
+  - Aba "Editor" separada, como no original. Descartada: ela teria de achar a receita de
+    novo em outra tela.
+  - Importar substituindo tudo. Descartada: levar a cópia do celular para o computador
+    apagaria o que só o computador tinha.
+  - Vários remédios numa receita de pediatria. Descartada: ver acima, o texto copiado.
+- **Perde-se:**
+  - até a etapa 3, celular e computador só ficam iguais pela cópia em arquivo;
+  - o "Apagar todas" e o "Enviar todas para Minhas" do original: o que ela cria já entra
+    na lista certa, e apagar tudo de uma vez é risco sem ganho.
+- **Em aberto (ideias do Bruno, 2026-12-12), para ele decidir:**
+  - Ela criar cálculos. Recomendação: não deixar escrever fórmula, porque uma fórmula
+    digitada errado dá dose errada sem aviso; dose por peso ela já cria na pediatria, e
+    outra conta ela descreve e entra no código, com teste.
+  - Texto mais bonito. Recomendação: só na tela, se for o caso; o que ela copia vai para
+    um sistema de texto simples, e negrito ou cor não passariam.

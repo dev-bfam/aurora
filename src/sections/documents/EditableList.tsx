@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { textareaClass } from '../../components/Field'
 import type { Choice } from '../../domain/admission'
-import { useListFocus } from './useListFocus'
+import { useListFocus } from '../../lib/useListFocus'
 
 const smallButton = 'min-h-11 rounded-sm border border-tinta-2 px-3 font-semibold hover:bg-filete'
 

@@ -3,6 +3,7 @@ import { Choices } from '../../components/Choices'
 import { Field, inputClass } from '../../components/Field'
 import { loadProfile, type Profile, saveProfile } from '../../lib/profile'
 import { loadTheme, saveTheme, type Theme } from '../../lib/theme'
+import { EditsPanel } from './EditsPanel'
 
 const PROFILE_FIELDS: readonly { key: keyof Profile; label: string }[] = [
   { key: 'name', label: 'Nome' },
@@ -63,6 +64,7 @@ export function MoreSection() {
           }}
         />
       </section>
+      <EditsPanel profile={profile} onProfileImported={change} />
     </>
   )
 }
