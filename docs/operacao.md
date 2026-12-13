@@ -81,6 +81,9 @@ vai para os outros aparelhos como qualquer alteração.
 
 - Dar à chave acesso a outro repositório, ou permissão além de "Contents".
 - Tornar o aurora-dados público: ele traz o perfil do médico e os textos salvos.
+- Ligar a sincronização num computador compartilhado, como o do consultório da UPA. A chave
+  fica no navegador, e quem usar o computador depois poderia pegá-la ou mudar as receitas.
+  Ali, use o app sem sincronização.
 - Publicar outro site na conta dev-bfam do GitHub Pages antes de mudar o Aurora para um
   domínio próprio. O endereço `dev-bfam.github.io` é o mesmo para todos os sites da conta,
   e outro site ali poderia ler a chave guardada no aparelho (D26, D28).
