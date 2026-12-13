@@ -8,7 +8,10 @@ e no computador, também sem internet.
 - **Fase:** as 3 etapas concluídas. A etapa 1 trouxe todo o conteúdo do MedDeck, só para
   leitura e funcionando sem internet; a etapa 2, o editor no aparelho; a etapa 3, a
   sincronização entre aparelhos.
-- **Último passo (2026-12-12):** a sincronização (D28). Com uma chave em cada aparelho, o que
+- **Último passo (2026-12-13):** uma regra de segurança na página (D29). Em segundo plano, o
+  app só se conecta com ele mesmo e com o repositório de dados, e só roda o código dele. Isso
+  estreita os caminhos por onde a chave da sincronização sairia, mas não fecha todos: a
+  decisão diz quais ficam. Antes, a sincronização (D28). Com uma chave em cada aparelho, o que
   muda num chega aos outros por um repositório privado no GitHub (aurora-dados): receitas e
   modelos, favoritas, itens salvos, ordem e perfil. Vai sozinha ao abrir o app, alguns
   segundos depois de cada mudança e quando a internet volta; em Mais, "Sincronização"

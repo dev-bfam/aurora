@@ -1,6 +1,6 @@
+import { DATA_REPO as REPO } from '../csp'
 import { BACKUP_MAX_BYTES } from './backup'
 
-const REPO = 'https://api.github.com/repos/dev-bfam/aurora-dados'
 const FILE = `${REPO}/contents/aurora.json`
 
 const SHA = /^[0-9a-f]{40,64}$/

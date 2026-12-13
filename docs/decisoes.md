@@ -839,3 +839,51 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
   enviado" sem envio. Todos corrigidos, cada um com o teste que mostrava a falha. Contraste
   medido nos dois temas: a lista, 15,56:1; a linha de dose e os avisos de erro, 6,54:1 no
   claro e 8,08:1 no escuro.
+
+## D29 — Regra de segurança da página (CSP)
+
+- **Data:** 2026-12-13. **Aprovou:** Bruno ("Sim, adicione").
+- **Decisão:** o site publicado traz, no topo da página, uma regra do navegador
+  (Content-Security-Policy). Tudo o que a página carrega vem do próprio endereço. Conexão em
+  segundo plano só sai para o próprio endereço e para o repositório de dados
+  (`api.github.com/repos/dev-bfam/aurora-dados`), não para o resto do GitHub. Fica sem
+  plug-in, sem envio de formulário e sem troca do endereço-base. A regra está em
+  `src/csp.ts` e entra só no build de publicação: no modo de desenvolvimento, ela
+  atrapalharia o recarregamento automático. A publicação para se a regra não estiver na
+  página montada.
+- **Por quê:** a chave da sincronização fica no aparelho (D28). Sem a regra, um script estranho
+  na página mandaria a chave para fora numa conexão em segundo plano, sem nada aparecer na tela.
+  Liberar o GitHub inteiro não bastava: daria para guardar a chave num gist da conta de outra
+  pessoa sem sair de `api.github.com`. Por isso a conexão fica presa ao caminho do
+  repositório de dados.
+- **O que a regra não resolve:**
+  - **Navegação.** Nenhum navegador tem regra para limitar a troca de página. Um script
+    estranho ainda poderia levar a chave mudando o endereço da página ou abrindo uma janela,
+    e isso é visível para quem estiver usando. A regra estreita a saída, mas não fecha.
+  - **Dependência adulterada.** Ela entra no mesmo arquivo do app e roda como se fosse o app,
+    e a regra não a distingue. Contra isso valem as duas semanas de atraso nas atualizações
+    (D11) e a chave que só alcança os dados.
+  - **O mesmo endereço.** "Próprio endereço" é `dev-bfam.github.io`, o mesmo de todos os sites
+    da conta. Outro site ali leria a chave direto do aparelho, sem conexão nenhuma: continua
+    valendo o aviso da D26 e da D28.
+  - **Limites da regra dentro da página.** A regra vai na página, e não no servidor, porque o
+    GitHub Pages não deixa mudar o que o servidor manda. Assim, ela não impede que outro site
+    mostre o Aurora dentro de um quadro, nem avisa quando bloqueia algo.
+- **Alternativas:**
+  - Mandar a regra pelo servidor, o que cobre também os quadros. Isso pede outra hospedagem, ou
+    um domínio próprio atrás de um serviço que mude o que o servidor manda; fica para quando o
+    Aurora tiver domínio próprio.
+  - Liberar `api.github.com` inteiro, que era a primeira versão. A revisão mostrou o caminho
+    pelo gist, e a versão foi trocada.
+- **Conferido:**
+  - O teste exige a regra exata: qualquer mudança nela falha.
+  - Na tela, com o site montado: nenhuma violação ao abrir nem nas 29 telas da bateria, nas 7
+    larguras. O repositório de dados e o arquivo dele ficam liberados. Ficam bloqueados os
+    gists, o repositório do app, um nome parecido (`aurora-dados-x`), outro endereço e
+    script escrito na página. Os botões coloridos mantêm a cor, e o app continua abrindo sem
+    internet.
+  - O GitHub não resolve caminho com barra codificada para outro lugar: `aurora-dados/..%2F..`
+    dá 404.
+  - Revisão independente: 6 pontos. Foi corrigido o caminho pelo gist, a promessa exagerada no
+    texto, o teste frouxo, a conferência na publicação, o aviso do Vite e as linhas repetidas.
+    O ponto do mesmo endereço já estava registrado.
