@@ -13,9 +13,10 @@ marcado quando está no ar e foi conferido contra o original.
 | Minhas (`MINHAS`): 68 textos prontos e 15 receitas no formato de adulto | 83, em 37 categorias | no ar; falta a usuária conferir |
 | Trocas rápidas em Minhas: GECA pediátrico (ondansetrona → bromoprida) e IVAS pediátrico (cetoprofeno → predisim) | 2 | no ar (D20); texto conferido por teste |
 | Minhas pediátricas: o original refaz o texto pelo peso digitado antes de copiar | 15 textos com campo de peso, 12 remédios com regra | no ar (D20); conferido contra o original em 8.092 combinações de texto e peso |
-| Editar o texto de uma receita das Minhas antes de copiar ou imprimir, sem salvar | 1 | a migrar |
-| Mapa de CID (`CID_MAP`) | 15 grupos | a migrar |
-| Protocolos de insulina (`INSULINA_PROTOCOLOS`) | a contar | a migrar |
+| Editar o texto de uma receita das Minhas antes de copiar ou imprimir, sem salvar | 1 | no ar (D22) |
+| Lista de CID-10 do atestado (`CID_DB`) | 322 códigos | no ar (D21) |
+| Mapa de CID por categoria (`CID_MAP`), que preenche o atestado junto da receita | 25 categorias | no ar (D22) |
+| Protocolos de insulina (`INSULINA_PROTOCOLOS`) | 3 protocolos, 7 faixas cada | no ar (D23) |
 
 ## Calculadoras
 
@@ -54,17 +55,23 @@ original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revi
 
 | Ferramenta | Situação |
 |---|---|
-| Montar receita a partir de itens marcados, copiar e imprimir | a migrar |
-| Prescrição hospitalar (internação) | a migrar |
-| Atestado médico (nome, CPF, CID, dias) | a migrar, na aba Documentos; nada do paciente é guardado (D18) |
+| Imprimir uma receita (Minhas e a parte "para casa" das de adulto), com atestado junto | no ar (D22) |
+| Juntar receitas inteiras num texto só para copiar ou imprimir ("prescrição combinada") | a migrar |
+| Prescrição hospitalar (internação) | no ar, na aba Documentos (D23), com a busca de medicação (D24); salvar itens para as próximas entra com o editor (etapa 2) |
+| Atestado médico (nome, CPF, CID, dias) | no ar, na aba Documentos (D21); nada do paciente é guardado (D18) |
 | Exame físico: textos "Simples" e "Completa" e o gerador "Cirurgia" | no ar, na tela Plantão (D17); o texto gerado conferido por teste |
 | Modelos de anamnese criados pela usuária | a migrar; entra no editor (etapa 2) |
 | Modelos de conduta da usuária | a migrar; entra no editor (etapa 2) |
-| Perfil do médico para o cabeçalho impresso | a migrar; fica só no aparelho |
+| Perfil do médico para o cabeçalho impresso | no ar, na aba Mais (D21); fica só no aparelho |
+| Tema escuro ou claro | no ar, na aba Mais (D21); fica só no aparelho |
 | Histórico das últimas receitas | fica de fora: nada do atendimento é guardado (D18) |
 | Atalhos de doença no topo da lista (`diag-bar`) | no ar: as categorias viraram botões à vista (D17) |
-| Favoritos e ordem das categorias | a migrar |
-| Busca de medicamento em fontes externas (Whitebook, WeMEDS, Bulário ANVISA, Medscape, Drugs.com, Google) | a migrar |
+| Favoritos | no ar, em todas as listas de receitas (D24); ficam guardados no aparelho |
+| Ordem das categorias e dos escores (arrastar) | entra com o editor (etapa 2) |
+| Busca de medicação no banco do app (`buscarMed`) | no ar, na lupa do topo e no "Buscar med" da prescrição hospitalar (D24) |
+| Busca de medicação em fontes externas (Whitebook, WeMeds, Bulário Anvisa, Medscape, Google) | no ar, na mesma janela (D24). O endereço do Drugs.com existia no código do original, mas sem botão; ficou de fora |
+| Atalhos de teclado: "/" vai para a busca, Esc limpa a busca, Alt+1 a Alt+5 trocam de seção | no ar (D24) |
+| Atalho "T" para trocar o tema | fica de fora (D24): uma tecla sem querer mudaria a tela inteira; o tema fica em Mais |
 
 ## Para a usuária revisar: pediatria
 
@@ -122,7 +129,7 @@ continuam os dela.
 | Rockall | "FC ≥100 ou PAS <100" valia 1, e choque só com as duas juntas valia 2 | Sem choque 0; FC ≥100 com PAS ≥100 vale 1; PAS <100 vale 2, como no instrumento | Nada; é só para ela saber |
 | CHA₂DS₂-VASc | As duas faixas de idade podiam ser marcadas juntas | Idade é uma escolha só | Nada; é só para ela saber |
 | Abertura dos escores | Antes de mexer, mostrava "0 pontos" sem faixa | Nos escores de escolha (NEWS2, Glasgow, Child-Pugh, CIWA-Ar, Rockall, idade no CHA₂DS₂-VASc), nada vem marcado e o total só sai com tudo respondido. Nos de marcar, o total sai desde o início | Nada; é só para ela saber |
-| Ordem dos escores | Dava para arrastar e mudar a ordem | Ordem fixa por enquanto; volta junto com os favoritos | Nada |
+| Ordem dos escores | Dava para arrastar e mudar a ordem | Ordem fixa por enquanto; volta com o editor (etapa 2) | Nada |
 
 Estes vêm iguais ao original; o revisor do Aurora levantou a dúvida, e só ela decide:
 
@@ -179,6 +186,35 @@ cetoprofeno por predisim" (no original eram em maiúsculas, e o botão trocava d
 quando ligado; aqui o nome fica e o botão fica marcado), "Esta receita não tem
 cálculo automático pelo peso." e "Acima de 40 kg, confira cada dose: nestas contas, só a
 dipirona tem dose máxima."
+
+## Rótulos novos dos Documentos e de Mais, para aprovar
+
+Os rótulos do formulário são os do original. São novos: "Nada do paciente fica guardado:
+ao fechar o app, o formulário some."; "Escolhendo da lista, na folha sai só o código.";
+"Informe os dias: um número inteiro de 1 a 365."; "Informe uma data de início válida."; "A
+assinatura e o cabeçalho vêm do perfil do médico, ainda vazio." com o link "Preencher em
+Mais"; "Aparece no que for impresso. Fica salvo só neste aparelho."; "Tema", "Escuro" e
+"Claro"; e, no peso das Minhas, "Peso inválido: use um número de 1 a 200."
+
+Na impressão da receita, os rótulos da janela são os do original ("Nome do paciente",
+"Prescrição — edite se precisar", "Gerar atestado médico junto", "Dias de afastamento",
+"CID-10 (opcional)", "Cancelar" e "Imprimir"). São novos: o título "Imprimir receita" com o
+nome da receita embaixo, e, na receita aberta, "Descartar edição" e "Texto editado, só
+para esta vez".
+
+Na prescrição hospitalar, os textos, as listas e os exemplos dentro dos campos são os do
+original, sem os emojis. Os exemplos que pareciam um valor já preenchido ("500", "6" e
+"70", no volume, no tempo e no peso) ficaram de fora. São novos: as abas "Atestado" e
+"Prescrição hospitalar"; "Dieta, escrita livremente"; "Protocolo"; "Aditivos"; "Remover"
+no lugar do "✕"; e "Nenhuma prescrição preenchida." (no original era uma janela de
+alerta).
+
+Na busca de medicação, os textos são os do original, incluindo o exemplo dentro do campo.
+São novos: o nome do campo, "Medicação"; a contagem "N resultados"; "Fechar" no lugar do
+"✕"; e "Copiar" e "Inserir", que no original eram "copiar" e "+ inserir". Nos favoritos, a
+categoria se chama "Favoritos", como no original, sem a estrela; é novo o aviso da lista
+vazia, "Nenhuma favorita nesta lista ainda. Toque na estrela ao lado de uma receita para
+marcá-la."
 
 ## Fica de fora, de propósito
 

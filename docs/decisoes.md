@@ -332,15 +332,190 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
   - O GECA pediátrico e o IVAS pediátrico ganham o botão de troca do original:
     ondansetrona por bromoprida e cetoprofeno por predisim.
   - As contas são as do original (D14), com correções no texto gerado, todas na lista de
-    revisão do levantamento. O peso precisa ser de pelo menos 1 kg, e acima de 40 kg
-    aparece um aviso para conferir cada dose, porque só a dipirona tem dose máxima. A mais séria: "TOMAR 12 GOTAS POR KG", que dá para
-    ler como 12 gotas vezes o peso, vira "TOMAR 12 GOTAS". E a receita de Bactrim com
-    frasco de 400 + 80 mg/5 ml deixa de ser recalculada, porque a conta do original é a
-    do frasco de 200 + 40 e daria o dobro da dose.
+    revisão do levantamento. A mais séria: "TOMAR 12 GOTAS POR KG", que dá para ler como
+    12 gotas vezes o peso, vira "TOMAR 12 GOTAS". E a receita de Bactrim com frasco de
+    400 + 80 mg/5 ml deixa de ser recalculada, porque a conta do original é a do frasco
+    de 200 + 40 e daria o dobro da dose.
+  - O peso precisa ser de pelo menos 1 kg. Acima de 40 kg aparece um aviso para conferir
+    cada dose, porque só a dipirona tem dose máxima.
 - **Por quê:** é o que ela já usa na UPA. Um texto de dose ambíguo, num papel que vai
   para a mão da família, é o tipo de erro que o app não pode introduzir.
 - **Conferido:** teste com as saídas de cada caso, e uma comparação com a conta do
   original em 8.092 combinações de texto e peso. Só as correções de propósito diferem.
+  Uma revisão independente do código achou o aviso de "sem cálculo" aparecendo quando a
+  dose calculada coincidia com a do texto; foi corrigido, e os pontos clínicos dela
+  foram para a lista de revisão.
 - **Alternativas:** um peso só para a lista inteira, como na Pediatria. Descartada pelo
   risco de recalcular uma receita de adulto.
 - **Perde-se:** digitar o peso de novo em cada receita aberta.
+
+## D21 — Perfil do médico, tema e atestado
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("siga" para o resto da etapa 1).
+- **Decisão:**
+  - A aba Mais tem o perfil do médico (nome, CRM, cidade e cabeçalho) e a escolha entre
+    tema escuro e claro (D7). Os dois ficam salvos só neste aparelho. São os únicos dados
+    que o app guarda, e são da médica, não do paciente (D18). (Depois, a D24 acrescentou os
+    favoritos, que também são dela.)
+  - O perfil começa vazio. O original já vinha preenchido com uma prefeitura, uma cidade
+    e o nome de um médico reais; aqui nenhuma instituição vem pronta, e o cabeçalho é o
+    que ela digitar.
+  - A aba Documentos tem o atestado do original: nome, CPF, dias de afastamento, CID-10,
+    data de início e observação. A data abre no dia de hoje. O formulário fica na memória
+    enquanto o app está aberto e some ao fechar.
+  - O CID se busca por código ou nome na lista do original (322 códigos). Escolhido da
+    lista, a folha leva só o código, como no original.
+  - A folha impressa é montada pelo próprio app, com o arranjo do original: cabeçalho,
+    título, texto do afastamento, CID, observação, cidade e data, e a assinatura com nome
+    e CRM do perfil.
+- **Por quê:** o atestado é o documento mais pedido no plantão depois da receita. O
+  perfil evita digitar nome e CRM a cada folha, e ficar só no aparelho mantém fora do
+  repositório público qualquer dado pessoal.
+- **Conferido:** teste das datas (virada de mês e de ano), dos dias aceitos (1 a 365) e
+  de um perfil corrompido no aparelho. Na tela, um nome digitado como código de página
+  sai na folha como texto, sem virar imagem nem script.
+  Uma revisão independente achou, e foi corrigido: a folha do paciente anterior ficava
+  pronta para um Ctrl+P comum quando o navegador não avisava o fim da impressão; o app
+  ficava em branco se o navegador bloqueasse o armazenamento; o espaçamento e o negrito
+  dos dias diferiam do original; o ano "26" virava 1926; e o erro de um campo não sumia
+  ao corrigir. A tela impressa sem folha sai nas cores do tema claro.
+- **Alternativas:** imprimir por uma janela separada, com a folha montada em texto, como
+  o original faz. Descartada: o que a médica digita poderia virar código na página.
+- **Perde-se:** os três seletores de dia, mês e ano do original viram o campo de data do
+  aparelho, que muda de aparência de um celular para outro.
+
+## D22 — Imprimir receita, com atestado junto, e editar antes de copiar
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("siga" para o resto da etapa 1).
+- **Decisão:**
+  - As receitas das Minhas e a parte "Receita para casa" das de adulto ganham o botão
+    "Imprimir", como no original. Ele abre uma janela com o nome do paciente, o texto da
+    receita para editar e a opção "Gerar atestado médico junto", com os dias e o CID.
+  - O CID vem preenchido: o da própria receita ou, se ela não tiver, o da categoria,
+    pelo mapa do original (25 categorias).
+  - A receita sai no receituário com o cabeçalho, o nome e o CRM do perfil (D21), sem
+    logotipo. Receita e atestado saem numa impressão só, o atestado em página própria. O
+    original abria duas janelas de impressão seguidas.
+  - As receitas das Minhas ganham o "Editar" do original: o texto vira uma caixa editável,
+    e o que for copiado ou impresso sai editado. "Descartar edição" volta ao texto da
+    receita. Nada da edição é salvo; salvar uma receita nova fica para o editor (etapa 2).
+  - O nome do paciente, o texto editado, os dias e o CID somem ao fechar a janela (D18).
+- **Por quê:** imprimir a receita com o atestado no mesmo gesto é o que ela faz no fim de
+  cada atendimento. Uma impressão só evita a segunda janela, que o celular às vezes
+  bloqueia.
+- **Conferido:** teste do CID por categoria; na tela, o texto com peso, troca e edição
+  chega igual à folha; dias inválidos mostram erro e não imprimem; um nome digitado como
+  código de página sai como texto (no original, o nome do paciente entrava na folha sem
+  esse cuidado); e o aparelho só guarda o perfil e o tema.
+- **Alternativas:** imprimir a receita e perguntar depois se quer o atestado, como uma das
+  rotas do original. Descartada: são duas janelas e dois toques a mais.
+- **Perde-se:** o logotipo da unidade no receituário. Ele é de uma instituição real, e o
+  repositório é público.
+- **Revisão independente (2026-12-12), corrigido:**
+  - As folhas saíam com o espaço entre linhas maior que o do original; agora usam o
+    espaçamento normal do navegador, como ele.
+  - Uma data de início escolhida no atestado voltava para hoje ao sair da aba e voltar.
+    Agora só a data que ninguém mexeu acompanha o dia.
+  - "Dias de afastamento" aceitava "1e1" como 10 dias. Agora só aceita algarismos.
+  - Enter num campo do atestado, ou na janela de imprimir receita, imprimia na hora.
+    Agora só o botão imprime.
+  - Erro antigo dos dias voltava ao desmarcar e marcar o atestado; o foco da janela vai ao
+    nome do paciente por escolha, não por acaso; "Editar" leva o cursor para o texto; e o
+    aviso acima de 40 kg continua à vista durante a edição.
+  - Ficou como está, de propósito: "Imprimir" leva os mesmos itens que "Copiar", ou seja,
+    os marcados ou, sem marcar nada, todos. No original, imprimir levava sempre todos.
+    A folha impressa fica na memória até o navegador avisar que terminou de imprimir, e
+    nunca é gravada.
+
+## D23 — Prescrição hospitalar (internação)
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("siga" para o resto da etapa 1).
+- **Decisão:**
+  - A aba Documentos ganha a prescrição hospitalar do original, ao lado do atestado: dados
+    do paciente, dieta, hidratação com o gotejo calculado, medicações principais,
+    antibióticos, dextro com esquema de insulina, cuidados de enfermagem, exames e itens
+    adicionais. As listas, os textos e a ordem das linhas na folha são os do original.
+  - Os três esquemas de insulina (conservador, intensivo e hospitalar padrão) vêm como no
+    original e se editam faixa a faixa, com "Restaurar protocolo".
+  - A folha sai deitada, com a tabela numerada, a coluna de hora e 8 linhas em branco
+    para completar à mão, e o cabeçalho, o nome e o CRM do perfil (D21).
+  - Fica de fora o cabeçalho pronto de um hospital real que o original oferecia. A busca
+    de medicamento dentro da prescrição entrou com a busca externa (D24), e salvar itens
+    para as próximas prescrições entra com o editor (etapa 2).
+  - Os campos de texto longo crescem com o texto, para a posologia inteira caber à vista
+    no celular.
+- **Por quê:** é o documento que ela monta quando um paciente fica internado, e o mais
+  longo de escrever à mão.
+- **Conferido:** teste das linhas geradas (padrão, hidratação com gotejo, dieta livre,
+  insulina, exames, remédios desmarcados); na tela, a folha com o texto de cada seção e
+  um nome digitado como código saindo como texto; e a bateria de larguras.
+- **Alternativas:** guardar a prescrição para reaproveitar no dia seguinte. Descartada:
+  seria dado de paciente guardado (D18).
+- **Perde-se:** os emojis dos botões do original.
+- **Revisão independente (2026-12-12):** as linhas geradas foram comparadas com as do
+  original em 20 mil combinações de formulário, e só diferem nos dois pontos de propósito:
+  a hidratação precisa de volume e tempo, e remédio principal sem texto não vira linha.
+  Corrigido: tempo com vírgula ("1,5") dava o gotejo errado na folha; agora a conta lê a
+  vírgula, e o que não é número não gera hidratação. Enter num campo imprimia; agora só o
+  botão imprime. Ao remover o último item de uma lista, o foco ia para o topo da página;
+  agora vai para o item vizinho ou para o primeiro botão de acrescentar. Também entraram
+  os exemplos dentro dos campos e a frase "Tudo editável. Edite valores antes de
+  imprimir.", como no original.
+
+## D24 — Favoritos, busca de medicação e atalhos de teclado
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("siga" para o resto da etapa 1).
+- **Decisão:**
+  - Cada receita ganha uma estrela. A categoria "Favoritos" mostra só as marcadas, e nas
+    outras as favoritas vêm primeiro, como no original. A estrela vale em todas as listas;
+    no original, só nas de adulto.
+  - Os favoritos ficam guardados no aparelho, como o perfil e o tema. O original os perdia
+    ao recarregar a página. O que se guarda é só o código de cada receita marcada, nada do
+    atendimento (D18).
+  - A busca de medicação do original abre pela lupa do topo, de qualquer tela, e pelo
+    "Buscar med" dos antibióticos e dos itens adicionais da prescrição hospitalar, onde
+    "Inserir" põe o resultado na lista. Ela procura nas receitas do app, sem internet, e
+    mostra até 40 resultados, primeiro os que têm o termo no nome.
+  - Os botões de Whitebook, WeMeds, Bulário Anvisa, Medscape e Google abrem a busca do site
+    numa aba nova, levando só o que ela digitou. Enter abre o Whitebook, como no original.
+  - Atalhos do original: "/" vai para a busca de receitas, Esc limpa a busca, Alt+1 a
+    Alt+5 trocam de seção. Alt só vale com os números de cima do teclado, para não
+    atrapalhar quem digita acento com Alt e o teclado numérico.
+  - Arrastar para mudar a ordem das categorias e dos escores entra com o editor (etapa 2),
+    que é onde ela vai personalizar o app.
+- **Por quê:** no plantão ela volta sempre às mesmas receitas, e a dose que não está no app
+  ela confere num desses sites. Os atalhos servem quando ela usa o computador da unidade.
+- **Segurança:** o que vai para o site externo é só o termo que ela digitou e mandou
+  abrir. A aba nova não recebe acesso à página do Aurora (`noopener`) nem o endereço de
+  onde veio (`noreferrer`).
+- **Conferido:** testes da busca (acento, todas as palavras, prioridade pelo nome, texto
+  copiado, endereço codificado) e dos favoritos (marcar, desmarcar, valor estragado no
+  aparelho, favoritas primeiro); na tela, a estrela, o filtro, o foco que fica na estrela,
+  os atalhos, a inserção na prescrição; a bateria de larguras; e o contraste da estrela,
+  no mínimo 5,38 no tema claro.
+- **Alternativas:** não guardar os favoritos, como o original. Descartada: marcar de novo a
+  cada abertura tira o sentido de marcar.
+- **Perde-se:**
+  - o atalho "T" do original, que trocava o tema com uma letra só. Fica de fora porque uma
+    tecla apertada sem querer muda a tela inteira; o tema continua em Mais;
+  - os itens salvos da prescrição hospitalar, que o original também procurava na busca;
+    entram com o editor (etapa 2);
+  - o termo da busca guardado entre uma abertura e outra: a janela abre sempre vazia.
+- **Revisão independente (2026-12-12), corrigido:**
+  - Volume escrito "1.000" era lido como 1 ml, e a folha saía com 0 gts/min. Agora o ponto
+    de milhar vale, e uma conta que dá zero não vai para a folha.
+  - A busca incluía 15 receitas das Minhas que o original não procurava, e "Crise
+    hipertensiva" aparecia duas vezes. Agora cobre o mesmo que o original: 279 itens.
+  - Tirar a estrela dentro de "Favoritos" jogava o foco para o topo da página; agora ele
+    vai para a estrela vizinha ou para "Limpar busca e categoria".
+  - No Mac, Option com um número, dentro de um campo, trocava de seção e perdia o
+    caractere; agora o atalho só vale quando a tecla é mesmo o número, como no original.
+    No teclado sem a tecla "/", AltGr+Q passa a abrir a busca.
+  - Os botões "Copiar" e "Inserir" de cada resultado dizem de qual remédio são, para
+    quem usa leitor de tela, e o aviso de busca vazia é lido em voz alta.
+  - Com o app aberto em duas janelas, a estrela marcada numa podia apagar a da outra;
+    agora as duas se atualizam.
+  - Achado no teste final: a janela só sumia quando o navegador avisava que tinha fechado.
+    Num teste esse aviso não chegou, e a lupa não abria a busca de novo. Agora "Fechar",
+    "Cancelar", "Imprimir", "Inserir" e Esc tiram a janela na hora, e o foco volta ao
+    botão que a abriu.

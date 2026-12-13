@@ -12,17 +12,20 @@ e no computador, também sem internet.
   as categorias em botões e cada receita abrindo no lugar (D17). Nada de paciente é
   guardado (D18). Os botões ganharam as cores do original, em pastel (D19). As receitas
   pediátricas das Minhas refazem a dose pelo peso, e o GECA e o IVAS pediátricos têm o
-  botão de troca de remédio (D20). Antes, no mesmo dia, entraram os 13 escores e a cor
-  das categorias (D15, D16). Tudo se soma às 19 calculadoras e às 171 receitas (Minhas
-  83, Adulto 41, Pediatria 47), que já tinham:
+  botão de troca de remédio (D20). A aba Documentos tem o atestado, e a aba Mais, o
+  perfil do médico e o tema (D21). As receitas se imprimem com atestado junto e se
+  editam antes de copiar (D22), e a prescrição hospitalar está em Documentos (D23). Por
+  fim, entraram os favoritos, a busca de medicação no app e nos sites de consulta, e os
+  atalhos de teclado (D24). Antes, no mesmo dia, entraram os 13 escores e a cor das
+  categorias (D15, D16). Tudo se soma às 19 calculadoras e às 171 receitas (Minhas 83,
+  Adulto 41, Pediatria 47), que já tinham:
   - busca que ignora acento;
   - dose de pediatria pelo peso;
   - cópia no formato do original.
 - **Próximo passo:** o resto da etapa 1:
-  - Documentos: perfil do médico, atestado com busca de CID, impressão de receita e
-    prescrição hospitalar com os protocolos de insulina;
-  - favoritos, busca externa de medicamentos e atalho de busca;
-  - depois, o editor de receitas (etapa 2).
+  - juntar receitas inteiras num texto só ("prescrição combinada"), o último item da
+    etapa 1;
+  - depois, o editor de receitas (etapa 2), com a ordem das categorias e dos escores.
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.

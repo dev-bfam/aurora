@@ -1,0 +1,1290 @@
+[
+ {
+  "code": "A09",
+  "name": "Diarreia e gastroenterite (GECA)"
+ },
+ {
+  "code": "A90",
+  "name": "Dengue clássica"
+ },
+ {
+  "code": "A91",
+  "name": "Dengue hemorrágica"
+ },
+ {
+  "code": "B00",
+  "name": "Herpes simples"
+ },
+ {
+  "code": "B01",
+  "name": "Varicela (catapora)"
+ },
+ {
+  "code": "B02",
+  "name": "Herpes zoster"
+ },
+ {
+  "code": "B05",
+  "name": "Sarampo"
+ },
+ {
+  "code": "B06",
+  "name": "Rubéola"
+ },
+ {
+  "code": "B26",
+  "name": "Caxumba"
+ },
+ {
+  "code": "B27",
+  "name": "Mononucleose"
+ },
+ {
+  "code": "B35",
+  "name": "Dermatofitose (micose)"
+ },
+ {
+  "code": "B37",
+  "name": "Candidíase"
+ },
+ {
+  "code": "B86",
+  "name": "Escabiose (sarna)"
+ },
+ {
+  "code": "E10",
+  "name": "Diabetes tipo 1"
+ },
+ {
+  "code": "E11",
+  "name": "Diabetes tipo 2"
+ },
+ {
+  "code": "E78",
+  "name": "Dislipidemia"
+ },
+ {
+  "code": "E86",
+  "name": "Depleção de volume / desidratação"
+ },
+ {
+  "code": "E87",
+  "name": "Distúrbio eletrolítico"
+ },
+ {
+  "code": "F32",
+  "name": "Episódio depressivo"
+ },
+ {
+  "code": "F41.0",
+  "name": "Transtorno de pânico"
+ },
+ {
+  "code": "F41.1",
+  "name": "Transtorno de ansiedade generalizada (TAG)"
+ },
+ {
+  "code": "F43",
+  "name": "Reação ao estresse grave"
+ },
+ {
+  "code": "F51",
+  "name": "Insônia não orgânica"
+ },
+ {
+  "code": "G40",
+  "name": "Epilepsia"
+ },
+ {
+  "code": "G43",
+  "name": "Enxaqueca / migrânea"
+ },
+ {
+  "code": "G44",
+  "name": "Outras cefaleias"
+ },
+ {
+  "code": "G45",
+  "name": "AIT (ataque isquêmico transitório)"
+ },
+ {
+  "code": "G50",
+  "name": "Nevralgia do trigêmeo"
+ },
+ {
+  "code": "H00.0",
+  "name": "Hordéolo (terçol)"
+ },
+ {
+  "code": "H10",
+  "name": "Conjuntivite"
+ },
+ {
+  "code": "H16",
+  "name": "Ceratite"
+ },
+ {
+  "code": "H66",
+  "name": "Otite média"
+ },
+ {
+  "code": "H66.9",
+  "name": "Otite média não especificada"
+ },
+ {
+  "code": "H81.1",
+  "name": "VPPB (vertigem postural)"
+ },
+ {
+  "code": "H81.3",
+  "name": "Vertigem (outras)"
+ },
+ {
+  "code": "I10",
+  "name": "Hipertensão arterial sistêmica (HAS)"
+ },
+ {
+  "code": "I20",
+  "name": "Angina pectoris"
+ },
+ {
+  "code": "I21",
+  "name": "Infarto agudo do miocárdio (IAM)"
+ },
+ {
+  "code": "I50",
+  "name": "Insuficiência cardíaca"
+ },
+ {
+  "code": "I63",
+  "name": "Infarto cerebral"
+ },
+ {
+  "code": "I64",
+  "name": "AVC não especificado"
+ },
+ {
+  "code": "I80",
+  "name": "Tromboflebite"
+ },
+ {
+  "code": "I84",
+  "name": "Hemorroidas"
+ },
+ {
+  "code": "I95",
+  "name": "Hipotensão"
+ },
+ {
+  "code": "J00",
+  "name": "Nasofaringite aguda (resfriado comum)"
+ },
+ {
+  "code": "J01",
+  "name": "Sinusite aguda"
+ },
+ {
+  "code": "J02",
+  "name": "Faringite aguda"
+ },
+ {
+  "code": "J03",
+  "name": "Amigdalite aguda"
+ },
+ {
+  "code": "J04",
+  "name": "Laringotraqueíte"
+ },
+ {
+  "code": "J05",
+  "name": "Crupe (laringite obstrutiva)"
+ },
+ {
+  "code": "J06",
+  "name": "IVAS"
+ },
+ {
+  "code": "J06.9",
+  "name": "IVAS não especificada"
+ },
+ {
+  "code": "J11",
+  "name": "Influenza (gripe)"
+ },
+ {
+  "code": "J18",
+  "name": "Pneumonia"
+ },
+ {
+  "code": "J20",
+  "name": "Bronquite aguda"
+ },
+ {
+  "code": "J21",
+  "name": "Bronquiolite aguda"
+ },
+ {
+  "code": "J30",
+  "name": "Rinite alérgica"
+ },
+ {
+  "code": "J44",
+  "name": "DPOC"
+ },
+ {
+  "code": "J45",
+  "name": "Asma"
+ },
+ {
+  "code": "K04",
+  "name": "Doenças da polpa dentária"
+ },
+ {
+  "code": "K21",
+  "name": "DRGE (refluxo)"
+ },
+ {
+  "code": "K25",
+  "name": "Úlcera gástrica"
+ },
+ {
+  "code": "K29",
+  "name": "Gastrite / duodenite"
+ },
+ {
+  "code": "K30",
+  "name": "Dispepsia"
+ },
+ {
+  "code": "K35",
+  "name": "Apendicite aguda"
+ },
+ {
+  "code": "K40",
+  "name": "Hérnia inguinal"
+ },
+ {
+  "code": "K52",
+  "name": "Gastroenterite não infecciosa"
+ },
+ {
+  "code": "K57",
+  "name": "Diverticulose"
+ },
+ {
+  "code": "K59",
+  "name": "Constipação / transtornos funcionais"
+ },
+ {
+  "code": "K80",
+  "name": "Colelitíase"
+ },
+ {
+  "code": "K85",
+  "name": "Pancreatite aguda"
+ },
+ {
+  "code": "L01",
+  "name": "Impetigo"
+ },
+ {
+  "code": "L02",
+  "name": "Abscesso / furúnculo"
+ },
+ {
+  "code": "L03",
+  "name": "Celulite (erisipela)"
+ },
+ {
+  "code": "L20",
+  "name": "Dermatite atópica"
+ },
+ {
+  "code": "L23",
+  "name": "Dermatite alérgica de contato"
+ },
+ {
+  "code": "L29",
+  "name": "Prurido"
+ },
+ {
+  "code": "L30",
+  "name": "Outras dermatites"
+ },
+ {
+  "code": "L50",
+  "name": "Urticária"
+ },
+ {
+  "code": "M10",
+  "name": "Gota"
+ },
+ {
+  "code": "M25.5",
+  "name": "Dor articular"
+ },
+ {
+  "code": "M54",
+  "name": "Dorsalgia"
+ },
+ {
+  "code": "M54.5",
+  "name": "Lombalgia"
+ },
+ {
+  "code": "M62",
+  "name": "Transtornos musculares"
+ },
+ {
+  "code": "M79",
+  "name": "Reumatismo / dor em tecidos moles"
+ },
+ {
+  "code": "N10",
+  "name": "Pielonefrite aguda"
+ },
+ {
+  "code": "N18",
+  "name": "Doença renal crônica"
+ },
+ {
+  "code": "N20",
+  "name": "Litíase renal / ureteral"
+ },
+ {
+  "code": "N23",
+  "name": "Cólica nefrética"
+ },
+ {
+  "code": "N30",
+  "name": "Cistite"
+ },
+ {
+  "code": "N39.0",
+  "name": "ITU (infecção urinária)"
+ },
+ {
+  "code": "N76",
+  "name": "Vulvovaginite"
+ },
+ {
+  "code": "N92",
+  "name": "Menstruação excessiva"
+ },
+ {
+  "code": "N94",
+  "name": "Dismenorreia"
+ },
+ {
+  "code": "N94.6",
+  "name": "Dismenorreia não especificada"
+ },
+ {
+  "code": "N95",
+  "name": "Climatério / menopausa"
+ },
+ {
+  "code": "O20",
+  "name": "Hemorragia no início da gravidez"
+ },
+ {
+  "code": "O21",
+  "name": "Hiperêmese gravídica"
+ },
+ {
+  "code": "R05",
+  "name": "Tosse"
+ },
+ {
+  "code": "R06",
+  "name": "Dispneia"
+ },
+ {
+  "code": "R10",
+  "name": "Dor abdominal"
+ },
+ {
+  "code": "R11",
+  "name": "Náusea e vômitos"
+ },
+ {
+  "code": "R17",
+  "name": "Icterícia"
+ },
+ {
+  "code": "R21",
+  "name": "Eritema / exantema"
+ },
+ {
+  "code": "R30",
+  "name": "Disúria"
+ },
+ {
+  "code": "R31",
+  "name": "Hematúria"
+ },
+ {
+  "code": "R50",
+  "name": "Febre"
+ },
+ {
+  "code": "R51",
+  "name": "Cefaleia"
+ },
+ {
+  "code": "R52",
+  "name": "Dor não classificada"
+ },
+ {
+  "code": "R55",
+  "name": "Síncope / lipotimia"
+ },
+ {
+  "code": "R56",
+  "name": "Convulsões"
+ },
+ {
+  "code": "R60",
+  "name": "Edema"
+ },
+ {
+  "code": "R73",
+  "name": "Hiperglicemia"
+ },
+ {
+  "code": "S00",
+  "name": "Trauma superficial da cabeça"
+ },
+ {
+  "code": "S01",
+  "name": "Ferimento na cabeça"
+ },
+ {
+  "code": "S06",
+  "name": "TCE"
+ },
+ {
+  "code": "S20",
+  "name": "Trauma superficial do tórax"
+ },
+ {
+  "code": "S40",
+  "name": "Trauma superficial ombro/braço"
+ },
+ {
+  "code": "S51",
+  "name": "Ferimento do antebraço"
+ },
+ {
+  "code": "S60",
+  "name": "Trauma superficial punho/mão"
+ },
+ {
+  "code": "S61",
+  "name": "Ferimento punho/mão"
+ },
+ {
+  "code": "S70",
+  "name": "Trauma superficial quadril/coxa"
+ },
+ {
+  "code": "S80",
+  "name": "Trauma superficial perna"
+ },
+ {
+  "code": "S81",
+  "name": "Ferimento perna"
+ },
+ {
+  "code": "S90",
+  "name": "Trauma superficial tornozelo/pé"
+ },
+ {
+  "code": "S93",
+  "name": "Entorse de tornozelo/pé"
+ },
+ {
+  "code": "T14",
+  "name": "Traumatismo não especificado"
+ },
+ {
+  "code": "T14.1",
+  "name": "Ferimento aberto não especificado"
+ },
+ {
+  "code": "T78.4",
+  "name": "Alergia não especificada"
+ },
+ {
+  "code": "Z00",
+  "name": "Exame médico geral"
+ },
+ {
+  "code": "Z34",
+  "name": "Supervisão de gravidez normal"
+ },
+ {
+  "code": "Z51",
+  "name": "Outros cuidados médicos"
+ },
+ {
+  "code": "A04",
+  "name": "Outras infecções intestinais bacterianas"
+ },
+ {
+  "code": "A08",
+  "name": "Gastroenterite viral"
+ },
+ {
+  "code": "A15",
+  "name": "Tuberculose respiratória"
+ },
+ {
+  "code": "A37",
+  "name": "Coqueluche"
+ },
+ {
+  "code": "A38",
+  "name": "Escarlatina"
+ },
+ {
+  "code": "A46",
+  "name": "Erisipela"
+ },
+ {
+  "code": "A49",
+  "name": "Infecção bacteriana não especificada"
+ },
+ {
+  "code": "A54",
+  "name": "Gonorreia (infecção gonocócica)"
+ },
+ {
+  "code": "A56",
+  "name": "Infecção por clamídia"
+ },
+ {
+  "code": "A63",
+  "name": "Outras IST"
+ },
+ {
+  "code": "A77",
+  "name": "Febre maculosa (riquetsiose)"
+ },
+ {
+  "code": "B07",
+  "name": "Verrugas virais"
+ },
+ {
+  "code": "B08",
+  "name": "Mão-pé-boca / exantema viral"
+ },
+ {
+  "code": "B19",
+  "name": "Hepatite viral não especificada"
+ },
+ {
+  "code": "B34",
+  "name": "Infecção viral não especificada"
+ },
+ {
+  "code": "B49",
+  "name": "Micose não especificada"
+ },
+ {
+  "code": "B54",
+  "name": "Malária"
+ },
+ {
+  "code": "B58",
+  "name": "Toxoplasmose"
+ },
+ {
+  "code": "D50",
+  "name": "Anemia por deficiência de ferro"
+ },
+ {
+  "code": "D64",
+  "name": "Anemia não especificada"
+ },
+ {
+  "code": "D69",
+  "name": "Púrpura / alterações de coagulação"
+ },
+ {
+  "code": "E03",
+  "name": "Hipotireoidismo"
+ },
+ {
+  "code": "E05",
+  "name": "Hipertireoidismo"
+ },
+ {
+  "code": "E16",
+  "name": "Hipoglicemia"
+ },
+ {
+  "code": "E66",
+  "name": "Obesidade"
+ },
+ {
+  "code": "E83",
+  "name": "Distúrbio do metabolismo de minerais"
+ },
+ {
+  "code": "F10",
+  "name": "Transtorno por uso de álcool"
+ },
+ {
+  "code": "F17",
+  "name": "Tabagismo (uso de tabaco)"
+ },
+ {
+  "code": "F19",
+  "name": "Uso de múltiplas drogas"
+ },
+ {
+  "code": "F20",
+  "name": "Esquizofrenia"
+ },
+ {
+  "code": "F29",
+  "name": "Psicose não orgânica"
+ },
+ {
+  "code": "F31",
+  "name": "Transtorno afetivo bipolar"
+ },
+ {
+  "code": "F40",
+  "name": "Transtornos fóbico-ansiosos"
+ },
+ {
+  "code": "F45",
+  "name": "Transtorno somatoforme"
+ },
+ {
+  "code": "F90",
+  "name": "TDAH"
+ },
+ {
+  "code": "G20",
+  "name": "Doença de Parkinson"
+ },
+ {
+  "code": "G35",
+  "name": "Esclerose múltipla"
+ },
+ {
+  "code": "G47",
+  "name": "Distúrbios do sono"
+ },
+ {
+  "code": "G56",
+  "name": "Síndrome do túnel do carpo"
+ },
+ {
+  "code": "G62",
+  "name": "Polineuropatia"
+ },
+ {
+  "code": "G81",
+  "name": "Hemiplegia"
+ },
+ {
+  "code": "H01",
+  "name": "Blefarite"
+ },
+ {
+  "code": "H04",
+  "name": "Doenças do aparelho lacrimal"
+ },
+ {
+  "code": "H11",
+  "name": "Pterígio"
+ },
+ {
+  "code": "H40",
+  "name": "Glaucoma"
+ },
+ {
+  "code": "H52",
+  "name": "Erros de refração"
+ },
+ {
+  "code": "H53",
+  "name": "Distúrbios visuais"
+ },
+ {
+  "code": "H57",
+  "name": "Dor ocular / outros do olho"
+ },
+ {
+  "code": "H60",
+  "name": "Otite externa"
+ },
+ {
+  "code": "H61",
+  "name": "Cerume impactado"
+ },
+ {
+  "code": "H65",
+  "name": "Otite média não supurativa"
+ },
+ {
+  "code": "H72",
+  "name": "Perfuração de membrana timpânica"
+ },
+ {
+  "code": "H81",
+  "name": "Distúrbios da função vestibular"
+ },
+ {
+  "code": "H83",
+  "name": "Labirintite / outras do ouvido interno"
+ },
+ {
+  "code": "H91",
+  "name": "Perda auditiva"
+ },
+ {
+  "code": "H92",
+  "name": "Otalgia"
+ },
+ {
+  "code": "H93",
+  "name": "Zumbido (tinnitus)"
+ },
+ {
+  "code": "I26",
+  "name": "Embolia pulmonar"
+ },
+ {
+  "code": "I44",
+  "name": "Bloqueio atrioventricular"
+ },
+ {
+  "code": "I48",
+  "name": "Fibrilação / flutter atrial"
+ },
+ {
+  "code": "I49",
+  "name": "Arritmia cardíaca"
+ },
+ {
+  "code": "I70",
+  "name": "Aterosclerose"
+ },
+ {
+  "code": "I73",
+  "name": "Doença vascular periférica"
+ },
+ {
+  "code": "I83",
+  "name": "Varizes de membros inferiores"
+ },
+ {
+  "code": "I88",
+  "name": "Linfadenite inespecífica"
+ },
+ {
+  "code": "J22",
+  "name": "Infecção respiratória inferior aguda"
+ },
+ {
+  "code": "J32",
+  "name": "Sinusite crônica"
+ },
+ {
+  "code": "J35",
+  "name": "Doenças crônicas das amígdalas/adenoides"
+ },
+ {
+  "code": "J38",
+  "name": "Doenças da laringe / cordas vocais"
+ },
+ {
+  "code": "J40",
+  "name": "Bronquite não especificada"
+ },
+ {
+  "code": "J42",
+  "name": "Bronquite crônica"
+ },
+ {
+  "code": "J81",
+  "name": "Edema pulmonar"
+ },
+ {
+  "code": "J90",
+  "name": "Derrame pleural"
+ },
+ {
+  "code": "J93",
+  "name": "Pneumotórax"
+ },
+ {
+  "code": "J98",
+  "name": "Outros transtornos respiratórios"
+ },
+ {
+  "code": "K02",
+  "name": "Cárie dentária"
+ },
+ {
+  "code": "K05",
+  "name": "Gengivite / doença periodontal"
+ },
+ {
+  "code": "K12",
+  "name": "Estomatite / aftas"
+ },
+ {
+  "code": "K20",
+  "name": "Esofagite"
+ },
+ {
+  "code": "K26",
+  "name": "Úlcera duodenal"
+ },
+ {
+  "code": "K31",
+  "name": "Outras doenças do estômago e duodeno"
+ },
+ {
+  "code": "K37",
+  "name": "Apendicite não especificada"
+ },
+ {
+  "code": "K42",
+  "name": "Hérnia umbilical"
+ },
+ {
+  "code": "K56",
+  "name": "Íleo / obstrução intestinal"
+ },
+ {
+  "code": "K58",
+  "name": "Síndrome do intestino irritável"
+ },
+ {
+  "code": "K60",
+  "name": "Fissura anal"
+ },
+ {
+  "code": "K61",
+  "name": "Abscesso anal / perianal"
+ },
+ {
+  "code": "K62",
+  "name": "Outras doenças do ânus e reto"
+ },
+ {
+  "code": "K70",
+  "name": "Doença hepática alcoólica"
+ },
+ {
+  "code": "K73",
+  "name": "Hepatite crônica"
+ },
+ {
+  "code": "K74",
+  "name": "Cirrose hepática"
+ },
+ {
+  "code": "K76",
+  "name": "Outras doenças do fígado"
+ },
+ {
+  "code": "K81",
+  "name": "Colecistite"
+ },
+ {
+  "code": "K92",
+  "name": "Hemorragia digestiva"
+ },
+ {
+  "code": "L08",
+  "name": "Infecção da pele e tecido subcutâneo"
+ },
+ {
+  "code": "L21",
+  "name": "Dermatite seborreica"
+ },
+ {
+  "code": "L22",
+  "name": "Dermatite das fraldas"
+ },
+ {
+  "code": "L24",
+  "name": "Dermatite de contato por irritantes"
+ },
+ {
+  "code": "L40",
+  "name": "Psoríase"
+ },
+ {
+  "code": "L42",
+  "name": "Pitiríase rósea"
+ },
+ {
+  "code": "L53",
+  "name": "Eritema / outras erupções"
+ },
+ {
+  "code": "L55",
+  "name": "Queimadura solar"
+ },
+ {
+  "code": "L60",
+  "name": "Doenças das unhas (encravada)"
+ },
+ {
+  "code": "L70",
+  "name": "Acne"
+ },
+ {
+  "code": "L71",
+  "name": "Rosácea"
+ },
+ {
+  "code": "L72",
+  "name": "Cisto folicular / sebáceo"
+ },
+ {
+  "code": "L73",
+  "name": "Foliculite"
+ },
+ {
+  "code": "L98",
+  "name": "Outros transtornos da pele"
+ },
+ {
+  "code": "M06",
+  "name": "Artrite reumatoide"
+ },
+ {
+  "code": "M13",
+  "name": "Artrite não especificada"
+ },
+ {
+  "code": "M15",
+  "name": "Poliartrose"
+ },
+ {
+  "code": "M17",
+  "name": "Gonartrose (artrose do joelho)"
+ },
+ {
+  "code": "M23",
+  "name": "Lesão interna do joelho (menisco)"
+ },
+ {
+  "code": "M24",
+  "name": "Outras lesões articulares"
+ },
+ {
+  "code": "M51",
+  "name": "Hérnia de disco lombar"
+ },
+ {
+  "code": "M53.1",
+  "name": "Cervicobraquialgia"
+ },
+ {
+  "code": "M54.2",
+  "name": "Cervicalgia"
+ },
+ {
+  "code": "M65",
+  "name": "Sinovite / tenossinovite"
+ },
+ {
+  "code": "M70",
+  "name": "Bursite / lesão por esforço"
+ },
+ {
+  "code": "M75",
+  "name": "Lesões do ombro"
+ },
+ {
+  "code": "M77",
+  "name": "Epicondilite"
+ },
+ {
+  "code": "M81",
+  "name": "Osteoporose"
+ },
+ {
+  "code": "N17",
+  "name": "Insuficiência renal aguda"
+ },
+ {
+  "code": "N21",
+  "name": "Cálculo do trato urinário inferior"
+ },
+ {
+  "code": "N34",
+  "name": "Uretrite"
+ },
+ {
+  "code": "N40",
+  "name": "Hiperplasia da próstata"
+ },
+ {
+  "code": "N41",
+  "name": "Prostatite"
+ },
+ {
+  "code": "N43",
+  "name": "Hidrocele"
+ },
+ {
+  "code": "N45",
+  "name": "Orquite / epididimite"
+ },
+ {
+  "code": "N47",
+  "name": "Fimose / parafimose"
+ },
+ {
+  "code": "N48",
+  "name": "Outros transtornos do pênis"
+ },
+ {
+  "code": "N61",
+  "name": "Mastite"
+ },
+ {
+  "code": "N70",
+  "name": "Salpingite / ooforite"
+ },
+ {
+  "code": "N72",
+  "name": "Cervicite"
+ },
+ {
+  "code": "N73",
+  "name": "Doença inflamatória pélvica"
+ },
+ {
+  "code": "N83",
+  "name": "Cisto ovariano"
+ },
+ {
+  "code": "N89",
+  "name": "Outros transtornos da vagina"
+ },
+ {
+  "code": "N91",
+  "name": "Amenorreia"
+ },
+ {
+  "code": "N93",
+  "name": "Sangramento uterino anormal"
+ },
+ {
+  "code": "O00",
+  "name": "Gravidez ectópica"
+ },
+ {
+  "code": "O03",
+  "name": "Aborto espontâneo"
+ },
+ {
+  "code": "O23",
+  "name": "Infecção urinária na gravidez"
+ },
+ {
+  "code": "O26",
+  "name": "Outras afecções ligadas à gravidez"
+ },
+ {
+  "code": "R00",
+  "name": "Palpitações / anormalidades do ritmo"
+ },
+ {
+  "code": "R04",
+  "name": "Epistaxe / hemorragia respiratória"
+ },
+ {
+  "code": "R07",
+  "name": "Dor torácica / na garganta"
+ },
+ {
+  "code": "R09",
+  "name": "Outros sintomas respiratórios"
+ },
+ {
+  "code": "R12",
+  "name": "Pirose (azia)"
+ },
+ {
+  "code": "R13",
+  "name": "Disfagia"
+ },
+ {
+  "code": "R14",
+  "name": "Flatulência / distensão"
+ },
+ {
+  "code": "R18",
+  "name": "Ascite"
+ },
+ {
+  "code": "R19",
+  "name": "Outros sintomas abdominais"
+ },
+ {
+  "code": "R22",
+  "name": "Tumefação / nódulo localizado"
+ },
+ {
+  "code": "R29",
+  "name": "Outros sintomas neuromusculares"
+ },
+ {
+  "code": "R33",
+  "name": "Retenção urinária"
+ },
+ {
+  "code": "R35",
+  "name": "Poliúria"
+ },
+ {
+  "code": "R39",
+  "name": "Outros sintomas urinários"
+ },
+ {
+  "code": "R40",
+  "name": "Sonolência / torpor / coma"
+ },
+ {
+  "code": "R41",
+  "name": "Confusão mental / desorientação"
+ },
+ {
+  "code": "R42",
+  "name": "Tontura e instabilidade"
+ },
+ {
+  "code": "R45",
+  "name": "Sintomas referentes ao humor / nervosismo"
+ },
+ {
+  "code": "R53",
+  "name": "Mal-estar e fadiga"
+ },
+ {
+  "code": "R57",
+  "name": "Choque"
+ },
+ {
+  "code": "R58",
+  "name": "Hemorragia não classificada"
+ },
+ {
+  "code": "R59",
+  "name": "Linfonodos aumentados"
+ },
+ {
+  "code": "R63",
+  "name": "Sintomas relativos à ingestão (anorexia)"
+ },
+ {
+  "code": "R68",
+  "name": "Outros sintomas gerais"
+ },
+ {
+  "code": "S02",
+  "name": "Fratura do crânio e ossos da face"
+ },
+ {
+  "code": "S22",
+  "name": "Fratura de costelas / tórax"
+ },
+ {
+  "code": "S32",
+  "name": "Fratura da coluna lombar / pelve"
+ },
+ {
+  "code": "S42",
+  "name": "Fratura do ombro e braço"
+ },
+ {
+  "code": "S52",
+  "name": "Fratura do antebraço"
+ },
+ {
+  "code": "S62",
+  "name": "Fratura ao nível do punho e mão"
+ },
+ {
+  "code": "S72",
+  "name": "Fratura do fêmur"
+ },
+ {
+  "code": "S82",
+  "name": "Fratura da perna / tornozelo"
+ },
+ {
+  "code": "S92",
+  "name": "Fratura do pé"
+ },
+ {
+  "code": "T14.0",
+  "name": "Contusão / trauma superficial não especificado"
+ },
+ {
+  "code": "T15",
+  "name": "Corpo estranho no olho"
+ },
+ {
+  "code": "T16",
+  "name": "Corpo estranho no ouvido"
+ },
+ {
+  "code": "T17",
+  "name": "Corpo estranho nas vias respiratórias"
+ },
+ {
+  "code": "T18",
+  "name": "Corpo estranho no trato digestivo"
+ },
+ {
+  "code": "T20",
+  "name": "Queimadura da cabeça e pescoço"
+ },
+ {
+  "code": "T23",
+  "name": "Queimadura do punho e mão"
+ },
+ {
+  "code": "T30",
+  "name": "Queimadura de região não especificada"
+ },
+ {
+  "code": "T63",
+  "name": "Efeito tóxico (picada/contato animal peçonhento)"
+ },
+ {
+  "code": "T78",
+  "name": "Efeito adverso / reação alérgica / anafilaxia"
+ },
+ {
+  "code": "Z03",
+  "name": "Observação por suspeita de doença"
+ },
+ {
+  "code": "Z20",
+  "name": "Contato / exposição a doença transmissível"
+ },
+ {
+  "code": "Z23",
+  "name": "Necessidade de imunização (vacina)"
+ },
+ {
+  "code": "Z71",
+  "name": "Aconselhamento médico"
+ }
+]

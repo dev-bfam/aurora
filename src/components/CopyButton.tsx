@@ -8,8 +8,8 @@ const VARIANTS = {
   secondary: 'border border-tinta-2 text-tinta hover:bg-filete',
 }
 
-export function CopyButton(props: { text: string; label: string; variant?: keyof typeof VARIANTS }) {
-  const { text, label, variant = 'primary' } = props
+export function CopyButton(props: { text: string; label: string; variant?: keyof typeof VARIANTS; describedBy?: string }) {
+  const { text, label, variant = 'primary', describedBy } = props
   const [status, setStatus] = useState<Status>('idle')
 
   useEffect(() => setStatus('idle'), [text])
@@ -29,6 +29,7 @@ export function CopyButton(props: { text: string; label: string; variant?: keyof
       <button
         type="button"
         onClick={copy}
+        aria-describedby={describedBy}
         className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 font-semibold transition-[filter,background-color] duration-100 ${VARIANTS[variant]}`}
       >
         <Icon name="copiar" />

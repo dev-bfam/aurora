@@ -1,11 +1,12 @@
 import { useId, useState } from 'react'
 import { Choices } from '../../components/Choices'
-import { CopyBlock } from '../../components/CopyBlock'
 import { CopyButton } from '../../components/CopyButton'
+import { Field, inputClass } from '../../components/Field'
 import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
 import { applySwap, MIN_WEIGHT_KG, needsWeight, swapFor, weighText } from '../../domain/mineDose'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
+import { PrintPrescription } from './PrintPrescription'
 import { WeightField } from './WeightField'
 
 type HeadingLevel = 3 | 4
@@ -20,7 +21,9 @@ export function PrescriptionBody({ prescription: p, weightKg, level }: Props) {
       {p.emergency.length > 0 && (
         <ItemGroup title="Pronto-socorro (IV/IM)" items={p.emergency} format={emergencyText} variant="secondary" level={level} />
       )}
-      {p.home.length > 0 && <ItemGroup title="Receita para casa" items={p.home} format={homeText} variant="primary" level={level} />}
+      {p.home.length > 0 && (
+        <ItemGroup title="Receita para casa" items={p.home} format={homeText} variant="primary" level={level} printable={{ title: p.title, category: p.category, cid: p.cid }} />
+      )}
     </>
   )
 }
@@ -34,10 +37,12 @@ function TextBody({ prescription: p }: { prescription: Extract<Prescription, { k
   const base = swap && swapped ? applySwap(swap, p.text) : p.text
   const result = kg !== null && kg >= MIN_WEIGHT_KG ? weighText(base, kg) : null
   const text = result ? result.text : base
+  const [edited, setEdited] = useState<string | null>(null)
+  const editId = useId()
 
   return (
     <div className="grid gap-4">
-      {swap && (
+      {edited === null && swap && (
         <Choices
           label="Troca de remédio"
           hideLabel
@@ -46,20 +51,44 @@ function TextBody({ prescription: p }: { prescription: Extract<Prescription, { k
           onPress={() => setSwapped(!swapped)}
         />
       )}
-      {needsWeight(p.title, p.category, p.text) && (
+      {edited === null && needsWeight(p.title, p.category, p.text) && (
         <div>
           <WeightField id={weightId} value={weight} onChange={setWeight} minKg={MIN_WEIGHT_KG} />
           {result && !result.calculated && (
             <p className="mt-2 text-sm text-tinta-2">Esta receita não tem cálculo automático pelo peso.</p>
           )}
-          {result?.calculated && kg !== null && kg > 40 && (
-            <p className="mt-2 text-sm font-semibold text-cuidado">
-              Acima de 40 kg, confira cada dose: nestas contas, só a dipirona tem dose máxima.
-            </p>
-          )}
         </div>
       )}
-      <CopyBlock text={text} label="Copiar texto" />
+      {result?.calculated && kg !== null && kg > 40 && (
+        <p className="text-sm font-semibold text-cuidado">
+          Acima de 40 kg, confira cada dose: nestas contas, só a dipirona tem dose máxima.
+        </p>
+      )}
+      <div className="flex flex-wrap gap-3">
+        <CopyButton text={edited ?? text} label="Copiar texto" />
+        <PrintPrescription title={p.title} text={edited ?? text} category={p.category} cid={p.cid} />
+        <button
+          type="button"
+          onClick={() => setEdited(edited === null ? text : null)}
+          className="min-h-11 rounded-sm border border-tinta-2 px-4 font-semibold hover:bg-filete"
+        >
+          {edited === null ? 'Editar' : 'Descartar edição'}
+        </button>
+      </div>
+      {edited === null ? (
+        <pre className="font-sans text-base leading-relaxed break-words whitespace-pre-wrap">{text}</pre>
+      ) : (
+        <Field id={editId} label="Texto editado, só para esta vez">
+          <textarea
+            id={editId}
+            rows={12}
+            autoFocus
+            value={edited}
+            onChange={(e) => setEdited(e.target.value)}
+            className={`${inputClass} py-2 leading-relaxed`}
+          />
+        </Field>
+      )}
     </div>
   )
 }
@@ -70,6 +99,7 @@ function ItemGroup(props: {
   format: (items: readonly Item[]) => string
   variant: 'primary' | 'secondary'
   level: HeadingLevel
+  printable?: { title: string; category: string; cid?: string }
 }) {
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set())
   const headingId = useId()
@@ -91,11 +121,14 @@ function ItemGroup(props: {
         <Heading id={headingId} className="font-semibold">
           {props.title}
         </Heading>
-        <CopyButton
-          text={props.format(chosen)}
-          label={`Copiar ${chosen.length} ${chosen.length === 1 ? 'item' : 'itens'}`}
-          variant={props.variant}
-        />
+        <div className="flex flex-wrap gap-3">
+          <CopyButton
+            text={props.format(chosen)}
+            label={`Copiar ${chosen.length} ${chosen.length === 1 ? 'item' : 'itens'}`}
+            variant={props.variant}
+          />
+          {props.printable && <PrintPrescription {...props.printable} text={props.format(chosen)} />}
+        </div>
       </div>
       <p className="mt-1 text-sm text-tinta-2">
         {selected.size ? `${selected.size} marcado${selected.size === 1 ? '' : 's'}` : 'Sem marcar nada, copia todos.'}

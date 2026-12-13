@@ -73,3 +73,25 @@
     }
   }
 }
+
+/* Impressão da tela: sempre nas cores do tema claro, legíveis no papel. Manter igual ao bloco
+   :root[data-tema="claro"] acima. */
+@media print {
+  :root {
+    color-scheme: light;
+    --fundo: #ffffff;
+    --barra: #f3f4f5;
+    --filete: #d5dade;
+    --tinta: #15191d;
+    --tinta2: #4f5760;
+    --acento: #0b6e66;
+    --sobre-acento: #ffffff;
+    --cuidado: #8a5a00;
+    --alerta: #b3261e;
+    --ciano: #0b6585;
+    --ambar: #8a5a00;
+    --violeta: #6b46c1;
+    --verde: #1d6b4c;
+    --rosa: #b0213f;
+  }
+}
