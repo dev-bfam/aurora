@@ -50,9 +50,9 @@ e no computador, também sem internet.
 - **Próximo passo:** o Bruno criar a chave de cada aparelho e ligar a sincronização
   ([docs/operacao.md](docs/operacao.md)); depois, as revisões da usuária abaixo.
 - **Pendências:**
-  - A usuária escolher o rosa da cor de destaque: 1 Chiclete, 2 Choque ou 3 Orquídea (imagem
-    enviada em 2026-12-13). Junto entra o quase-branco que ela pediu no tema claro (`#f7f7f5`,
-    com o âmbar escurecido para `#845400` para manter o contraste).
+  - A usuária aprovar o rosa (D31): ela escolheu o 2, "mais claro" e "quase transparente".
+    Está pronto no ramo `rosa`, ainda fora do ar; a imagem foi enviada em 2026-12-13. Junto
+    vai o quase-branco do tema claro.
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
   - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da

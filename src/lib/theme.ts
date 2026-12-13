@@ -3,7 +3,7 @@ import { type Reader, readItem, writeItem } from './storage'
 export type Theme = 'escuro' | 'claro'
 
 const KEY = 'aurora.tema'
-const BAR_COLOR: Record<Theme, string> = { escuro: '#121417', claro: '#ffffff' }
+const BAR_COLOR: Record<Theme, string> = { escuro: '#121417', claro: '#f7f7f5' }
 
 export function loadTheme(storage?: Reader): Theme {
   return readItem(KEY, storage) === 'claro' ? 'claro' : 'escuro'

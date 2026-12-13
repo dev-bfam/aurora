@@ -939,3 +939,33 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
     desta mudança: em Favoritos, o foco depois de tirar uma estrela pode cair no botão errado.
     Corrigido logo depois: a busca passou a olhar só as estrelas, e a falha, reproduzida no
     navegador, deixou de acontecer.
+
+## D31 — Rosa claro "quase transparente" e tema claro em quase-branco
+
+- **Data:** 2026-12-13. **Pediu:** a usuária: "queria rosa". Entre os três rosas da imagem,
+  escolheu o 2, "mas deixa um pouco mais claro", "como se fosse quase transparente, mas
+  rosa". Também pediu, pelo Bruno, quase-branco no tema claro em vez de branco.
+  **Aprovou:** falta ela ver a imagem do resultado (enviada em 2026-12-13).
+- **Decisão:**
+  - A cor de destaque, que era verde-água, passa a ser rosa: `#fbbeea`, um rosa claro, no
+    tema escuro; `#a12589`, um rosa forte, no tema claro, porque rosa claro sobre fundo claro
+    não se lê.
+  - Os botões principais (Copiar, Salvar e os outros cheios) deixam de ser chapados e viram
+    um véu rosa, com letra e contorno rosa. O véu é a própria cor de destaque com 20% de
+    força no escuro (28% com o mouse em cima) e 10% no claro (15%).
+  - Tema claro: fundo `#f7f7f5`, barra `#eeeeeb` e filete `#d9d7d4` no lugar do branco e
+    dos cinzas frios. O âmbar do claro vai de `#8a5a00` para `#845400`, para continuar
+    legível nesse fundo.
+  - A impressão continua em papel branco, com o rosa do tema claro.
+- **Por quê:** é o pedido dela. O rosa do tema claro saiu mais escuro que o da imagem
+  (`#b01295`): sobre o véu, na barra cinza, aquele ficava em 4,34:1, abaixo do mínimo de
+  4,5:1.
+- **Resultado medido:** a bateria passou a medir o contraste de todo texto visível contra o
+  fundo real que fica atrás dele, véu incluído. Nas 29 telas, 9 larguras e dois temas, nenhum
+  texto ficou abaixo de 4,5:1. Letra rosa sobre o véu, com o mouse em cima, que a bateria não
+  alcança: 5,87:1 no pior caso do escuro e 4,61:1 no do claro.
+- **O que se perde:** a marcação comum, agora rosa, fica parecida com o sinal positivo da
+  D19, que já era rosa (por exemplo, "Murphy +"), principalmente no tema escuro. Antes, a
+  marcação era verde-água. O "+" no texto continua dizendo qual sinal é positivo.
+- **Alternativas recusadas:** o rosa chapado da imagem, recusado por ela ("mais claro"); os
+  rosas 1 (Chiclete) e 3 (Orquídea).

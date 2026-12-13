@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { veilButton } from './buttonStyles'
 import { Icon } from './Icon'
 
 type Status = 'idle' | 'copied' | 'failed'
 
 const VARIANTS = {
-  primary: 'bg-acento text-sobre-acento hover:brightness-110',
+  primary: veilButton,
   secondary: 'border border-tinta-2 text-tinta hover:bg-filete',
 }
 
@@ -30,7 +31,7 @@ export function CopyButton(props: { text: string; label: string; variant?: keyof
         type="button"
         onClick={copy}
         aria-describedby={describedBy}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 font-semibold transition-[filter,background-color] duration-100 ${VARIANTS[variant]}`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 font-semibold transition-colors duration-100 ${VARIANTS[variant]}`}
       >
         <Icon name="copiar" />
         {status === 'copied' ? 'Copiado' : label}

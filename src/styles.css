@@ -10,8 +10,9 @@
   --filete: #2c3238;
   --tinta: #e9ecef;
   --tinta2: #a9b0b8;
-  --acento: #5ec4b6;
-  --sobre-acento: #0b1715;
+  --acento: #fbbeea;
+  --acento-veu: color-mix(in oklab, var(--acento) 20%, transparent);
+  --acento-veu-forte: color-mix(in oklab, var(--acento) 28%, transparent);
   --cuidado: #f2c14e;
   --alerta: #ff8a80;
   --ciano: #9fdcef;
@@ -23,17 +24,18 @@
 
 :root[data-tema="claro"] {
   color-scheme: light;
-  --fundo: #ffffff;
-  --barra: #f3f4f5;
-  --filete: #d5dade;
+  --fundo: #f7f7f5;
+  --barra: #eeeeeb;
+  --filete: #d9d7d4;
   --tinta: #15191d;
   --tinta2: #4f5760;
-  --acento: #0b6e66;
-  --sobre-acento: #ffffff;
-  --cuidado: #8a5a00;
+  --acento: #a12589;
+  --acento-veu: color-mix(in oklab, var(--acento) 10%, transparent);
+  --acento-veu-forte: color-mix(in oklab, var(--acento) 15%, transparent);
+  --cuidado: #845400;
   --alerta: #b3261e;
   --ciano: #0b6585;
-  --ambar: #8a5a00;
+  --ambar: #845400;
   --violeta: #6b46c1;
   --verde: #1d6b4c;
   --rosa: #b0213f;
@@ -46,7 +48,8 @@
   --color-tinta: var(--tinta);
   --color-tinta-2: var(--tinta2);
   --color-acento: var(--acento);
-  --color-sobre-acento: var(--sobre-acento);
+  --color-acento-veu: var(--acento-veu);
+  --color-acento-veu-forte: var(--acento-veu-forte);
   --color-cuidado: var(--cuidado);
   --color-alerta: var(--alerta);
   --color-ciano: var(--ciano);
@@ -75,7 +78,7 @@
 }
 
 /* Impressão da tela: sempre nas cores do tema claro, legíveis no papel. Manter igual ao bloco
-   :root[data-tema="claro"] acima. */
+   :root[data-tema="claro"] acima, menos fundo, barra e filete, que no papel ficam no branco. */
 @media print {
   :root {
     color-scheme: light;
@@ -84,12 +87,13 @@
     --filete: #d5dade;
     --tinta: #15191d;
     --tinta2: #4f5760;
-    --acento: #0b6e66;
-    --sobre-acento: #ffffff;
-    --cuidado: #8a5a00;
+    --acento: #a12589;
+    --acento-veu: color-mix(in oklab, var(--acento) 10%, transparent);
+    --acento-veu-forte: color-mix(in oklab, var(--acento) 15%, transparent);
+    --cuidado: #845400;
     --alerta: #b3261e;
     --ciano: #0b6585;
-    --ambar: #8a5a00;
+    --ambar: #845400;
     --violeta: #6b46c1;
     --verde: #1d6b4c;
     --rosa: #b0213f;
