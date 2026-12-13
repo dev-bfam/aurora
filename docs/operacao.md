@@ -16,10 +16,11 @@ Uma chave por aparelho: se um for perdido, cancela-se só a dele.
 
 1. No navegador **do próprio aparelho**, entre no GitHub com a conta dev-bfam e abra:
 
-   https://github.com/settings/personal-access-tokens/new?name=Aurora%20-%20celular&expires_in=366&contents=write
+   https://github.com/settings/personal-access-tokens/new?name=Aurora%20-%20celular&expires_in=365&contents=write
 
-   O endereço já preenche o nome, a validade de 366 dias e a permissão de escrita no
-   conteúdo. Troque "celular" no nome pelo aparelho (por exemplo, "Aurora - computador").
+   O endereço já preenche o nome, a validade de 365 dias (o máximo que a conta dev-bfam
+   aceita) e a permissão de escrita no conteúdo. Troque "celular" no nome pelo aparelho
+   (por exemplo, "Aurora - computador").
 2. Confira na página:
    - **Resource owner:** dev-bfam.
    - **Repository access:** "Only select repositories", e escolha só **aurora-dados**. O
@@ -43,7 +44,7 @@ perde.
 
 ### Renovar todo ano
 
-A chave vale 366 dias. Quando vencer, o app avisa em Mais: "O GitHub recusou a chave: ela
+A chave vale 365 dias. Quando vencer, o app avisa em Mais: "O GitHub recusou a chave: ela
 venceu, foi cancelada ou não foi colada inteira." As alterações continuam guardadas no
 aparelho e vão quando a sincronização voltar. Para renovar:
 

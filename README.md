@@ -60,7 +60,7 @@ e no computador, também sem internet.
     domínio próprio: o endereço é o mesmo para todos, e um outro site poderia mexer nas
     edições guardadas (D26). Depende do Bruno.
   - Criar a chave de cada aparelho e ligar a sincronização: depende do Bruno. Renovar todo
-    ano (a chave vale 366 dias).
+    ano (a chave vale 365 dias).
   - Apagar `scripts/migrate-from-meddeck.mjs` e a dependência `json5` quando a
     migração do original terminar. Eles só servem para trazer os dados.
 

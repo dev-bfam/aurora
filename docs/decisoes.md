@@ -720,7 +720,8 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
     formato da cópia em arquivo (D26, D27). O app só lê e grava esse arquivo, pela API do
     GitHub.
   - Chave: fine-grained, da conta dev-bfam, uma por aparelho, só com "Contents" de leitura
-    e escrita no aurora-dados, validade de 366 dias. É colada uma vez em Mais,
+    e escrita no aurora-dados, validade de 365 dias, o máximo que a conta aceita (366, a
+    primeira escolha, foi recusado pelo GitHub em 2026-12-13). É colada uma vez em Mais,
     "Sincronização", e fica guardada no aparelho, sem PIN. O app recusa a chave clássica
     (`ghp_` e parecidas), que alcança todos os repositórios da conta; não liga se o
     aurora-dados não for privado; e não mostra a chave de volta depois de ligar. Como criar, renovar e cancelar: [operacao.md](operacao.md).
