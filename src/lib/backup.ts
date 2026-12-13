@@ -3,8 +3,10 @@ import type { Edits } from '../domain/edits'
 import { twoDigits } from '../domain/numbers'
 import { cleanFavorites } from './favorites'
 import { cleanProfile, type Profile } from './profile'
+import { cleanOrder, type Orders } from './order'
+import { cleanSaved, type SavedItems } from './savedItems'
 
-type BackupData = { edits: Edits; profile: Profile; favorites: readonly string[] }
+export type BackupData = { edits: Edits; profile: Profile; favorites: readonly string[]; saved: SavedItems; order: Orders }
 
 export const BACKUP_MAX_BYTES = 2_000_000
 
@@ -29,5 +31,5 @@ export function readBackup(text: string): BackupData | null {
   const file = data as Record<string, unknown>
   if (file.app !== 'aurora' || file.version !== 1) return null
   const edits = parseEdits(file.edits)
-  return edits ? { edits, profile: cleanProfile(file.profile), favorites: cleanFavorites(file.favorites) } : null
+  return edits ? { edits, profile: cleanProfile(file.profile), favorites: cleanFavorites(file.favorites), saved: cleanSaved(file.saved), order: cleanOrder(file.order) } : null
 }

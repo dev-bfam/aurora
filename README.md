@@ -5,10 +5,19 @@ e no computador, também sem internet.
 
 ## Onde estamos
 
-- **Fase:** etapa 2 de 3 em andamento: o editor no aparelho. A etapa 1 (todo o conteúdo do
-  MedDeck, só para leitura e funcionando sem internet) está concluída.
-- **Último passo (2026-12-12):** a primeira parte do editor (D26). Em cada receita aberta,
-  "Alterar", "Histórico", "Voltar ao original" e "Apagar", com "Desfazer"; em cada lista,
+- **Fase:** etapa 2 de 3 concluída: o editor no aparelho. A etapa 1 (todo o conteúdo do
+  MedDeck, só para leitura e funcionando sem internet) também. Falta a etapa 3, a
+  sincronização entre aparelhos.
+- **Último passo (2026-12-12):** a segunda parte do editor (D27). Os modelos de exame físico
+  e de conduta mudam, nascem e são apagados na tela Plantão; a receita editada para copiar
+  pode virar receita nova em Minhas; a prescrição hospitalar guarda antibióticos e itens
+  adicionais para as próximas ("Meus salvos"); e em Mais, "Ordem", ela arruma categorias,
+  modelos, calculadoras e escores com "Subir" e "Descer". A cópia em arquivo leva tudo isso.
+  Uma revisão independente achou 9 pontos, dois graves (o formulário de um modelo passava
+  para o seguinte, e a receita salva como nova podia levar a dose calculada para uma
+  criança); todos foram corrigidos e conferidos.
+  Antes, a primeira parte do editor (D26): em cada receita aberta, "Alterar", "Histórico",
+  "Voltar ao original" e "Apagar", com "Desfazer"; em cada lista,
   "+ Nova receita"; a dose da pediatria mostra a conta para 10 kg e pede confirmação quando
   muda cinco vezes ou mais, fica em branco ou troca de unidade. Em Mais, "Suas edições",
   com as apagadas para restaurar e a cópia em arquivo para guardar ou levar a outro
@@ -17,9 +26,8 @@ e no computador, também sem internet.
   A etapa 1 (D13 a D25) trouxe as 171 receitas (Minhas 83, Adulto 41, Pediatria 47), as
   19 calculadoras, os 13 escores, a tela Plantão, os documentos, os favoritos, a busca de
   medicação e os atalhos.
-- **Próximo passo:** o resto da etapa 2: os modelos de exame físico e de conduta, salvar
-  em Minhas a receita editada para copiar, os itens salvos da prescrição hospitalar e a
-  ordem das categorias, dos escores e das calculadoras.
+- **Próximo passo:** a etapa 3, sincronizar as edições entre celular e computador pelo
+  GitHub. Começa quando o Bruno criar a chave de escrita.
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.

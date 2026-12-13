@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { secondaryButton } from '../../components/buttonStyles'
-import { originalOf } from '../../data/content'
+import { LIST_NAME, originalOf } from '../../data/content'
 import { type ItemLog, type ItemStatus, summarize } from '../../domain/edits'
 import { BACKUP_MAX_BYTES, backupFile, readBackup } from '../../lib/backup'
 import { needsHomeScreenInstall } from '../../lib/device'
-import { mergeIncoming, undoLast, useEditsState } from '../../lib/editsStore'
-import { loadFavorites } from '../../lib/favorites'
+import { applyBackup } from '../../lib/applyBackup'
+import { undoLast, useEditsState } from '../../lib/editsStore'
+import { favoritesStore } from '../../lib/favorites'
 import type { Profile } from '../../lib/profile'
-import { addFavorites } from '../../lib/useFavorites'
+import { orderStore } from '../../lib/order'
+import { savedItems } from '../../lib/savedItems'
 
 type Props = { profile: Profile; onProfileImported: (profile: Profile) => void }
 type Message = { text: string; failed: boolean }
@@ -16,8 +18,9 @@ type Message = { text: string; failed: boolean }
 const NOT_A_BACKUP = 'Este arquivo não é uma cópia do Aurora, ou está estragado. Nada foi mudado.'
 const FAILED = 'Não deu para guardar neste aparelho. Nada foi mudado.'
 
+
 function plural(n: number, one: string, many: string): string {
-  return n === 0 ? `nenhuma ${one}` : `${n} ${n === 1 ? one : many}`
+  return n === 0 ? `nenhum ${one}` : `${n} ${n === 1 ? one : many}`
 }
 
 function titleOf(log: ItemLog): string {
@@ -47,7 +50,7 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
   const deleted = items.filter((i) => i.status === 'apagada')
 
   function exportCopy() {
-    const file = backupFile({ edits, profile, favorites: [...loadFavorites()] }, new Date())
+    const file = backupFile({ edits, profile, favorites: favoritesStore.read(), saved: savedItems.read(), order: orderStore.read() }, new Date())
     download(file.name, file.text)
     setMessage({ text: `Cópia exportada: ${file.name}.`, failed: false })
   }
@@ -55,7 +58,7 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
   function restore(log: ItemLog, index: number) {
     const title = titleOf(log)
     const ok = undoLast(log.collection, log.id)
-    flushSync(() => setMessage(ok ? { text: `“${title}” restaurada.`, failed: false } : { text: FAILED, failed: true }))
+    flushSync(() => setMessage(ok ? { text: `“${title}” está de volta.`, failed: false } : { text: FAILED, failed: true }))
     const buttons = deletedRef.current?.querySelectorAll('button') ?? []
     ;(buttons[Math.min(index, buttons.length - 1)] ?? headingRef.current)?.focus()
   }
@@ -74,11 +77,13 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
     const text = await readFile(file)
     const data = text === null ? null : readBackup(text)
     if (!data) return setMessage({ text: NOT_A_BACKUP, failed: true })
-    if (!mergeIncoming(data.edits)) return setMessage({ text: FAILED, failed: true })
-    addFavorites(data.favorites)
+    const result = applyBackup(data)
+    if (!result.edits) return setMessage({ text: FAILED, failed: true })
     if (!Object.values(profile).some(Boolean) && Object.values(data.profile).some(Boolean)) onProfileImported(data.profile)
     const n = data.edits.items.length
-    setMessage({ text: `Cópia importada: ${n} ${n === 1 ? 'item juntado' : 'itens juntados'} às edições deste aparelho.`, failed: false })
+    const imported = `Cópia importada: ${n} ${n === 1 ? 'item juntado' : 'itens juntados'} às edições deste aparelho.`
+    const missed = result.missed.length ? ` Não deu para guardar ${result.missed.join(', ').replace(/, ([^,]*)$/, ' e $1')}.` : ''
+    setMessage({ text: imported + missed, failed: missed !== '' })
   }
 
   return (
@@ -93,16 +98,18 @@ export function EditsPanel({ profile, onProfileImported }: Props) {
       )}
       <p className="mt-3">
         {items.length
-          ? `Neste aparelho: ${plural(count('alterada'), 'alterada', 'alteradas')}, ${plural(count('nova'), 'nova', 'novas')} e ${plural(count('apagada'), 'apagada', 'apagadas')}.`
-          : 'Nenhuma receita alterada neste aparelho ainda.'}
+          ? `Neste aparelho, entre receitas e modelos: ${plural(count('alterada'), 'alterado', 'alterados')}, ${plural(count('nova'), 'novo', 'novos')} e ${plural(count('apagada'), 'apagado', 'apagados')}.`
+          : 'Nenhuma receita ou modelo alterado neste aparelho ainda.'}
       </p>
       {deleted.length > 0 && (
         <>
-          <h3 className="mt-4 font-semibold">Apagadas</h3>
+          <h3 className="mt-4 font-semibold">Apagados</h3>
           <ul ref={deletedRef} className="mt-2">
             {deleted.map(({ log }, i) => (
               <li key={`${log.collection}:${log.id}`} className="flex flex-wrap items-center justify-between gap-3 border-t border-filete py-2 last:border-b">
-                <span>{titleOf(log)}</span>
+                <span>
+                  {titleOf(log)} <span className="text-tinta-2">({LIST_NAME[log.collection]})</span>
+                </span>
                 <button type="button" aria-label={`Restaurar ${titleOf(log)}`} onClick={() => restore(log, i)} className={secondaryButton}>
                   Restaurar
                 </button>

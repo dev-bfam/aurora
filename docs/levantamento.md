@@ -57,25 +57,25 @@ original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revi
 |---|---|
 | Imprimir uma receita (Minhas e a parte "para casa" das de adulto), com atestado junto | no ar (D22) |
 | Juntar receitas inteiras num texto só para copiar ou imprimir ("prescrição combinada") | fica de fora: no original não chega à tela (D25) |
-| Prescrição hospitalar (internação) | no ar, na aba Documentos (D23), com a busca de medicação (D24); salvar itens para as próximas entra com o editor (etapa 2) |
+| Prescrição hospitalar (internação) | no ar, na aba Documentos (D23), com a busca de medicação (D24); "Salvar" em cada antibiótico e item adicional, com "Meus salvos" (D27) |
 | Atestado médico (nome, CPF, CID, dias) | no ar, na aba Documentos (D21); nada do paciente é guardado (D18) |
 | Exame físico: textos "Simples" e "Completa" e o gerador "Cirurgia" | no ar, na tela Plantão (D17); o texto gerado conferido por teste |
-| Modelos de anamnese criados pela usuária | a migrar; entra no editor (etapa 2) |
-| Modelos de conduta da usuária | a migrar; entra no editor (etapa 2) |
+| Modelos de anamnese criados pela usuária | no ar: no original ficavam ao lado de Simples, Completa e Cirurgia, barra que aqui é o Exame físico (D17); "+ Novo modelo" ali (D27) |
+| Modelos de conduta da usuária | no ar: "+ Novo modelo", "Alterar" e "Apagar" em Conduta, na tela Plantão (D27) |
 | Perfil do médico para o cabeçalho impresso | no ar, na aba Mais (D21); fica só no aparelho |
 | Tema escuro ou claro | no ar, na aba Mais (D21); fica só no aparelho |
 | Histórico das últimas receitas | fica de fora: nada do atendimento é guardado (D18) |
 | Atalhos de doença no topo da lista (`diag-bar`) | no ar: as categorias viraram botões à vista (D17) |
 | Favoritos | no ar, em todas as listas de receitas (D24); ficam guardados no aparelho |
-| Ordem das categorias e dos escores (arrastar) | entra com o editor (etapa 2) |
-| Ordem das calculadoras (arrastar) | entra com o editor (etapa 2) |
+| Ordem das categorias e dos escores (arrastar) | no ar, em Mais, "Ordem", com "Subir" e "Descer" em vez de arrastar (D27) |
+| Ordem das calculadoras (arrastar) | no ar, em Mais, "Ordem", por grupo de calculadoras (D27) |
 | Ordem das abas (arrastar) | fica de fora: a ordem segue o trabalho dela (D17) e os atalhos Alt+1 a Alt+5 |
 | Editor: criar conduta livre (título, categoria, texto) | no ar: "+ Nova receita" em cada lista, já na lista certa (D26) |
 | Alterar e apagar as receitas prontas | no ar (D26); no original não dava |
-| Salvar em Minhas a receita editada para copiar | entra com o editor (etapa 2) |
+| Salvar em Minhas a receita editada para copiar | no ar: "Salvar como nova em Minhas" (D27) |
 | Exportar e importar JSON | no ar, em Mais (D26); importar junta em vez de substituir |
 | "Apagar todas" e "Enviar TODAS para Minhas" do editor | fica de fora (D26) |
-| Exames físicos criados pela usuária | entra com o editor (etapa 2) |
+| Exames físicos criados pela usuária | no ar: "+ Novo modelo", e "Alterar" e "Apagar" em Simples e Completa; o gerador Cirurgia continua no código (D27) |
 | Busca de medicação no banco do app (`buscarMed`) | no ar, na lupa do topo e no "Buscar med" da prescrição hospitalar (D24) |
 | Busca de medicação em fontes externas (Whitebook, WeMeds, Bulário Anvisa, Medscape, Google) | no ar, na mesma janela (D24). O endereço do Drugs.com existia no código do original, mas sem botão; ficou de fora |
 | Atalhos de teclado: "/" vai para a busca, Esc limpa a busca, Alt+1 a Alt+5 trocam de seção | no ar (D24) |
@@ -137,7 +137,7 @@ continuam os dela.
 | Rockall | "FC ≥100 ou PAS <100" valia 1, e choque só com as duas juntas valia 2 | Sem choque 0; FC ≥100 com PAS ≥100 vale 1; PAS <100 vale 2, como no instrumento | Nada; é só para ela saber |
 | CHA₂DS₂-VASc | As duas faixas de idade podiam ser marcadas juntas | Idade é uma escolha só | Nada; é só para ela saber |
 | Abertura dos escores | Antes de mexer, mostrava "0 pontos" sem faixa | Nos escores de escolha (NEWS2, Glasgow, Child-Pugh, CIWA-Ar, Rockall, idade no CHA₂DS₂-VASc), nada vem marcado e o total só sai com tudo respondido. Nos de marcar, o total sai desde o início | Nada; é só para ela saber |
-| Ordem dos escores | Dava para arrastar e mudar a ordem | Ordem fixa por enquanto; volta com o editor (etapa 2) | Nada |
+| Ordem dos escores | Dava para arrastar e mudar a ordem | Volta em Mais, "Ordem", com "Subir" e "Descer" (D27) | Nada |
 
 Estes vêm iguais ao original; o revisor do Aurora levantou a dúvida, e só ela decide:
 
@@ -233,7 +233,7 @@ editor são novos:
 - Na receita aberta: "Alterar", "Histórico", "Voltar ao original", "Apagar", "Desfazer",
   "Alteração salva.", "Voltou ao original.", "Desfeito.", "Versão escolhida em uso.", e
   na linha da receita, "Alterada" e "Nova".
-- No topo da lista: "“(nome)” apagada." e "“(nome)” ficou fora da lista mostrada.", com
+- No topo da lista: "Você apagou “(nome)”." e "“(nome)” ficou fora da lista mostrada.", com
   "Desfazer".
 - No histórico: "Criada", "Alterada", "Apagada", "Voltou ao original", "em (data) às
   (hora)", "(em uso)", "Ver esta versão" e "Usar esta versão". Na versão da pediatria,
@@ -253,11 +253,36 @@ editor são novos:
   texto.", "Escreva o remédio.", "Ponha ao menos um remédio.", "Use só número, com vírgula
   no decimal (12,5) e sem ponto no milhar (1000), até 100000.", "Use até (N) caracteres.",
   "Não deu para guardar neste aparelho." e "Não deu para desfazer neste aparelho."
-- Em Mais: "Suas edições", "Neste aparelho: (N) alteradas, (N) novas e (N) apagadas.",
-  "Nenhuma receita alterada neste aparelho ainda.", "Apagadas", "Restaurar", "“(nome)”
-  restaurada.", "Exportar cópia", "Importar cópia", o texto que explica a cópia, o aviso
+- Em Mais: "Suas edições", "Neste aparelho, entre receitas e modelos: (N) alterados, (N)
+  novos e (N) apagados." (com "nenhum" no lugar do zero), "Nenhuma receita ou modelo
+  alterado neste aparelho ainda.", "Apagados", o nome da lista entre parênteses ao lado de
+  cada apagado, "Restaurar", "“(nome)” está de volta.", "Exportar cópia", "Importar cópia", o texto que explica a cópia, o aviso
   do iPhone, o aviso de edições que não deram para ler e as mensagens de cópia exportada,
   importada ou recusada.
+
+Da segunda parte (D27), também para aprovar:
+
+- Nos modelos do Plantão: "+ Novo modelo", "Novo modelo de exame físico", "Novo modelo de
+  conduta" e "Nome do modelo".
+- Na receita editada para copiar: "Salvar como nova em Minhas", "Nova receita em Minhas",
+  "Ela fica guardada para os próximos atendimentos: tire do texto tudo o que for deste
+  paciente.", "“(nome)” salva em Minhas." e, com o peso preenchido, "Para salvar como nova
+  em Minhas, edite sem o peso: com ele, o texto traz a dose desta criança."
+- Nas listas de receitas: "Não deu para guardar a favorita neste aparelho."
+- Na importação da cópia, quando uma parte falha: "Não deu para guardar (as favoritas, os
+  itens salvos e/ou a ordem)."
+- Na prescrição hospitalar: "Salvar" em cada antibiótico e item adicional, "Meus salvos",
+  "“Salvar” guarda o item neste aparelho para as próximas prescrições. Não salve nada do
+  paciente.", "+ (item)", "Remover", "Desfazer", "Salvo neste aparelho: aparece em Meus
+  salvos.", "Este item já está salvo.", "Escreva o item antes de salvar.", "Item longo
+  demais para salvar: use até 300 caracteres.", "Limite de 50 salvos nesta lista: remova um
+  para salvar outro.", "“(item)” saiu dos salvos." e "“(item)” voltou aos salvos." No
+  original: o botão com disquete "Salvar para futuras prescrições", "MEUS SALVOS", "Este
+  item já está salvo." e "Escreva o item antes de salvar." (os dois últimos ficaram iguais).
+- Em Mais, "Ordem": "Escolha a lista e mude a ordem dos botões. Vale para este aparelho.",
+  "Lista", os nomes das listas ("Categorias de Minhas", "Modelos de exame físico",
+  "Calculadoras: (grupo)", "Escores"…), "Subir", "Descer", "Voltar à ordem original",
+  "“(nome)” agora é o (N)º de (total)." e "Voltou à ordem original."
 
 ## Fica de fora, de propósito
 

@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { secondaryButton } from '../../components/buttonStyles'
 import type { Prescription } from '../../data/types'
 import { type ContentCollection, newId } from '../../domain/edits'
-import { newDraft } from '../../domain/prescriptionDraft'
+import { type Draft, newDraft } from '../../domain/prescriptionDraft'
 import { saveItem } from '../../lib/editsStore'
 import { PrescriptionForm } from './PrescriptionForm'
 
@@ -14,11 +14,13 @@ type Props = {
   kind: Prescription['kind']
   defaultCategory: string
   categories: readonly string[]
+  model?: boolean
+  named?: boolean
   onCreated: (item: Prescription) => void
 }
 
-export function NewItem({ collection, label, heading, kind, defaultCategory, categories, onCreated }: Props) {
-  const [draft, setDraft] = useState<ReturnType<typeof newDraft> | null>(null)
+export function NewItem({ collection, label, heading, kind, defaultCategory, categories, model, named, onCreated }: Props) {
+  const [draft, setDraft] = useState<Draft | null>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   function done(saved: Prescription | null) {
@@ -36,6 +38,7 @@ export function NewItem({ collection, label, heading, kind, defaultCategory, cat
           current={null}
           categories={categories}
           heading={heading}
+          model={model}
           onSave={(value) => saveItem(collection, value)}
           onDone={done}
         />
@@ -44,7 +47,7 @@ export function NewItem({ collection, label, heading, kind, defaultCategory, cat
   }
 
   return (
-    <button ref={buttonRef} type="button" onClick={() => setDraft(newDraft(newId(), kind, defaultCategory))} className={secondaryButton}>
+    <button ref={buttonRef} type="button" aria-label={named ? heading : undefined} onClick={() => setDraft(newDraft(newId(), kind, defaultCategory))} className={secondaryButton}>
       {label}
     </button>
   )

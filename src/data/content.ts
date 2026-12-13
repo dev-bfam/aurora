@@ -1,9 +1,11 @@
 import type { Content, ContentCollection } from '../domain/edits'
-import { CATALOG } from './catalog'
+import { CATALOG, COLLECTIONS } from './catalog'
 import { EXAM_TEMPLATES } from './examTemplates'
 import type { Prescription } from './types'
 
-const EXAM_CATEGORY = 'Exame físico'
+export const EXAM_CATEGORY = 'Exame físico'
+
+export const LIST_NAME = { ...Object.fromEntries(COLLECTIONS.map((c) => [c.id, c.label])), exames: EXAM_CATEGORY } as Readonly<Record<ContentCollection, string>>
 
 export const BASE_CONTENT: Content = {
   ...CATALOG,

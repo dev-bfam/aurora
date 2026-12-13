@@ -15,13 +15,14 @@ type Props = {
   collection: ContentCollection
   item: Prescription
   categories: readonly string[]
+  model?: boolean
   onGone: (item: Prescription, text: string) => void
   children: ReactNode
 }
 
 const FAILED = 'Não deu para guardar neste aparelho.'
 
-export function ItemEditor({ collection, item, categories, onGone, children }: Props) {
+export function ItemEditor({ collection, item, categories, model, onGone, children }: Props) {
   const [mode, setMode] = useState<'view' | 'edit' | 'history'>('view')
   const [notice, setNotice] = useState<{ text: string; undo: boolean } | null>(null)
   const editRef = useRef<HTMLButtonElement>(null)
@@ -53,6 +54,7 @@ export function ItemEditor({ collection, item, categories, onGone, children }: P
         current={item}
         categories={categories}
         heading={`Alterar: ${item.title}`}
+        model={model}
         onSave={(value) => saveItem(collection, value)}
         onDone={(saved) => settle(saved && { text: 'Alteração salva.', undo: true })}
       />
@@ -85,7 +87,7 @@ export function ItemEditor({ collection, item, categories, onGone, children }: P
               Voltar ao original
             </button>
           )}
-          <button type="button" onClick={() => (deleteItem(collection, item.id) ? onGone(item, `“${item.title}” apagada.`) : setNotice({ text: FAILED, undo: false }))} className={secondaryButton}>
+          <button type="button" onClick={() => (deleteItem(collection, item.id) ? onGone(item, `Você apagou “${item.title}”.`) : setNotice({ text: FAILED, undo: false }))} className={secondaryButton}>
             Apagar
           </button>
         </div>

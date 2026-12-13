@@ -17,10 +17,12 @@ Instalado, o app abre sem internet.
 
 ## O que fica guardado
 
-- Fica no aparelho: o perfil do médico, o tema, as favoritas e as receitas que você alterar,
-  criar ou apagar.
+- Fica no aparelho: o perfil do médico, o tema, as favoritas, as receitas e os modelos que
+  você alterar, criar ou apagar, os itens que você salvar na prescrição hospitalar e a ordem
+  que você escolher.
 - Não fica em lugar nenhum: nada do paciente. Exame, atestado e prescrição hospitalar somem
-  ao fechar o app.
+  ao fechar o app. O único texto da prescrição que fica é o que você salvar com "Salvar":
+  por isso, não salve nada do paciente.
 
 ## Mudar uma receita
 
@@ -39,8 +41,27 @@ Para criar, toque em "+ Nova receita" na lista. Para apagar, "Apagar" na receita
 "Desfazer" aparece em seguida, e as apagadas ficam em Mais, "Suas edições", com
 "Restaurar".
 
+Os modelos de exame físico e de conduta, na tela Plantão, mudam do mesmo jeito: "Alterar"
+e "Apagar" no modelo aberto, e "+ Novo modelo" para criar.
+
+Editou o texto de uma receita para copiar e quer guardar essa versão? "Salvar como nova em
+Minhas" cria uma receita nova com ela; a de origem não muda. Com o peso preenchido o botão
+não aparece, porque o texto calculado traz a dose daquela criança: apague o peso e edite de
+novo para salvar.
+
 Se uma receita sair da lista que está na tela (por exemplo, porque mudou de categoria), um
 aviso aparece no topo da lista, com "Desfazer".
+
+## Itens salvos da prescrição hospitalar
+
+Em Antibióticos e em Itens adicionais, "Salvar" ao lado de um item guarda aquele texto no
+aparelho. Ele aparece em "Meus salvos", logo abaixo: um toque põe o item na prescrição.
+"Remover" tira dos salvos, e "Desfazer" traz de volta. Cabem 50 itens por lista.
+
+## Mudar a ordem
+
+Em Mais, "Ordem", escolha a lista (categorias, modelos, calculadoras ou escores) e use
+"Subir" e "Descer". "Voltar à ordem original" desfaz tudo naquela lista.
 
 ## Levar as alterações para outro aparelho
 
@@ -51,6 +72,7 @@ Até a sincronização automática chegar, celular e computador só ficam iguais
 2. Mande o arquivo para o outro aparelho (por e-mail para você mesma, por exemplo).
 3. No outro aparelho: Mais, "Suas edições", "Importar cópia" e escolha o arquivo.
 
-Importar junta a cópia ao que já existe no aparelho, sem apagar nada; se a mesma receita
-mudou nos dois, vale a alteração mais recente. Exportar de vez em quando também serve de
+A cópia leva também os itens salvos e a ordem. Importar junta a cópia ao que já existe no
+aparelho, sem apagar nada; se a mesma receita mudou nos dois, vale a alteração mais
+recente, e a ordem de uma lista que você já arrumou neste aparelho fica como está. Exportar de vez em quando também serve de
 cópia de segurança.

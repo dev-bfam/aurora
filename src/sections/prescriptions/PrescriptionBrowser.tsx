@@ -12,8 +12,8 @@ import type { Prescription } from '../../data/types'
 import { findLog, type ItemStatus, statusOf } from '../../domain/edits'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
 import { undoLast, useEditsState } from '../../lib/editsStore'
-import { favoritesFirst } from '../../lib/favorites'
-import { useFavorites } from '../../lib/useFavorites'
+import { favoritesFirst, useFavorites } from '../../lib/favorites'
+import { byText, useOrdered } from '../../lib/order'
 import { SEARCH_INPUT_ID } from '../../lib/useShortcuts'
 import { ItemEditor } from '../editor/ItemEditor'
 import { NewItem } from '../editor/NewItem'
@@ -45,7 +45,7 @@ type Props = {
 }
 
 export function PrescriptionBrowser({ collection, list, state, onChange, level }: Props) {
-  const names = useMemo(() => categoriesOf(list), [list])
+  const names = useOrdered(`categorias:${collection}`, useMemo(() => categoriesOf(list), [list]), byText)
   const categories = useMemo(
     () => [
       { id: '', label: 'Todas' },
@@ -56,8 +56,8 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
   )
   const [favorites, toggleFavorite] = useFavorites()
   const { edits } = useEditsState()
-  const [gone, setGone] = useState<{ item: Prescription; text: string } | null>(null)
-  const goneRef = useRef<HTMLParagraphElement>(null)
+  const [notice, setNotice] = useState<{ item?: Prescription; text: string } | null>(null)
+  const noticeRef = useRef<HTMLParagraphElement>(null)
   const onlyFavorites = state.category === FAVORITES
   const found = useMemo(() => {
     const base = onlyFavorites ? list.filter((p) => favorites.has(p.id)) : list
@@ -80,7 +80,12 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
 
   function favorite(id: string, index: number) {
     const leavesList = onlyFavorites && favorites.has(id)
-    flushSync(() => toggleFavorite(id))
+    let saved = false
+    flushSync(() => {
+      saved = toggleFavorite(id)
+      if (!saved) setNotice({ text: 'Não deu para guardar a favorita neste aparelho.' })
+    })
+    if (!saved) return noticeRef.current?.focus()
     if (!leavesList) return
     const stars = listRef.current?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]') ?? []
     ;(stars[Math.min(index, stars.length - 1)] ?? clearRef.current)?.focus()
@@ -93,8 +98,8 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
   }
 
   function announce(item: Prescription, text: string) {
-    flushSync(() => setGone({ item, text }))
-    goneRef.current?.focus()
+    flushSync(() => setNotice({ item, text }))
+    noticeRef.current?.focus()
   }
 
   function showItem(item: Prescription, filter: Partial<BrowserState>) {
@@ -105,7 +110,7 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
   function undoGone(item: Prescription) {
     if (!undoLast(collection, item.id)) return announce(item, 'Não deu para desfazer neste aparelho.')
     flushSync(() => {
-      setGone(null)
+      setNotice(null)
       onChange({ open: [...state.open.filter((o) => o !== item.id), item.id] })
     })
     if (!focusItem(item.id)) searchRef.current?.focus()
@@ -159,12 +164,14 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
         />
       </div>
       <div role="status" className="empty:hidden">
-        {gone && (
-          <p ref={goneRef} tabIndex={-1} className="mt-3 flex flex-wrap items-center gap-3">
-            <span>{gone.text}</span>
-            <button type="button" onClick={() => undoGone(gone.item)} className={secondaryButton}>
-              Desfazer
-            </button>
+        {notice && (
+          <p ref={noticeRef} tabIndex={-1} className="mt-3 flex flex-wrap items-center gap-3">
+            <span>{notice.text}</span>
+            {notice.item && (
+              <button type="button" onClick={() => notice.item && undoGone(notice.item)} className={secondaryButton}>
+                Desfazer
+              </button>
+            )}
           </p>
         )}
       </div>

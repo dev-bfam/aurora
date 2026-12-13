@@ -1,6 +1,6 @@
 // O navegador pode recusar o armazenamento (dados do site bloqueados, modo restrito).
-// Nesse caso o app segue funcionando, só não lembra o perfil, o tema, os favoritos nem as
-// edições; quem salva uma edição recebe o aviso de que ela não ficou guardada.
+// Nesse caso o app segue funcionando, só não lembra o perfil e o tema; quem salva uma
+// edição, uma favorita, um item da prescrição ou a ordem recebe o aviso de que não ficou guardado.
 
 export type Reader = Pick<Storage, 'getItem'>
 export type Writer = Pick<Storage, 'setItem'>

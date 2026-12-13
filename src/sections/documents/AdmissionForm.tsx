@@ -1,6 +1,6 @@
 import { type ReactNode, type Ref, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { primaryButton } from '../../components/buttonStyles'
+import { primaryButton, smallButton } from '../../components/buttonStyles'
 import { Choices } from '../../components/Choices'
 import { Field, inputClass, textareaClass } from '../../components/Field'
 import {
@@ -32,8 +32,6 @@ import { useListFocus } from '../../lib/useListFocus'
 
 type Props = { value: Admission; onChange: (value: Admission) => void }
 type Patch = (patch: Partial<Admission>) => void
-
-const button = 'min-h-11 rounded-sm border border-tinta-2 px-3 font-semibold hover:bg-filete'
 
 function toggle(list: readonly string[], value: string): string[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
@@ -74,6 +72,7 @@ export function AdmissionForm({ value: a, onChange }: Props) {
           quick={ANTIBIOTICS}
           freeLabel="ATB livre"
           placeholder="Ex: Ceftriaxona 2g + SF 250ml EV 1x/dia"
+          savedKind="antibiotics"
           action={<MedicineSearch onInsert={(text) => set({ antibiotics: [...a.antibiotics, text] })} />}
         />
       </Section>
@@ -111,6 +110,7 @@ export function AdmissionForm({ value: a, onChange }: Props) {
           quick={EXTRAS}
           freeLabel="Item livre"
           placeholder="Descreva o item..."
+          savedKind="extras"
           action={<MedicineSearch onInsert={(text) => set({ extras: [...a.extras, text] })} />}
         />
       </Section>
@@ -129,7 +129,7 @@ export function AdmissionForm({ value: a, onChange }: Props) {
             setNothing(false)
             onChange(emptyAdmission())
           }}
-          className={button}
+          className={smallButton}
         >
           Limpar
         </button>
@@ -357,7 +357,7 @@ function InsulinRows({ a, set }: { a: Admission; set: Patch }) {
                 setRows(a.insulin.filter((_, j) => j !== i))
                 focus.focusAfterRemoving(i, a.insulin.length - 1)
               }}
-              className={`${button} justify-self-start`}
+              className={`${smallButton} justify-self-start`}
             >
               Remover
             </button>
@@ -372,11 +372,11 @@ function InsulinRows({ a, set }: { a: Admission; set: Patch }) {
             setRows([...a.insulin, { range: '', dose: '' }])
             focus.focusAdded(a.insulin.length + 1)
           }}
-          className={button}
+          className={smallButton}
         >
           + Adicionar faixa
         </button>
-        <button type="button" onClick={() => setRows([...PROTOCOLS[a.protocol].rows])} className={button}>
+        <button type="button" onClick={() => setRows([...PROTOCOLS[a.protocol].rows])} className={smallButton}>
           Restaurar protocolo
         </button>
       </div>

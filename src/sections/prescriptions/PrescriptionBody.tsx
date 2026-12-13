@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { secondaryButton } from '../../components/buttonStyles'
 import { Choices } from '../../components/Choices'
 import { CopyButton } from '../../components/CopyButton'
@@ -7,6 +8,7 @@ import type { Item, PediatricDose, Prescription } from '../../data/types'
 import { emergencyText, homeText, pediatricText } from '../../domain/copyText'
 import { applySwap, MIN_WEIGHT_KG, needsWeight, swapFor, weighText } from '../../domain/mineDose'
 import { formatDose, parseWeight, pediatricDose } from '../../domain/pediatricDose'
+import { SaveAsNew } from '../editor/SaveAsNew'
 import { PrintPrescription } from './PrintPrescription'
 import { WeightField } from './WeightField'
 
@@ -39,7 +41,24 @@ function TextBody({ prescription: p }: { prescription: Extract<Prescription, { k
   const result = kg !== null && kg >= MIN_WEIGHT_KG ? weighText(base, kg) : null
   const text = result ? result.text : base
   const [edited, setEdited] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [savedAs, setSavedAs] = useState<string | null>(null)
+  const saveRef = useRef<HTMLButtonElement>(null)
+  const savedRef = useRef<HTMLParagraphElement>(null)
   const editId = useId()
+
+  function doneSaving(item: Prescription | null) {
+    flushSync(() => {
+      setSaving(false)
+      if (!item) return
+      setEdited(null)
+      setSavedAs(item.title)
+    })
+    if (item) savedRef.current?.focus()
+    else saveRef.current?.focus()
+  }
+
+  if (saving && edited !== null) return <SaveAsNew title={p.title} category={p.category} cid={p.cid} text={edited} onDone={doneSaving} />
 
   return (
     <div className="grid gap-4">
@@ -70,11 +89,29 @@ function TextBody({ prescription: p }: { prescription: Extract<Prescription, { k
         <PrintPrescription title={p.title} text={edited ?? text} category={p.category} cid={p.cid} />
         <button
           type="button"
-          onClick={() => setEdited(edited === null ? text : null)}
+          onClick={() => {
+            setSavedAs(null)
+            setEdited(edited === null ? text : null)
+          }}
           className={secondaryButton}
         >
           {edited === null ? 'Editar' : 'Descartar edição'}
         </button>
+        {edited !== null && !result?.calculated && (
+          <button ref={saveRef} type="button" onClick={() => setSaving(true)} className={secondaryButton}>
+            Salvar como nova em Minhas
+          </button>
+        )}
+      </div>
+      {edited !== null && result?.calculated && (
+        <p className="text-sm text-tinta-2">Para salvar como nova em Minhas, edite sem o peso: com ele, o texto traz a dose desta criança.</p>
+      )}
+      <div role="status" className="empty:hidden">
+        {savedAs !== null && (
+          <p ref={savedRef} tabIndex={-1}>
+            “{savedAs}” salva em Minhas.
+          </p>
+        )}
       </div>
       {edited === null ? (
         <pre className="font-sans text-base leading-relaxed break-words whitespace-pre-wrap">{text}</pre>

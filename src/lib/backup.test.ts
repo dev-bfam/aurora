@@ -8,7 +8,7 @@ const edits = record(emptyEdits(), 'minhas', 'u1', {
   action: 'set',
   value: { id: 'u1', category: 'DOR', title: 'Dor', kind: 'text', text: 'Dipirona' },
 })
-const data = { edits, profile: { ...EMPTY_PROFILE, name: 'Dra. Teste' }, favorites: ['rx1'] }
+const data = { edits, profile: { ...EMPTY_PROFILE, name: 'Dra. Teste' }, favorites: ['rx1'], saved: { antibiotics: ['Ceftriaxona 1g EV 12/12h'], extras: [] }, order: [['escores', ['gcs', 'cha2ds2']] as const] }
 
 describe('cópia das edições em arquivo', () => {
   it('o arquivo exportado volta igual ao importar', () => {
@@ -30,5 +30,11 @@ describe('cópia das edições em arquivo', () => {
     const read = readBackup(text)
     expect(read?.profile).toEqual({ name: '', crm: 'x'.repeat(160), city: '', header: '' })
     expect(read?.favorites).toEqual(['rx1'])
+  })
+
+  it('cópia feita antes dos itens salvos e da ordem ainda entra, com os dois vazios', () => {
+    const old = JSON.stringify({ app: 'aurora', version: 1, edits, profile: EMPTY_PROFILE, favorites: [] })
+    expect(readBackup(old)?.saved).toEqual({ antibiotics: [], extras: [] })
+    expect(readBackup(old)?.order).toEqual([])
   })
 })

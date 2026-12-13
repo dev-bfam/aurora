@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+import { smallButton } from '../../components/buttonStyles'
 import { textareaClass } from '../../components/Field'
 import type { Choice } from '../../domain/admission'
+import type { SavedKind } from '../../lib/savedItems'
 import { useListFocus } from '../../lib/useListFocus'
-
-const smallButton = 'min-h-11 rounded-sm border border-tinta-2 px-3 font-semibold hover:bg-filete'
+import { SavedShortcuts, useSaving } from './SavedShortcuts'
 
 type Props = {
   itemLabel: string
@@ -13,10 +14,12 @@ type Props = {
   freeLabel: string
   placeholder: string
   action?: ReactNode
+  savedKind?: SavedKind
 }
 
-export function EditableList({ itemLabel, items, onChange, quick, freeLabel, placeholder, action }: Props) {
+export function EditableList({ itemLabel, items, onChange, quick, freeLabel, placeholder, action, savedKind }: Props) {
   const focus = useListFocus<HTMLTextAreaElement>()
+  const saving = useSaving(savedKind)
 
   function add(text: string) {
     onChange([...items, text])
@@ -43,14 +46,16 @@ export function EditableList({ itemLabel, items, onChange, quick, freeLabel, pla
                 onChange={(e) => onChange(items.map((t, j) => (j === i ? e.target.value : t)))}
                 className={textareaClass}
               />
-              <button
-                type="button"
-                aria-label={`Remover ${itemLabel.toLowerCase()} ${i + 1}`}
-                onClick={() => remove(i)}
-                className={`${smallButton} flex-none`}
-              >
-                Remover
-              </button>
+              <div className="flex flex-none flex-col gap-2">
+                {saving && (
+                  <button type="button" aria-label={`Salvar ${itemLabel.toLowerCase()} ${i + 1} para as próximas`} aria-describedby={saving.hintId} onClick={() => saving.save(text)} className={smallButton}>
+                    Salvar
+                  </button>
+                )}
+                <button type="button" aria-label={`Remover ${itemLabel.toLowerCase()} ${i + 1}`} onClick={() => remove(i)} className={smallButton}>
+                  Remover
+                </button>
+              </div>
             </li>
           ))}
         </ul>
@@ -66,6 +71,7 @@ export function EditableList({ itemLabel, items, onChange, quick, freeLabel, pla
         </button>
         {action}
       </div>
+      {saving && <SavedShortcuts saving={saving} onInsert={add} />}
     </div>
   )
 }

@@ -14,11 +14,13 @@ type Props = {
   current: Prescription | null
   categories: readonly string[]
   heading: string
+  model?: boolean
+  note?: string
   onSave: (value: Prescription) => boolean
   onDone: (saved: Prescription | null) => void
 }
 
-export function PrescriptionForm({ collection, initial, current, categories, heading, onSave, onDone }: Props) {
+export function PrescriptionForm({ collection, initial, current, categories, heading, model, note, onSave, onDone }: Props) {
   const [draft, setDraft] = useState(initial)
   const [errors, setErrors] = useState<DraftErrors>({})
   const [warnings, setWarnings] = useState<readonly string[]>([])
@@ -59,10 +61,15 @@ export function PrescriptionForm({ collection, initial, current, categories, hea
   return (
     <fieldset className="grid gap-4">
       <legend className="mb-2 text-lg font-semibold">{heading}</legend>
-      <Field id={f.fieldId('title')} label={collection === 'exames' ? 'Nome do modelo' : 'Nome'} hint={<ErrorText f={f} path="title" />}>
-        <input ref={titleRef} {...invalidProps(f, 'title')} value={draft.title} onChange={(e) => change({ title: e.target.value })} className={inputClass} />
+      {note && (
+        <p id={`${id}-nota`} className="font-semibold text-cuidado">
+          {note}
+        </p>
+      )}
+      <Field id={f.fieldId('title')} label={model ? 'Nome do modelo' : 'Nome'} hint={<ErrorText f={f} path="title" />}>
+        <input ref={titleRef} {...invalidProps(f, 'title', note ? `${id}-nota` : undefined)} value={draft.title} onChange={(e) => change({ title: e.target.value })} className={inputClass} />
       </Field>
-      {collection !== 'exames' && (
+      {!model && (
         <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Field id={f.fieldId('category')} label="Categoria" hint={<ErrorText f={f} path="category" />}>
             <input

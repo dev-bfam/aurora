@@ -12,12 +12,13 @@ type Props = { draft: Draft; onChange: (patch: Partial<Draft>) => void; f: Field
 
 const PREVIEW_KG = 10
 
-export function invalidProps(f: FieldHelpers, path: string) {
+export function invalidProps(f: FieldHelpers, path: string, noteId?: string) {
   const invalid = Boolean(f.error(path))
+  const described = [invalid ? `${f.fieldId(path)}-erro` : '', noteId ?? ''].filter(Boolean).join(' ')
   return {
     id: f.fieldId(path),
     'aria-invalid': invalid || undefined,
-    'aria-describedby': invalid ? `${f.fieldId(path)}-erro` : undefined,
+    'aria-describedby': described || undefined,
   }
 }
 

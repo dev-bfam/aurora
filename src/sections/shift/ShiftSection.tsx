@@ -1,11 +1,12 @@
 import { useMemo } from 'react'
-import { Choices } from '../../components/Choices'
-import { CopyBlock } from '../../components/CopyBlock'
 import { CONDUCT_CATEGORY } from '../../data/catalog'
+import { EXAM_CATEGORY } from '../../data/content'
 import { type Exam, normalExam } from '../../domain/physicalExam'
 import { useContent } from '../../lib/editsStore'
+import { byId, useOrdered } from '../../lib/order'
 import { type BrowserState, EMPTY_BROWSER, PrescriptionBrowser } from '../prescriptions/PrescriptionBrowser'
 import { ExamBuilder } from './ExamBuilder'
+import { ModelSection } from './ModelSection'
 
 export type ShiftState = { exam: Exam; examOpen: string; conduct: string; browser: BrowserState }
 
@@ -13,7 +14,7 @@ export function initialShift(): ShiftState {
   return { exam: normalExam(), examOpen: '', conduct: '', browser: EMPTY_BROWSER }
 }
 
-const SURGERY = 'cirurgia'
+const SURGERY = { id: 'cirurgia', label: 'Cirurgia' }
 
 type Props = { state: ShiftState; onChange: (patch: Partial<ShiftState>) => void }
 
@@ -26,53 +27,39 @@ export function ShiftSection({ state, onChange }: Props) {
     }),
     [content.minhas],
   )
-  const examOptions = [...content.exames.map((t) => ({ id: t.id, label: t.title })), { id: SURGERY, label: 'Cirurgia' }]
-  const template = content.exames.find((t) => t.id === state.examOpen)
-  const conduct = conducts.find((p) => p.id === state.conduct)
+  const exams = useOrdered('modelos:exames', content.exames, byId)
+  const orderedConducts = useOrdered('modelos:condutas', conducts, byId)
+
   return (
     <>
       <h1 className="text-2xl leading-tight font-semibold">Plantão</h1>
 
-      <section aria-labelledby="exame-titulo" className="mt-6">
-        <h2 id="exame-titulo" className="text-xl font-semibold">
-          Exame físico
-        </h2>
-        <div className="mt-3">
-          <Choices
-            label="Modelo de exame físico"
-            hideLabel
-            options={examOptions}
-            isPressed={(id) => id === state.examOpen}
-            onPress={(id) => onChange({ examOpen: id === state.examOpen ? '' : id })}
-          />
-        </div>
-        {template?.kind === 'text' && (
-          <div className="mt-4">
-            <CopyBlock text={template.text} label="Copiar exame físico" />
-          </div>
-        )}
-        {state.examOpen === SURGERY && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
-      </section>
+      <ModelSection
+        id="exame"
+        title="Exame físico"
+        collection="exames"
+        category={EXAM_CATEGORY}
+        models={exams}
+        extra={SURGERY}
+        selected={state.examOpen}
+        onSelect={(examOpen) => onChange({ examOpen })}
+        copyLabel="Copiar exame físico"
+        className="mt-6"
+      >
+        {state.examOpen === SURGERY.id && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
+      </ModelSection>
 
-      <section aria-labelledby="conduta-titulo" className="mt-10">
-        <h2 id="conduta-titulo" className="text-xl font-semibold">
-          Conduta
-        </h2>
-        <div className="mt-3">
-          <Choices
-            label="Conduta"
-            hideLabel
-            options={conducts.map((p) => ({ id: p.id, label: p.title }))}
-            isPressed={(id) => id === state.conduct}
-            onPress={(id) => onChange({ conduct: id === state.conduct ? '' : id })}
-          />
-        </div>
-        {conduct?.kind === 'text' && (
-          <div className="mt-4">
-            <CopyBlock text={conduct.text} label="Copiar conduta" />
-          </div>
-        )}
-      </section>
+      <ModelSection
+        id="conduta"
+        title="Conduta"
+        collection="minhas"
+        category={CONDUCT_CATEGORY}
+        models={orderedConducts}
+        selected={state.conduct}
+        onSelect={(conduct) => onChange({ conduct })}
+        copyLabel="Copiar conduta"
+        className="mt-10"
+      />
 
       <section aria-labelledby="receitas-titulo" className="mt-10">
         <h2 id="receitas-titulo" className="mb-3 text-xl font-semibold">

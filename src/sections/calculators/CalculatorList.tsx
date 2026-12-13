@@ -1,7 +1,8 @@
 import { Segmented } from '../../components/Segmented'
 import { SCORES } from '../../domain/scores'
+import { byId, useOrdered } from '../../lib/order'
 import { routeHref } from '../../lib/route'
-import { GROUPS } from './catalog'
+import { type CalculatorDef, GROUPS } from './catalog'
 
 export type Tab = 'calculadoras' | 'escores'
 
@@ -13,6 +14,7 @@ const TABS = [
 type Entry = { id: string; title: string; description: string }
 
 export function CalculatorList({ tab, onTab, onOpen }: { tab: Tab; onTab: (tab: Tab) => void; onOpen: () => void }) {
+  const scores = useOrdered('escores', SCORES, byId)
   return (
     <>
       <h1 className="text-2xl leading-tight font-semibold">Cálculos</h1>
@@ -21,17 +23,22 @@ export function CalculatorList({ tab, onTab, onOpen }: { tab: Tab; onTab: (tab: 
       </div>
       <div onClick={onOpen}>
         {tab === 'escores' ? (
-          <Entries entries={SCORES} className="mt-6" />
+          <Entries entries={scores} className="mt-6" />
         ) : (
-          GROUPS.map((group) => (
-            <section key={group.title} aria-label={group.title} className="mt-6">
-              <h2 className="text-sm font-semibold text-tinta-2">{group.title}</h2>
-              <Entries entries={group.calculators} className="mt-1" />
-            </section>
-          ))
+          GROUPS.map((group) => <Group key={group.title} title={group.title} calculators={group.calculators} />)
         )}
       </div>
     </>
+  )
+}
+
+function Group({ title, calculators }: { title: string; calculators: readonly CalculatorDef[] }) {
+  const entries = useOrdered(`calculadoras:${title}`, calculators, byId)
+  return (
+    <section aria-label={title} className="mt-6">
+      <h2 className="text-sm font-semibold text-tinta-2">{title}</h2>
+      <Entries entries={entries} className="mt-1" />
+    </section>
   )
 }
 

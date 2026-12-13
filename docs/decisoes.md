@@ -628,3 +628,75 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
     outra conta ela descreve e entra no código, com teste.
   - Texto mais bonito. Recomendação: só na tela, se for o caso; o que ela copia vai para
     um sistema de texto simples, e negrito ou cor não passariam.
+
+## D27 — Editor no aparelho (etapa 2, segunda parte)
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("Seguir com a parte 2"), dentro do escopo de
+  D26: ela muda tudo o que é texto e dose; cálculos e escores ficam no código.
+- **Decisão:**
+  - Modelos do Plantão. Em "Exame físico", "Simples" e "Completa" ganham "Alterar" e
+    "Apagar", e "+ Novo modelo" cria outro; o gerador "Cirurgia" continua no código. Em
+    "Conduta", o mesmo. O formulário do modelo só pede nome e texto. No original, os
+    modelos novos de exame ficavam numa barra chamada "anamnese", ao lado de Simples,
+    Completa e Cirurgia; aqui essa barra é o Exame físico (D17). Os modelos de conduta
+    continuam em Minhas, na categoria CONDUTAS, e por isso também aparecem em Receitas.
+  - "Salvar como nova em Minhas": na receita de texto editada para copiar (D22), guarda a
+    versão editada como receita nova em Minhas, com nome e categoria que ela escolhe. A
+    receita de origem não muda. Com o peso preenchido, o botão não aparece: o texto
+    calculado traz a dose daquela criança, sem o "POR KG", e viraria a dose de todas as
+    seguintes. Ela edita sem o peso para salvar.
+  - Itens salvos da prescrição hospitalar. "Salvar" em cada antibiótico e em cada item
+    adicional guarda aquele texto no aparelho. "Meus salvos" mostra os guardados: um toque
+    põe o item na prescrição, e "Remover" tira dos salvos, com "Desfazer". Até 50 por
+    lista, 300 caracteres cada, sem repetir. No original eram as mesmas duas listas.
+  - Ordem. Em Mais, "Ordem": ela escolhe a lista (as categorias de cada lista de receitas,
+    os modelos de exame físico e de conduta, cada grupo de calculadoras e os escores) e
+    muda com "Subir" e "Descer"; "Voltar à ordem original" desfaz. O que for criado depois
+    entra no fim. A ordem das abas continua fixa (D17).
+  - A cópia em arquivo (D26) leva também os itens salvos e a ordem. Cópia antiga, sem
+    eles, ainda entra. Importar junta os salvos; da ordem, só traz a das listas que este
+    aparelho ainda não arrumou, para não desfazer o que ela arrumou aqui.
+  - Favoritos, salvos e ordem passaram a usar a mesma peça de guardar: toda gravação
+    parte do que está guardado agora, como as edições (D26), e outra janela aberta se
+    atualiza sozinha.
+- **Por quê:** completa o que o original deixava ela mudar no plantão. A ordem e os salvos
+  poupam toques em cada atendimento.
+- **Segurança:**
+  - Item salvo e receita salva como nova são texto livre: o app não tem como saber se ali
+    há dado do paciente. Por isso salvar é sempre um toque dela, nunca automático, e há
+    aviso nos dois: no bloco "Meus salvos" ("Não salve nada do paciente."), que o leitor
+    de tela lê junto com cada "Salvar", e no alto do formulário da receita nova. O resto
+    da prescrição continua só na memória (D18).
+  - Salvos e ordem não têm número de versão, como as edições têm: uma janela aberta com
+    uma versão antiga do app, ao gravar, descarta o que não conhece. Hoje não há o que
+    perder; se uma versão futura mudar o formato deles, precisa de número de versão antes.
+  - A ordem é guardada como lista de pares, e não como objeto com o nome da lista na
+    chave: o nome vem do aparelho ou do arquivo, e um nome como "__proto__" numa chave de
+    objeto mexeria em todos os objetos do app.
+  - Salvos e ordem lidos do aparelho ou do arquivo passam por limpeza (tipo, tamanho,
+    repetição e quantidade); o que não passa é descartado.
+- **Alternativas:**
+  - Arrastar para mudar a ordem, como no original. Descartada: no celular, arrastar briga
+    com a rolagem, não funciona com teclado nem com leitor de tela, e solta no lugar
+    errado com facilidade. "Subir" e "Descer" fazem o mesmo, um passo por toque.
+  - Botões de ordem dentro de cada lista. Descartada: encheriam a tela do plantão de
+    botões usados uma vez.
+  - Salvar os itens da prescrição sozinho, como histórico. Descartada: guardaria texto que
+    pode ter dado do paciente.
+- **Perde-se:** arrastar; o "✕" ao lado de cada modelo do original, que apagava sem abrir
+  (aqui "Apagar" fica no modelo aberto, com "Desfazer").
+- **Conferido:** testes da peça de guardar (lê de novo antes de gravar, não perde o valor
+  quando o navegador recusa), dos salvos (limites, repetição, limpeza, juntar), da ordem
+  (aplicar, subir e descer, nomes perigosos, juntar) e da cópia antiga sem salvos e sem
+  ordem; da importação que avisa o que não ficou guardado; na tela, todo o caminho de cada
+  parte; e a bateria de larguras, agora com 26 telas, incluindo modelo aberto, salvos com
+  item longo e a lista de escores na Ordem.
+- **Revisão independente (2026-12-12):** achou 9 pontos, todos corrigidos e conferidos na
+  tela. Os dois graves: trocar de modelo com o formulário aberto levava o texto do
+  anterior, e salvar ali gravaria um modelo por cima do outro (o "Desfazer" também ia
+  junto); e "Salvar como nova" guardava o texto já calculado pelo peso de uma criança. Os
+  outros: importação que dizia "importada" quando salvos ou ordem não ficavam guardados;
+  favorita que não ficava guardada sem aviso; o aviso dos salvos longe do botão para quem
+  usa leitor de tela; mensagens repetidas que o leitor não relia; dois botões com o mesmo
+  nome; o CID perdido ao salvar como nova; e repetições e sobras no código. Contraste dos
+  avisos novos medido nos dois temas: o menor é 5,93:1.
