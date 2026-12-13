@@ -5,8 +5,8 @@ e no computador, também sem internet.
 
 ## Onde estamos
 
-- **Fase:** etapa 1 de 3, o app com todo o conteúdo do MedDeck, só para leitura e
-  funcionando sem internet.
+- **Fase:** etapa 1 de 3 concluída: o app com todo o conteúdo do MedDeck, só para leitura
+  e funcionando sem internet. A etapa 2 é o editor.
 - **Último passo (2026-12-12):** o app abre na tela Plantão, na ordem de trabalho da
   usuária: exame físico (textos prontos e o gerador "Cirurgia"), conduta e receitas, com
   as categorias em botões e cada receita abrindo no lugar (D17). Nada de paciente é
@@ -16,16 +16,16 @@ e no computador, também sem internet.
   perfil do médico e o tema (D21). As receitas se imprimem com atestado junto e se
   editam antes de copiar (D22), e a prescrição hospitalar está em Documentos (D23). Por
   fim, entraram os favoritos, a busca de medicação no app e nos sites de consulta, e os
-  atalhos de teclado (D24). Antes, no mesmo dia, entraram os 13 escores e a cor das
+  atalhos de teclado (D24). A "prescrição combinada" ficou de fora, porque no original
+  ela nunca chega à tela (D25). Antes, no mesmo dia, entraram os 13 escores e a cor das
   categorias (D15, D16). Tudo se soma às 19 calculadoras e às 171 receitas (Minhas 83,
   Adulto 41, Pediatria 47), que já tinham:
   - busca que ignora acento;
   - dose de pediatria pelo peso;
   - cópia no formato do original.
-- **Próximo passo:** o resto da etapa 1:
-  - juntar receitas inteiras num texto só ("prescrição combinada"), o último item da
-    etapa 1;
-  - depois, o editor de receitas (etapa 2), com a ordem das categorias e dos escores.
+- **Próximo passo:** o editor (etapa 2): editar e criar receitas, os modelos de
+  anamnese e de conduta, os itens salvos da prescrição hospitalar e a ordem das
+  categorias e dos escores.
 - **Pendências:**
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.

@@ -519,3 +519,23 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
     Num teste esse aviso não chegou, e a lupa não abria a busca de novo. Agora "Fechar",
     "Cancelar", "Imprimir", "Inserir" e Esc tiram a janela na hora, e o foco volta ao
     botão que a abriu.
+
+## D25 — A "prescrição combinada" fica de fora
+
+- **Data:** 2026-12-12. **Aprovou:** Bruno ("Deixar de fora").
+- **Decisão:** o Aurora não ganha a "prescrição combinada", que juntaria várias receitas
+  num texto só para copiar ou imprimir. Com isso, todo o conteúdo do original que existia
+  de verdade está no Aurora, e a etapa 1 fecha.
+- **Por quê:** no original esse recurso nunca chega à tela. A barra com "Copiar tudo",
+  "Imprimir" e "Limpar" existe no código, mas nenhum botão do site a abre, e não há onde
+  marcar receitas para juntar. Mesmo aberta, a parte que monta o texto das receitas de
+  adulto lê um campo que elas não têm e daria erro. O pedido é trazer o que o original
+  tem; construir isso seria inventar um recurso sem saber se ela quer, e pôr mais um
+  controle em cada linha da tela que ela usa com pressa.
+- **Conferido:** lido o código do original como texto (`toggleCombo`, `getComboText`,
+  `combinePrint`, `combineCopy`): nenhuma outra parte do site chama `toggleCombo`.
+- **Alternativas:** construir como recurso novo, com uma caixa de marcar em cada receita e
+  uma barra com "N selecionadas", "Copiar tudo", "Imprimir" e "Limpar". Descartada por
+  agora: não há pedido dela, e hoje cada receita já se copia e se imprime com um toque.
+- **Perde-se:** juntar várias receitas de uma vez. Se ela sentir falta, o desenho entra
+  com o editor (etapa 2), a partir do que ela pedir.

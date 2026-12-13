@@ -56,7 +56,7 @@ original. Em cinco deles a forma de pontuar mudou (D15); estão na lista de revi
 | Ferramenta | Situação |
 |---|---|
 | Imprimir uma receita (Minhas e a parte "para casa" das de adulto), com atestado junto | no ar (D22) |
-| Juntar receitas inteiras num texto só para copiar ou imprimir ("prescrição combinada") | a migrar |
+| Juntar receitas inteiras num texto só para copiar ou imprimir ("prescrição combinada") | fica de fora: no original não chega à tela (D25) |
 | Prescrição hospitalar (internação) | no ar, na aba Documentos (D23), com a busca de medicação (D24); salvar itens para as próximas entra com o editor (etapa 2) |
 | Atestado médico (nome, CPF, CID, dias) | no ar, na aba Documentos (D21); nada do paciente é guardado (D18) |
 | Exame físico: textos "Simples" e "Completa" e o gerador "Cirurgia" | no ar, na tela Plantão (D17); o texto gerado conferido por teste |
@@ -220,3 +220,4 @@ marcá-la."
 
 - A troca de usuários com senha escrita no código, e a sincronização pelo Google Apps
   Script (D9).
+- A "prescrição combinada": no original, nenhum botão abre a barra dela (D25).
