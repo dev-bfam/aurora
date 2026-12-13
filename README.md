@@ -8,7 +8,12 @@ e no computador, também sem internet.
 - **Fase:** as 3 etapas concluídas. A etapa 1 trouxe todo o conteúdo do MedDeck, só para
   leitura e funcionando sem internet; a etapa 2, o editor no aparelho; a etapa 3, a
   sincronização entre aparelhos.
-- **Último passo (2026-12-13):** Plantão e Receitas passaram a usar a largura da tela no
+- **Último passo (2026-12-13):** a cor de destaque virou rosa (D31), escolhida e aprovada
+  pela usuária: rosa claro no tema escuro, rosa forte no claro (rosa claro sobre fundo claro
+  não se lê), e os botões principais em véu rosa, "quase transparente". O tema claro passou
+  do branco para quase-branco; a impressão continua em papel branco. A bateria de telas agora
+  também mede o contraste de cada texto contra o fundo real atrás dele.
+  Antes, no mesmo dia, Plantão e Receitas passaram a usar a largura da tela no
   computador (D30), a pedido da usuária: Exame físico e Conduta lado a lado, categorias em
   fileiras compactas e receitas em colunas. Com o zoom de 67% dela, num monitor de 1366 px, o
   Plantão cai de cerca de 7 telas de rolagem para pouco mais de 2. O celular não mudou.
@@ -50,9 +55,6 @@ e no computador, também sem internet.
 - **Próximo passo:** o Bruno criar a chave de cada aparelho e ligar a sincronização
   ([docs/operacao.md](docs/operacao.md)); depois, as revisões da usuária abaixo.
 - **Pendências:**
-  - A usuária aprovar o rosa (D31): ela escolheu o 2, "mais claro" e "quase transparente".
-    Está pronto no ramo `rosa`, ainda fora do ar; a imagem foi enviada em 2026-12-13. Junto
-    vai o quase-branco do tema claro.
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
   - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da

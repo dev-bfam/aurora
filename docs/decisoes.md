@@ -945,7 +945,8 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
 - **Data:** 2026-12-13. **Pediu:** a usuária: "queria rosa". Entre os três rosas da imagem,
   escolheu o 2, "mas deixa um pouco mais claro", "como se fosse quase transparente, mas
   rosa". Também pediu, pelo Bruno, quase-branco no tema claro em vez de branco.
-  **Aprovou:** falta ela ver a imagem do resultado (enviada em 2026-12-13).
+  **Aprovou:** a usuária, pela imagem do resultado nos dois temas (Bruno: "Aprovou,
+  publica", 2026-12-13).
 - **Decisão:**
   - A cor de destaque, que era verde-água, passa a ser rosa: `#fbbeea`, um rosa claro, no
     tema escuro; `#a12589`, um rosa forte, no tema claro, porque rosa claro sobre fundo claro
