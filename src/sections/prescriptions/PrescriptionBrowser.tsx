@@ -137,7 +137,7 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
                 onChange({ query: '' })
               }
             }}
-            className={inputClass}
+            className={`${inputClass} max-w-3xl`}
           />
         </Field>
         <Choices
@@ -145,6 +145,7 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
           options={categories}
           isPressed={(id) => id === state.category}
           onPress={pickCategory}
+          dense
         />
         {hasPediatric && <WeightField value={state.weight} onChange={(weight) => onChange({ weight })} />}
       </div>
@@ -176,7 +177,7 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
         )}
       </div>
       {found.length > 0 ? (
-        <ul ref={listRef} className="mt-2">
+        <ul ref={listRef} className="mt-2 border-t border-filete lg:grid lg:grid-cols-[repeat(auto-fill,minmax(19rem,1fr))] lg:gap-x-8">
           {found.map((p, i) => (
             <Row
               key={p.id}
@@ -239,8 +240,8 @@ function Row({ prescription: p, collection, status, categories, onGone, weightKg
   const Heading = level === 2 ? 'h2' : 'h3'
 
   return (
-    <li className="border-t border-filete last:border-b">
-      <div className="flex items-start gap-1">
+    <li className={`border-b border-filete ${open ? 'lg:col-span-full' : ''}`}>
+      <div className="flex max-w-3xl items-start gap-1">
         <Heading className="min-w-0 flex-1">
           <button
             type="button"
@@ -279,7 +280,7 @@ function Row({ prescription: p, collection, status, categories, onGone, weightKg
           <Icon name="estrela" filled={favorite} />
         </button>
       </div>
-      <div id={panelId} hidden={!open} className="pt-1 pb-6">
+      <div id={panelId} hidden={!open} className="max-w-3xl pt-1 pb-6">
         {open && (
           <ItemEditor collection={collection} item={p} categories={categories} onGone={onGone}>
             <PrescriptionBody prescription={p} weightKg={weightKg} level={level === 2 ? 3 : 4} />

@@ -8,7 +8,11 @@ e no computador, também sem internet.
 - **Fase:** as 3 etapas concluídas. A etapa 1 trouxe todo o conteúdo do MedDeck, só para
   leitura e funcionando sem internet; a etapa 2, o editor no aparelho; a etapa 3, a
   sincronização entre aparelhos.
-- **Último passo (2026-12-13):** uma regra de segurança na página (D29). Em segundo plano, o
+- **Último passo (2026-12-13):** Plantão e Receitas passaram a usar a largura da tela no
+  computador (D30), a pedido da usuária: Exame físico e Conduta lado a lado, categorias em
+  fileiras compactas e receitas em colunas. Com o zoom de 67% dela, num monitor de 1366 px, o
+  Plantão cai de cerca de 7 telas de rolagem para pouco mais de 2. O celular não mudou.
+  Antes, uma regra de segurança na página (D29). Em segundo plano, o
   app só se conecta com ele mesmo e com o repositório de dados, e só roda o código dele. Isso
   estreita os caminhos por onde a chave da sincronização sairia, mas não fecha todos: a
   decisão diz quais ficam. Antes, a sincronização (D28). Com uma chave em cada aparelho, o que
@@ -43,6 +47,12 @@ e no computador, também sem internet.
 - **Próximo passo:** o Bruno criar a chave de cada aparelho e ligar a sincronização
   ([docs/operacao.md](docs/operacao.md)); depois, as revisões da usuária abaixo.
 - **Pendências:**
+  - A usuária escolher o rosa da cor de destaque: 1 Chiclete, 2 Choque ou 3 Orquídea (imagem
+    enviada em 2026-12-13). Junto entra o quase-branco que ela pediu no tema claro (`#f7f7f5`,
+    com o âmbar escurecido para `#845400` para manter o contraste).
+  - Defeito antigo, achado na revisão da D30: em Favoritos, depois de tirar a estrela de uma
+    receita listada abaixo de uma receita aberta com "Troca de remédio", o foco pode ir para o
+    botão errado (`PrescriptionBrowser.tsx`, a busca da estrela pega qualquer botão marcável).
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
   - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da

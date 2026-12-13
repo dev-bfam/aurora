@@ -15,6 +15,7 @@ export function App() {
   useShortcuts(route.section)
   const [shift, setShift] = useState<ShiftState>(initialShift)
   const [documents, setDocuments] = useState<DocumentsState>(initialDocuments)
+  const wide = route.section === 'plantao' || route.section === 'receitas'
 
   return (
     <PrintProvider>
@@ -24,7 +25,7 @@ export function App() {
           <MedicineSearch iconOnly />
         </header>
         <Nav current={route.section} />
-        <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-12">
+        <main className={`mx-auto w-full max-w-3xl px-4 pt-6 pb-[calc(96px+env(safe-area-inset-bottom))] lg:pb-12 ${wide ? 'lg:max-w-[112rem] lg:px-8' : ''}`}>
           {route.section === 'plantao' ? (
             <ShiftSection state={shift} onChange={(patch) => setShift((current) => ({ ...current, ...patch }))} />
           ) : route.section === 'receitas' ? (

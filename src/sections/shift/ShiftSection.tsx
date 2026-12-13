@@ -34,32 +34,34 @@ export function ShiftSection({ state, onChange }: Props) {
     <>
       <h1 className="text-2xl leading-tight font-semibold">Plantão</h1>
 
-      <ModelSection
-        id="exame"
-        title="Exame físico"
-        collection="exames"
-        category={EXAM_CATEGORY}
-        models={exams}
-        extra={SURGERY}
-        selected={state.examOpen}
-        onSelect={(examOpen) => onChange({ examOpen })}
-        copyLabel="Copiar exame físico"
-        className="mt-6"
-      >
-        {state.examOpen === SURGERY.id && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
-      </ModelSection>
+      <div className="xl:grid xl:grid-cols-2 xl:items-start xl:gap-x-12">
+        <ModelSection
+          id="exame"
+          title="Exame físico"
+          collection="exames"
+          category={EXAM_CATEGORY}
+          models={exams}
+          extra={SURGERY}
+          selected={state.examOpen}
+          onSelect={(examOpen) => onChange({ examOpen })}
+          copyLabel="Copiar exame físico"
+          className="mt-6"
+        >
+          {state.examOpen === SURGERY.id && <ExamBuilder exam={state.exam} onChange={(exam) => onChange({ exam })} />}
+        </ModelSection>
 
-      <ModelSection
-        id="conduta"
-        title="Conduta"
-        collection="minhas"
-        category={CONDUCT_CATEGORY}
-        models={orderedConducts}
-        selected={state.conduct}
-        onSelect={(conduct) => onChange({ conduct })}
-        copyLabel="Copiar conduta"
-        className="mt-10"
-      />
+        <ModelSection
+          id="conduta"
+          title="Conduta"
+          collection="minhas"
+          category={CONDUCT_CATEGORY}
+          models={orderedConducts}
+          selected={state.conduct}
+          onSelect={(conduct) => onChange({ conduct })}
+          copyLabel="Copiar conduta"
+          className="mt-10 xl:mt-6"
+        />
+      </div>
 
       <section aria-labelledby="receitas-titulo" className="mt-10">
         <h2 id="receitas-titulo" className="mb-3 text-xl font-semibold">

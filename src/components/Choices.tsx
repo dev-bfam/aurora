@@ -11,6 +11,7 @@ type Props = {
   onPress: (id: string) => void
   hideLabel?: boolean
   grid?: boolean
+  dense?: boolean
 }
 
 const baseClass =
@@ -18,9 +19,11 @@ const baseClass =
 
 const quietClass = 'border-filete text-tinta-2 hover:text-tinta active:bg-filete aria-pressed:hover:text-(--tom)'
 
+const denseClass = 'pointer-fine:min-h-8 pointer-fine:min-w-8 pointer-fine:px-2 pointer-fine:py-1'
+
 const litClass = 'border-(color:--tom)/50 text-(--tom) active:bg-[color-mix(in_oklab,var(--tom)_15%,transparent)]'
 
-export function Choices({ label, options, isPressed, onPress, hideLabel, grid }: Props) {
+export function Choices({ label, options, isPressed, onPress, hideLabel, grid, dense }: Props) {
   const id = useId()
   return (
     <div role="group" aria-labelledby={id}>
@@ -35,7 +38,7 @@ export function Choices({ label, options, isPressed, onPress, hideLabel, grid }:
             aria-pressed={isPressed(o.id)}
             onClick={() => onPress(o.id)}
             style={{ '--tom': `var(--${o.tone ?? 'acento'})` } as CSSProperties}
-            className={`${baseClass} ${o.lit ? litClass : quietClass}`}
+            className={`${baseClass} ${o.lit ? litClass : quietClass} ${dense ? denseClass : ''}`}
           >
             {o.label}
           </button>

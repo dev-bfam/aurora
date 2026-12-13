@@ -888,3 +888,52 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
   - Revisão independente: 6 pontos. Foi corrigido o caminho pelo gist, a promessa exagerada no
     texto, o teste frouxo, a conferência na publicação, o aviso do Vite e as linhas repetidas.
     O ponto do mesmo endereço já estava registrado.
+
+## D30 — Plantão e Receitas na largura da tela, no computador
+
+- **Data:** 2026-12-13. **Pediu:** a usuária, que usa o app no computador do consultório
+  com 67% de zoom, para achar as coisas sem rolar tanto, como no original. **Aprovou:**
+  Bruno ("Sim, faça").
+- **Decisão:** no computador (a partir de 1024 px), Plantão e Receitas usam a largura da tela,
+  até 1792 px:
+  - Exame físico e Conduta lado a lado, a partir de 1280 px;
+  - as categorias ficam em botões de 32 px de altura quando o aparelho usa mouse; no toque,
+    continuam com os 44 px da D7;
+  - as receitas ficam em colunas de pelo menos 304 px, de 2 a 5 conforme a largura;
+  - a receita aberta ocupa a linha inteira, com o título e o texto na largura de leitura de
+    antes (768 px).
+
+  O celular fica igual. As outras seções continuam na coluna de 768 px, porque formulário
+  esticado na tela toda fica ruim de ler.
+- **Por quê:** medido em 1280×720, o Plantão tinha 6.589 px de altura (9,2 telas) numa coluna
+  de 768 px. As 38 categorias ocupavam 6 fileiras, e a lista só começava abaixo da primeira
+  tela. Com os 67% de zoom dela, ainda eram cerca de 7 telas.
+- **Resultado medido (Plantão):**
+  - 1280×720: 2.882 px (4 telas), categorias em 4 fileiras, receitas em 3 colunas.
+  - 2040×955, o equivalente aos 67% de zoom num monitor de 1366 px (o tamanho do monitor dela
+    não foi medido): 2,2 telas, categorias em 3 fileiras,
+    5 colunas e 15 receitas já na primeira tela.
+  - 2880×1350 (67% num monitor de 1920): 1,5 tela e 40 receitas na primeira.
+  - 1024×768: 5 telas, 2 colunas. O celular não muda.
+- **Alternativas:**
+  - Só o zoom de 67%: resolve o tamanho, não a coluna estreita, e sobram cerca de 7 telas.
+  - Categorias compactas também no toque: fere o alvo de 44 px da D7.
+  - Colunas em "jornal": abrir uma receita empurraria as outras de uma coluna para outra.
+- **Perde-se:**
+  - A receita aberta desce para a linha de baixo e deixa um vazio onde estava. A ordem de
+    leitura e a do Tab não mudam.
+  - No mouse, o alvo das categorias fica menor que os 44 px da D7, mas ainda acima dos 24 px
+    da norma de acessibilidade (WCAG 2.5.8). A letra continua do tamanho de sempre.
+  - Notebook com tela de toque se apresenta como aparelho de mouse e recebe os botões de 32 px
+    também sob o dedo. O computador do consultório é de mesa, com teclado e mouse.
+- **Conferido:**
+  - Bateria de 29 telas em 9 larguras (320, 375, 740×360, 1024, 1280, 1536, 1920, 2040×955 e
+    2880×1350), sem problemas: sem rolagem para o lado, sem controle sem nome, sem id
+    repetido, e alvo mínimo de 44 px no toque e de 24 px no mouse.
+  - O exame de cirurgia cabe na meia coluna (465 px em 1280), sem texto cortado.
+  - 292 testes, tipos sem erro.
+  - Revisão independente: nenhum defeito de funcionamento. Apontou três pontos esticados ou
+    inúteis, todos corrigidos: o formulário de nova receita e o seletor Adulto/Pediatria/Minhas
+    ocupavam a tela toda e agora param em 768 px, como a busca; e a letra menor nas
+    categorias saiu, porque não mudava a altura do botão. Achou também um defeito antigo, fora
+    desta mudança: em Favoritos, o foco depois de tirar uma estrela pode cair no botão errado.

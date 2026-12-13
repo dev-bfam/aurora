@@ -59,7 +59,7 @@ export function PrescriptionForm({ collection, initial, current, categories, hea
   }
 
   return (
-    <fieldset className="grid gap-4">
+    <fieldset className="grid max-w-3xl gap-4">
       <legend className="mb-2 text-lg font-semibold">{heading}</legend>
       {note && (
         <p id={`${id}-nota`} className="font-semibold text-cuidado">

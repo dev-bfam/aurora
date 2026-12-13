@@ -12,7 +12,7 @@ export function PrescriptionsSection() {
   return (
     <>
       <h1 className="text-2xl leading-tight font-semibold">Receitas</h1>
-      <div className="mt-4 mb-4">
+      <div className="mt-4 mb-4 max-w-3xl">
         <Segmented
           label="Lista de receitas"
           options={COLLECTIONS}
