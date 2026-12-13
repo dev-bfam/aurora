@@ -937,3 +937,5 @@ conduta ficam na tela Plantão, junto com as Minhas, e a aba Receitas abre em Ad
     ocupavam a tela toda e agora param em 768 px, como a busca; e a letra menor nas
     categorias saiu, porque não mudava a altura do botão. Achou também um defeito antigo, fora
     desta mudança: em Favoritos, o foco depois de tirar uma estrela pode cair no botão errado.
+    Corrigido logo depois: a busca passou a olhar só as estrelas, e a falha, reproduzida no
+    navegador, deixou de acontecer.

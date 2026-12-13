@@ -87,7 +87,7 @@ export function PrescriptionBrowser({ collection, list, state, onChange, level }
     })
     if (!saved) return noticeRef.current?.focus()
     if (!leavesList) return
-    const stars = listRef.current?.querySelectorAll<HTMLButtonElement>('button[aria-pressed]') ?? []
+    const stars = listRef.current?.querySelectorAll<HTMLButtonElement>('button[data-star]') ?? []
     ;(stars[Math.min(index, stars.length - 1)] ?? clearRef.current)?.focus()
   }
 
@@ -274,6 +274,7 @@ function Row({ prescription: p, collection, status, categories, onGone, weightKg
           type="button"
           aria-pressed={favorite}
           aria-label={`Favorita: ${p.title}`}
+          data-star
           onClick={onFavorite}
           className="mt-0.5 inline-flex size-11 flex-none items-center justify-center rounded-sm text-tinta-2 hover:bg-barra hover:text-tinta aria-pressed:text-cuidado"
         >

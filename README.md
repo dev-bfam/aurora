@@ -12,6 +12,9 @@ e no computador, também sem internet.
   computador (D30), a pedido da usuária: Exame físico e Conduta lado a lado, categorias em
   fileiras compactas e receitas em colunas. Com o zoom de 67% dela, num monitor de 1366 px, o
   Plantão cai de cerca de 7 telas de rolagem para pouco mais de 2. O celular não mudou.
+  Em seguida, corrigido um defeito antigo que a revisão achou: em Favoritos, ao tirar uma
+  estrela, o cursor do teclado podia cair no botão de troca de remédio de uma receita aberta,
+  e não na estrela seguinte.
   Antes, uma regra de segurança na página (D29). Em segundo plano, o
   app só se conecta com ele mesmo e com o repositório de dados, e só roda o código dele. Isso
   estreita os caminhos por onde a chave da sincronização sairia, mas não fecha todos: a
@@ -50,9 +53,6 @@ e no computador, também sem internet.
   - A usuária escolher o rosa da cor de destaque: 1 Chiclete, 2 Choque ou 3 Orquídea (imagem
     enviada em 2026-12-13). Junto entra o quase-branco que ela pediu no tema claro (`#f7f7f5`,
     com o âmbar escurecido para `#845400` para manter o contraste).
-  - Defeito antigo, achado na revisão da D30: em Favoritos, depois de tirar a estrela de uma
-    receita listada abaixo de uma receita aberta com "Troca de remédio", o foco pode ir para o
-    botão errado (`PrescriptionBrowser.tsx`, a busca da estrela pega qualquer botão marcável).
   - **Urgente:** confirmar a concentração da alfentanila na IOT. Pode haver um erro de
     dez vezes no volume, herdado do original: depende da usuária.
   - Revisar as listas de [docs/levantamento.md](docs/levantamento.md): depende da
